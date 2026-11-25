@@ -1,6 +1,6 @@
 # Vietnamese Multi-domain RAG Retrieval — Starter Kit
 
-Bộ dữ liệu và pipeline cho đề tài đánh giá BM25, Dense Retrieval, Hybrid-RRF, Adaptive Hybrid Retrieval trên dữ liệu tiếng Việt đa lĩnh vực. Hiện đã có corpus (xem `data/processed/manifest.json`); **chưa** có bộ câu hỏi/nhãn và chưa triển khai các phương pháp truy xuất.
+Bộ dữ liệu và pipeline cho đề tài đánh giá BM25, Dense Retrieval, Hybrid-RRF, Adaptive Hybrid Retrieval trên dữ liệu tiếng Việt đa lĩnh vực. Hiện đã có corpus (xem `data/processed/manifest.json`) và công cụ soạn câu hỏi/gán nhãn; **chưa** có bộ câu hỏi/nhãn và chưa triển khai đánh giá các phương pháp truy xuất.
 
 ### Trạng thái dữ liệu (corpus `multidomain-v3`)
 
@@ -77,19 +77,17 @@ Chia theo số từ cách nhau bởi khoảng trắng, không phải tokenizer t
 
 ## 6. Gán nhãn đánh giá
 
-Dùng hai JSONL rỗng trong `data/eval`. Tham khảo ví dụ minh họa dưới đây (ID chỉ minh họa, không nạp ví dụ này vào tập đánh giá thật):
+Quy trình đầy đủ và quy tắc chấm: **`docs/annotation_guide.md`**. Tóm tắt:
 
-`queries.jsonl`:
-```json
-{"query_id":"Q0001","query":"Sinh viên được xét tốt nghiệp khi đáp ứng điều kiện nào?","domain":"education","query_type":"paraphrase","split":"dev"}
+```powershell
+python scripts/annotate_app.py --annotator A1   # tab 1: soạn câu hỏi từ passage ngẫu nhiên -> http://127.0.0.1:8765
+python scripts/pool_candidates.py               # (tắt app trước) top-10 BM25 + BM25 không dấu + dense + seed ±1
+python scripts/annotate_app.py --annotator A1   # tab 2: chấm 0/1/2 mọi ứng viên (phím 0/1/2, J/K)
+python scripts/export_qrels.py --primary A1     # (tắt app trước) qrels + split dev/test theo tài liệu + kappa
 ```
 
-`qrels.jsonl`:
-```json
-{"query_id":"Q0001","passage_id":"EDU_DEMO_P0003","relevance":2}
-```
-
-Thay `EDU_DEMO_P0003` bằng passage ID **có thật** trong `passages.jsonl`, xác minh nội dung trước khi gán nhãn. Không giả định câu hỏi minh họa là câu hỏi có đáp án trong corpus.
+Thư viện dùng chung ở `ragvi/` (đọc corpus, tách token, BM25 thuần Python, dense Sentence Transformers) — sẽ dùng lại cho các baseline.
+Chỉ mục BM25 và dense dùng văn bản `tiêu đề + section + text` (hàm `ragvi.corpus.index_text`) cho mọi phương pháp.
 
 ## 7. Quy tắc nghiên cứu
 
@@ -98,6 +96,5 @@ Thay `EDU_DEMO_P0003` bằng passage ID **có thật** trong `passages.jsonl`, x
 - Ghi URL, giấy phép, ngày tải, tác giả/nơi phát hành, phiên bản; tuân thủ quy định nguồn.
 - Tránh trùng tài liệu, nội dung rỗng, PDF scan, lỗi dấu tiếng Việt.
 - Dữ liệu luật cần ghi ngày hiệu lực/trạng thái văn bản; dữ liệu giáo dục thay đổi theo năm học.
-- Bộ này chỉ hỗ trợ giai đoạn xây dựng corpus/evaluation và chưa triển khai BM25/Dense/Hybrid.
 - Khi viết câu hỏi cho tài liệu dịch máy, dùng thuật ngữ chuẩn tiếng Việt/tiếng Anh thay vì sao chép thuật ngữ dịch sai; ghi nhận các ca lệch thuật ngữ để phân tích lỗi.
 - Bản OCR `source_snapshots/official_law01/ocr_review/` (Luật BVDLCN) chất lượng thấp (dính chữ, mất dấu) nên **chưa** đưa vào corpus.

@@ -1,3 +1,8 @@
 requests>=2.31,<3
 beautifulsoup4>=4.12,<5
 PyMuPDF>=1.24,<2
+# Dense retrieval (pool_candidates.py, các baseline). Trên máy không có GPU, cài torch bản CPU trước:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.6
+sentence-transformers>=3,<6
+numpy>=1.26
