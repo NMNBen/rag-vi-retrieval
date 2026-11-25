@@ -1,0 +1,9 @@
+# Dữ liệu và snapshot phải giữ nguyên từng byte (manifest/metadata lưu SHA256).
+rag_vi_starter/data/** -text
+rag_vi_starter/source_snapshots/** -text
+*.jsonl -text
+*.pdf binary
+*.docx binary
+# Mã nguồn và tài liệu: lưu LF trong repo
+*.py text eol=lf
+*.md text eol=lf

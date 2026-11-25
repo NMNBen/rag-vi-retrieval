@@ -1,0 +1,653 @@
+Ngôn ngữ thao tác dữ liệu (DML)
+
+[Ghi chú tiền xử lý: Tài liệu thuộc giáo trình SQL Server thời kỳ cũ; cú pháp và giới hạn phụ thuộc phiên bản. Bản sao hiện có kết thúc ở phần phép nối, chưa bao gồm phần chi tiết INSERT, UPDATE, DELETE. Các hình được chuyển thành văn bản; riêng hình ở vị trí kết quả UNION trùng với hình đầu vào và được ghi chú tại vị trí tương ứng.]
+
+Đối với đa số người sử dụng, SQL được xem như là công cụ hữu hiệu để thực hiện các yêu cầu truy vấn và thao tác trên dữ liệu. Trong chương này, ta sẽ bàn luận đến nhóm các câu lệnh trong SQL được sử dụng cho mục đích này. Nhóm các câu lệnh này được gọi chung là ngôn ngữ thao tác dữ liệu (DML: Data Manipulation Language) bao gồm các câu lệnh sau:
+
+• SELECT: Sử dụng để truy xuất dữ liệu từ một hoặc nhiều bảng.
+
+• INSERT: Bổ sung dữ liệu.
+
+• UPDATE: Cập nhật dữ liệu
+
+• DELETE: Xoá dữ liệu
+
+Trong số các câu lệnh này, có thể nói SELECT là câu lệnh tương đối phức tạp và được sử dụng nhiều trong cơ sở dữ liệu. Với câu lệnh này, ta không chỉ thực hiện các yêu cầu truy xuất dữ liệu đơn thuần mà còn có thể thực hiện được các yêu cầu thống kê dữ liệu phức tạp. Cũng chính vì vậy, phần đầu của chương này sẽ tập trung tương đối nhiều đến câu lệnh SELECT. Các câu lệnh INSERT, UPDATE và DELETE được bàn luận đến ở cuối chương
+
+Truy xuất dữ liệu với câu lệnh SELECT
+
+Câu lệnh SELECT được sử dụng để truy xuất dữ liệu từ các dòng và các cột của một hay nhiều bảng, khung nhìn. Câu lệnh này có thể dùng để thực hiện phép chọn (tức là truy xuất một tập con các dòng trong một hay nhiều bảng), phép chiếu (tức là truy xuất một tập con các cột trong một hay nhiều bảng) và phép nối (tức là liên kết các dòng trong hai hay nhiều bảng để truy xuất dữ liệu). Ngoài ra, câu lệnh này còn cung cấp khả năng thực hiện các thao tác truy vấn và thống kê dữ liệu phức tạp khác.
+
+Cú pháp chung của câu lệnh SELECT có dạng:
+
+SELECT [ALL | DISTINCT][TOP n] danh_sách_chọn [INTO tên_bảng_mới] FROM danh_sách_bảng/khung_nhìn [WHERE điều_kiện] [GROUP BY danh_sách_cột] [HAVING điều_kiện] [ ORDER BY cột_sắp_xếp] [COMPUTE danh_sách_hàm_gộp [BY danh_sách_cột]]
+
+Điều cần lưu ý đầu tiên đối với câu lệnh này là các thành phần trong câu lệnh SELECT nếu được sử dụng phải tuân theo đúng thứ tự như trong cú pháp. Nếu không, câu lệnh sẽ được xem là không hợp lệ.
+
+Câu lệnh SELECT được sử dụng để tác động lên các bảng dữ liệu và kết quả của câu lệnh cũng được hiển thị dưới dạng bảng, tức là một tập hợp các dòng và các cột (ngoại trừ trường hợp sử dụng câu lệnh SELECT với mệnh đề COMPUTE).
+
+Kết quả của câu lệnh sau đây cho biết mã lớp, tên lớp và hệ đào tạo của các lớp hiện có
+
+SELECT malop,tenlop,hedaotao FROM lop
+
+[Chuyển từ hình kết quả truy vấn]
+MALOP | TENLOP | HEDAOTAO
+C24101 | Toán K24 | Chính quy
+C24102 | Tin K24 | Chính quy
+C24103 | Lý K24 | Chính quy
+C24301 | Sinh K24 | Chính quy
+C25101 | Toán K25 | Chính quy
+C25102 | Tin K25 | Chính quy
+C25103 | Lý K25 | Chính quy
+C25301 | Sinh K25 | Chính quy
+C26101 | Toán K26 | Chính quy
+C26102 | Tin K26 | Chính quy
+Mệnh đề FROM
+
+Mệnh đề FROM trong câu lệnh SELECT được sử dụng nhằm chỉ định các bảng và khung nhìn cần truy xuất dữ liệu. Sau FROM là danh sách tên của các bảng và khung nhìn tham gia vào truy vấn, tên của các bảng và khung nhìn được phân cách nhau bởi dấu phẩy.
+
+Câu lệnh dưới đây hiển thị danh sách các khoa trong trường
+
+SELECT * FROM khoa
+
+kết quả câu lệnh như sau:
+
+[Chuyển từ hình kết quả truy vấn]
+Bảng KHOA có 10 dòng và 3 cột: MAKHOA, TENKHOA, DIENTHOAI. Lược bỏ giá trị số điện thoại trong hình.
+MAKHOA | TENKHOA
+DHT01 | Khoa Toán cơ - Tin học
+DHT02 | Khoa Công nghệ thông tin
+DHT03 | Khoa Vật lý
+DHT04 | Khoa Hoá học
+DHT05 | Khoa Sinh học
+DHT06 | Khoa Địa lý - Địa chất
+DHT07 | Khoa Ngữ văn
+DHT08 | Khoa Lịch sử
+DHT09 | Khoa Mác - Lê Nin
+DHT10 | Khoa Luật
+Ta có thể sử dụng các bí danh cho các bảng hay khung nhìn trong câu lệnh SELECT. Bí danh được gán trong mệnh đề FROM bằng cách chỉ định bí danh ngay sau tên bảng.
+
+Câu lệnh sau gán bí danh a cho bảng khoa
+
+SELECT * FROM khoa a
+
+Danh sách chọn trong câu lệnh SELECT
+
+Danh sách chọn trong câu lệnh SELECT được sử dụng để chỉ định các trường, các biểu thức cần hiển thị trong các cột của kết quả truy vấn. Các trường, các biểu thức được chỉ định ngay sau từ khoá SELECT và phân cách nhau bởi dấu phẩy. Sử dụng danh sách chọn trong câu lệnh SELECT bao gồm các trường hợp sau:
+
+Chọn tất cả các cột trong bảng
+
+Khi cần hiển thị tất cả các trường trong các bảng, sử dụng ký tự * trong danh sách chọn thay vì phải liệt kê danh sách tất cả các cột. Trong trường hợp này, các cột được hiển thị trong kết quả truy vấn sẽ tuân theo thứ tự mà chúng đã được tạo ra khi bảng được định nghĩa.
+
+Câu lệnh
+
+SELECT * FROM lop
+
+cho kết quả như sau:
+
+[Chuyển từ hình kết quả truy vấn]
+MALOP | TENLOP | KHOA | HEDAOTAO | NAMNHAPHOC | MAKHOA
+C24101 | Toán K24 | 24 | Chính quy | 2000 | DHT01
+C24102 | Tin K24 | 24 | Chính quy | 2000 | DHT02
+C24103 | Lý K24 | 24 | Chính quy | 2000 | DHT03
+C24301 | Sinh K24 | 24 | Chính quy | 2000 | DHT05
+C25101 | Toán K25 | 25 | Chính quy | 2001 | DHT01
+C25102 | Tin K25 | 25 | Chính quy | 2001 | DHT02
+C25103 | Lý K25 | 25 | Chính quy | 2001 | DHT03
+C25301 | Sinh K25 | 25 | Chính quy | 2001 | DHT05
+C26101 | Toán K26 | 26 | Chính quy | 2002 | DHT01
+C26102 | Tin K26 | 26 | Chính quy | 2002 | DHT02
+Tên cột trong danh sách chọn
+
+Trong trường hợp cần chỉ định cụ thể các cột cần hiển thị trong kết quả truy vấn, ta chỉ định danh sách các tên cột trong danh sách chọn. Thứ tự của các cột trong kết quả truy vấn tuân theo thứ tự của các trường trong danh sách chọn.
+
+Câu lệnh
+
+SELECT malop,tenlop,namnhaphoc,khoa FROM lop
+
+cho biết mã lớp, tên lớp, năm nhập học và khoá của các lớp và có kết quả như sau:
+
+[Chuyển từ hình kết quả truy vấn]
+MALOP | TENLOP | NAMNHAPHOC | KHOA
+C24101 | Toán K24 | 2000 | 24
+C24102 | Tin K24 | 2000 | 24
+C24103 | Lý K24 | 2000 | 24
+C24301 | Sinh K24 | 2000 | 24
+C25101 | Toán K25 | 2001 | 25
+C25102 | Tin K25 | 2001 | 25
+C25103 | Lý K25 | 2001 | 25
+C25301 | Sinh K25 | 2001 | 25
+C26101 | Toán K26 | 2002 | 26
+C26102 | Tin K26 | 2002 | 26
+Lưu ý: Nếu truy vấn được thực hiện trên nhiều bảng/khung nhìn và trong các bảng/khung nhìn có các trường trùng tên thì tên của những trường này nếu xuất hiện trong danh sách chọn phải được viết dưới dạng:
+
+tên_bảng.tên_trường
+
+SELECT malop, tenlop, lop.makhoa, tenkhoa FROM lop, khoa WHERE lop.malop = khoa.makhoa
+[Ghi chú tiền xử lý: Điều kiện nối trong bản sao có dấu hiệu nhầm cột; cần đối chiếu trước khi sử dụng.]
+
+Thay đổi tiêu đề các cột
+
+Trong kết quả truy vấn, tiêu đề của các cột mặc định sẽ là tên của các trường tương ứng trong bảng. Tuy nhiên, để các tiêu đề trở nên thân thiện hơn, ta có thể đổi tên các tiêu đề của các cột. Để đặt tiêu đề cho một cột nào đó, ta sử dụng cách viết:
+
+tiêu_đề_cột = tên_trường
+
+hoặc
+
+tên_trường AS tiêu_đề_cột
+
+hoặc
+
+tên_trường tiêu_đề_cột
+
+Câu lệnh dưới đây:
+
+SELECT 'Mã lớp'= malop,tenlop 'Tên lớp',khoa AS 'Khoá' FROM lop
+
+cho biết mã lớp, tên lớp và khoá học của các lớp trong trường. Kết quả của câu lệnh như sau:
+
+[Chuyển từ hình kết quả truy vấn]
+Mã lớp | Tên Lớp | Khoá
+C24101 | Toán K24 | 24
+C24102 | Tin K24 | 24
+C24103 | Lý K24 | 24
+C24301 | Sinh K24 | 24
+C25101 | Toán K25 | 25
+C25102 | Tin K25 | 25
+C25103 | Lý K25 | 25
+C25301 | Sinh K25 | 25
+C26101 | Toán K26 | 26
+C26102 | Tin K26 | 26
+Sử dụng cấu trúc CASE trong danh sách chọn
+
+Cấu trúc CASE được sử dụng trong danh sách chọn nhằm thay đổi kết quả của truy vấn tuỳ thuộc vào các trường hợp khác nhau. Cấu trúc này có cú pháp như sau:
+
+CASE biểu_thức WHEN biểu_thức_kiểm_tra THEN kết_quả [ ... ] [ELSE kết_quả_của_else] END
+
+hoặc
+
+CASE WHEN điều_kiện THEN kết_quả [ ... ] [ELSE kết_quả_của_else] END
+
+Để hiển thị mã, họ tên và giới tính (nam hoặc nữ) của các sinh viên, ta sử dụng câu lệnh
+
+SELECT masv,hodem,ten,CASE gioitinh WHEN 1 THEN 'Nam' ELSE 'Nữ' END AS gioitinh FROM sinhvien
+
+hoặc
+
+SELECT masv,hodem,ten, CASE WHEN gioitinh=1 THEN 'Nam' ELSE 'Nữ' END AS gioitinh FROM sinhvien
+
+Kết quả của hai câu lệnh trên đều có dạng như sau
+
+[Chuyển từ hình kết quả truy vấn]
+Kết quả gồm các cột MASV, HODEM, TEN, GIOITINH. Cột GIOITINH hiển thị chữ Nam hoặc Nữ thay cho giá trị số. Các mã và họ tên sinh viên trong hình không được chép lại.
+Hằng và biểu thức trong danh sách chọn
+
+Ngoài danh sách trường, trong danh sách chọn của câu lệnh SELECT còn có thể sử dụng các biểu thức. Mỗi một biểu thức trong danh sách chọn trở thành một cột trong kết quả truy vấn.
+
+câu lệnh dưới đây cho biết tên và số tiết của các môn học
+
+SELECT tenmonhoc,sodvht*15 AS sotiet FROM monhoc
+
+[Chuyển từ hình kết quả truy vấn]
+TENMONHOC | SOTIET
+Hoá đại cương | 45
+Tin học đại cương | 60
+Ngôn ngữ C | 75
+Lý thuyết hệ điều hành | 60
+Cấu trúc dữ liệu và giải thuật | 60
+Đại số tuyến tính | 60
+Giải tích 1 | 60
+Bài tập Đại số | 30
+Bài tập Giải tích 1 | 30
+Vật lý đại cương | 45
+Nếu trong danh sách chọn có sự xuất hiện của giá trị hằng thì giá trị này sẽ xuất hiện trong một cột của kết quả truy vấn ở tất cả các dòng
+
+Câu lệnh
+
+SELECT tenmonhoc,Số tiết:',sodvht*15 AS sotiet FROM monhoc
+[Ghi chú tiền xử lý: Ví dụ nguồn thiếu dấu nháy mở của hằng chuỗi.]
+
+cho kết quả như sau:
+
+[Chuyển từ hình kết quả truy vấn]
+TENMONHOC | (Cột không có tên) | SOTIET
+Hoá đại cương | Số tiết: | 45
+Tin học đại cương | Số tiết: | 60
+Ngôn ngữ C | Số tiết: | 75
+Lý thuyết hệ điều hành | Số tiết: | 60
+Cấu trúc dữ liệu và giải thuật | Số tiết: | 60
+Đại số tuyến tính | Số tiết: | 60
+Giải tích 1 | Số tiết: | 60
+Bài tập Đại số | Số tiết: | 30
+Bài tập Giải tích 1 | Số tiết: | 30
+Vật lý đại cương | Số tiết: | 45
+Loại bỏ các dòng dữ liệu trùng nhau trong kết quả truy vấn
+
+Trong kết quả của truy vấn có thể xuất hiện các dòng dữ liệu trùng nhau. Để loại bỏ bớt các dòng này, ta chỉ định thêm từ khóa DISTINCT ngay sau từ khoá SELECT.
+
+Hai câu lệnh dưới đây
+
+SELECT khoa FROM lop
+
+Và
+
+SELECT DISTINCT khoa FROM lop
+
+có kết quả lần lượt như sau:
+
+[Chuyển từ hình minh họa]
+Kết quả SELECT khoa FROM lop: cột KHOA gồm 10 dòng theo thứ tự trong hình: 24, 24, 24, 24, 25, 25, 25, 25, 26, 26.
+Kết quả SELECT DISTINCT khoa FROM lop: cột KHOA gồm 3 giá trị: 24, 25, 26. DISTINCT loại bỏ các dòng trùng nhau trong kết quả.
+
+Giới hạn số lượng dòng trong kết quả truy vấn
+
+Kết quả của truy vấn được hiển thị thường sẽ là tất cả các dòng dữ liệu truy vấn được. Trong trường hợp cần hạn chế số lượng các dòng xuất hiện trong kết quả truy vấn, ta chỉ định thêm mệnh đề TOP ngay trước danh sách chọn của câu lệnh SELECT.
+
+Câu lệnh dưới đây hiển thị họ tên và ngày sinh của 5 sinh viên đầu tiên trong danh sách
+
+SELECT TOP 5 hodem,ten,ngaysinh FROM sinhvien
+
+Ngoài cách chỉ định cụ thể số lượng dòng cần hiển thị trong kết quả truy vấn, ta có thể chỉ định số lượng các dòng cần hiển thị theo tỷ lệ phần trăm bằng cách sử dụng thêm từ khoá PERCENT như ở ví dụ dưới đây.
+
+Câu lệnh dưới đây hiển thị họ tên và ngày sinh của 10% số lượng sinh viên hiện có trong bảng SINHVIEN
+
+SELECT TOP 10 PERCENT hodem,ten,ngaysinh FROM sinhvien
+
+Chỉ định điều kiện truy vấn dữ liệu
+
+Mệnh đề WHERE trong câu lệnh SELECT được sử dụng nhằm xác định các điều kiện đối với việc truy xuất dữ liệu. Sau mệnh đề WHERE là một biểu thức logic và chỉ những dòng dữ liệu nào thoả mãn điều kiện được chỉ định mới được hiển thị trong kết quả truy vấn.
+
+Câu lệnh dưới đây hiển thị danh sách các môn học có số đơn vị học trình lớn hơn 3
+
+SELECT * FROM monhoc WHERE sodvht>3
+
+Kết quả của câu lệnh này như sau:
+
+[Chuyển từ hình minh họa]
+MAMONHOC | TENMONHOC | SODVHT
+TI-001 | Tin học đại cương | 4
+TI-002 | Ngôn ngữ C | 5
+TI-003 | Lý thuyết hệ điều hành | 4
+TI-004 | Cấu trúc dữ liệu và giải thuật | 4
+TO-001 | Đại số tuyến tính | 4
+TO-002 | Giải tích 1 | 4
+
+Trong mệnh đề WHERE thường sử dụng:
+
+• Các toán tử kết hợp điều kiện (AND, OR)
+
+• Các toán tử so sánh
+
+• Kiểm tra giới hạn của dữ liệu (BETWEEN/ NOT BETWEEN)
+
+• Danh sách
+
+• Kiểm tra khuôn dạng dữ liệu.
+
+• Các giá trị NULL
+
+Các toán tử so sánh
+
+Toán tử | Ý nghĩa
+= | Bằng
+> | Lớn hơn
+< | Nhỏ hơn
+>= | Lớn hơn hoặc bằng
+<= | Nhỏ hơn hoặc bằng
+<> | khác
+!> | Không lớn hơn
+!< | Không nhỏ hơn
+
+Câu lệnh:
+
+SELECT masv,hodem,ten,,ngaysinh FROM sinhvien WHERE (tenn='Anh') AND (YEAR(GETDATE())-YEAR(ngaysinh)<=20)
+[Ghi chú tiền xử lý: Ví dụ nguồn có dấu phẩy thừa và tên cột tenn cần đối chiếu.]
+
+cho biết mã, họ tên và ngày sinh của các sinh viên có tên là Anh và có tuổi nhỏ hơn hoặc bằng 20.
+
+[Chuyển từ hình minh họa]
+Kết quả minh họa gồm 5 dòng, các cột MASV, HODEM, TEN, NGAYSINH. Cả 5 dòng đều có TEN là Anh. Mã sinh viên, họ đệm và ngày sinh cụ thể không được chép lại. Hình là kết quả tại thời điểm của giáo trình, không phải kết quả chạy lại GETDATE() hiện tại.
+
+Kiểm tra giới hạn của dữ liệu
+
+Để kiểm tra xem giá trị dữ liệu nằm trong (ngoài) một khoảng nào đó, ta sử dụng toán tử BETWEEN (NOT BETWEEN) như sau:
+
+Cách sử dụng | Ý nghĩa
+giá_trị BETWEEN a AND b | a ≤ giá_trị ≤ b
+giá_trị NOT BETWEEN a AND b | (giá_trị < a) AND (giá_trị>b)
+[Ghi chú tiền xử lý: Biểu thức NOT BETWEEN trong bảng nguồn có dấu hiệu sai toán tử logic; không dùng làm đáp án chuẩn.]
+
+Câu lệnh dưới đây cho biết họ tên và tuổi của các sinh viên có tên là Bình
+
+và có tuổi nằm trong khoảng từ 20 đến 22
+
+SELECT hodem,ten,year(getdate())-year(ngaysinh) AS tuoi FROM sinhvien WHERE ten ='Bình' AND YEAR(GETDATE())-YEAR(ngaysinh) BETWEEN 20 AND 22
+
+Danh sách (IN và NOT IN)
+
+Từ khoá IN được sử dụng khi ta cần chỉ định điều kiện tìm kiếm dữ liệu cho câu lệnh SELECT là một danh sách các giá trị. Sau IN (hoặc NOT IN) có thể là một danh sách các giá trị hoặc là một câu lệnh SELECT khác.
+
+Để biết danh sách các môn học có số đơn vị học trình là 2, 4 hoặc 5, thay vì sử dụng câu lệnh
+
+SELECT * FROM monhoc WHERE sodvht=2 OR sodvht=4 OR sodvht=5
+
+Ta có thể sử dụng câu lệnh:
+
+SELECT * FROM monhoc WHERE sodvht IN (2,4,5)
+
+Toán tử LIKE và các ký tự đại diện
+
+Từ khoá LIKE (NOT LIKE) sử dụng trong câu lệnh SELECT nhằm mô tả khuôn dạng của dữ liệu cần tìm kiếm. Chúng thường được kết hợp với các ký tự đại diện sau đây
+
+Ký tự đại diện | Ý nghĩa
+% | Chuỗi ký tự bất kỳ gồm không hoặc nhiều ký tự
+- | Ký tự đơn bất kỳ
+[Ghi chú tiền xử lý: Ký hiệu ký tự đại diện đơn trong bảng nguồn cần đối chiếu; không dùng làm đáp án chuẩn.]
+[] | Ký tự đơn bất kỳ trong giới hạn được chỉ định (ví dụ[a-f]) hay một tập (ví dụ [abcdef])
+[^] | Ký tự đơn bất kỳ không nằm trong giới hạn được chỉ định ( ví dụ [^a-f] hay một tập (ví dụ [^abcdef]).
+
+Câu lệnh dưới đây
+
+SELECT hodem,ten FROM sinhvien WHERE hodem LIKE 'Lê%'
+
+cho biết họ tên của các sinh viên có họ là Lê và có kết quả như sau
+
+[Chuyển từ hình minh họa]
+Kết quả minh họa gồm 10 dòng, hai cột HODEM và TEN. Các dòng đều có họ Lê. Không chép lại đầy đủ họ tên sinh viên.
+
+Câu lệnh:
+
+SELECT hodem,ten FROM sinhvien WHERE hodem LIKE 'Lê%' AND ten LIKE '[AB]%'
+
+Có kết quả là:
+
+[Chuyển từ hình minh họa]
+Kết quả minh họa gồm 5 dòng, hai cột HODEM và TEN. Các dòng đều có họ Lê; tên được hiển thị gồm Anh (4 dòng) và Bảo (1 dòng). Không chép lại đầy đủ họ tên sinh viên.
+
+Giá trị NULL
+
+Dữ liệu trong một cột cho phép NULL sẽ nhận giá trị NULL trong các trường hợp sau:
+
+• Nếu không có dữ liệu được nhập cho cột và không có mặc định cho cột hay kiểu dữ liệu trên cột đó.
+
+• Người sử dụng trực tiếp đưa giá trị NULL vào cho cột đó.
+
+• Một cột có kiểu dữ liệu là kiểu số sẽ chứa giá trị NULL nếu giá trị được chỉ định gây tràn số.
+[Ghi chú tiền xử lý: Nhận định về tràn số cần kiểm tra theo hệ quản trị và cấu hình.]
+
+Trong mệnh đề WHERE, để kiểm tra giá trị của một cột có giá trị NULL hay không, ta sử dụng cách viết:
+
+WHERE tên_cột IS NULL
+
+Hoặc :
+
+WHERE tên_cột IS NOT NULL
+
+Tạo mới bảng dữ liệu từ kết quả của câu lệnh SELECT
+
+Câu lệnh SELECT ... INTO có tác dụng tạo một bảng mới có cấu trúc và dữ liệu được xác định từ kết quả của truy vấn. Bảng mới được tạo ra sẽ có số cột bằng số cột được chỉ định trong danh sách chọn và số dòng sẽ là số dòng kết quả của truy vấn
+
+Câu lệnh dưới đây truy vấn dữ liệu từ bảng SINHVIEN và tạo một bảng
+
+TUOISV bao gồm các trường HODEM, TEN và TUOI
+
+SELECT hodem,ten,YEAR(GETDATE())-YEAR(ngaysinh) AS tuoi INTO tuoisv FROM sinhvien
+
+Lưu ý :Nếu trong danh sách chọn có các biểu thức thì những biểu thức này phải được đặt tiêu đề.
+
+Sắp xếp kết quả truy vấn
+
+Mặc định, các dòng dữ liệu trong kết quả của câu truy vấn tuân theo thứ tự của chúng trong bảng dữ liệu hoặc được sắp xếp theo chỉ mục (nếu trên bảng có chỉ mục).
+[Ghi chú tiền xử lý: Nhận định về thứ tự mặc định cần đối chiếu; không dùng làm đáp án chuẩn.]
+
+Trong trường hợp muốn dữ liệu được sắp xếp theo chiều tăng hoặc giảm của giá trị của một hoặc nhiều trường, ta sử dụng thêm mệnh đề ORDER BY trong câu lệnh SELECT; Sau ORDER BY là danh sách các cột cần sắp xếp (tối đa là 16 cột). Dữ liệu được sắp xếp có thể theo chiều tăng (ASC) hoặc giảm (DESC), mặc định là sắp xếp theo chiều tăng.
+
+Câu lệnh dưới đây hiển thị danh sách các môn học và sắp xếp theo chiều giảm dần của số đơn vị học trình
+
+SELECT * FROM monhoc ORDER BY sodvht DESC
+
+[Chuyển từ hình minh họa]
+MAMONHOC | TENMONHOC | SODVHT
+TI-002 | Ngôn ngữ C | 5
+TI-003 | Lý thuyết hệ điều hành | 4
+TI-001 | Tin học đại cương | 4
+TI-004 | Cấu trúc dữ liệu và giải thuật | 4
+TO-001 | Đại số tuyến tính | 4
+TO-002 | Giải tích 1 | 4
+HO-001 | Hoá đại cương | 3
+VL-001 | Vật lý đại cương | 3
+TO-004 | Bài tập Giải tích 1 | 2
+TO-003 | Bài tập Đại số | 2
+
+Nếu sau ORDER BY có nhiều cột thì việc sắp xếp dữ liệu sẽ được ưu tiên theo thứ tự từ trái qua phải.
+
+Câu lệnh
+
+SELECT hodem,ten,gioitinh YEAR(GETDATE())-YEAR(ngaysinh) AS tuoi FROM sinhvien WHERE ten='Bình' ORDER BY gioitinh,tuoi
+[Ghi chú tiền xử lý: Ví dụ nguồn thiếu dấu phẩy sau gioitinh.]
+
+có kết quả là:
+
+[Chuyển từ hình minh họa]
+Kết quả minh họa gồm 6 dòng với các cột HODEM, TEN, GIOITINH, TUOI. Không chép lại họ đệm.
+TEN | GIOITINH | TUOI
+Bình | 0 | 23
+Bình | 1 | 21
+Bình | 1 | 21
+Bình | 1 | 22
+Bình | 1 | 22
+Bình | 1 | 25
+Giá trị TUOI trong hình thuộc thời điểm của ví dụ gốc.
+
+Thay vì chỉ định tên cột sau ORDER BY, ta có thể chỉ định số thứ tự của cột cần được sắp xếp. Câu lệnh ở ví dụ trên có thể được viết lại như sau:
+
+SELECT hodem,ten,gioitinh YEAR(GETDATE())-YEAR(ngaysinh) AS tuoi FROM sinhvien WHERE ten = 'Bình' ORDER BY 3, 4
+[Ghi chú tiền xử lý: Ví dụ nguồn thiếu dấu phẩy sau gioitinh.]
+
+Phép hợp
+
+Phép hợp được sử dụng trong trường hợp ta cần gộp kết quả của hai hay nhiều truy vấn thành một tập kết quả duy nhất. SQL cung cấp toán tử UNION để thực hiện phép hợp. Cú pháp như sau
+
+Câu_lệnh_1 UNION [ALL] Câu_lệnh_2 [UNION [ALL] Câu_lệnh_3]
+
+...
+
+[UNION [ALL] Câu_lệnh_n] [ORDER BY cột_sắp_xếp] [COMPUTE danh_sách_hàm_gộp [BY danh_sách_cột]]
+
+Trong đó
+
+Câu_lệnh_1 có dạng
+
+SELECT danh_sách_cột [INTO tên_bảng_mới] [FROM danh_sách_bảng|khung_nhìn] [WHERE điều_kiện] [GROUP BY danh_sách_cột] [HAVING điều_kiện]
+
+và
+
+Câu_lệnh_i (i = 2,..,n) có dạng
+
+SELECT danh_sách_cột [FROM danh_sách_bảng|khung_nhìn] [WHERE điều_kiện] [GROUP BY danh_sách_cột] [HAVING điều_kiện]
+
+Giả sử ta có hai bảng Table1 và Table2 lần lượt như sau:
+
+[Chuyển từ hình minh họa]
+Bảng Table1:
+A | B | C
+a | 1 | 10
+b | 2 | 20
+c | 3 | 30
+d | 4 | 40
+a | 5 | 50
+b | 6 | 60
+Bảng Table2:
+D | E
+a | 1
+b | 2
+d | 3
+e | 4
+
+câu lệnh
+
+SELECT A,B FROM Table1 UNION SELECT D,E FROM table2
+
+Cho kết quả như sau:
+
+[Chuyển từ hình minh họa]
+Ảnh được cung cấp tại vị trí kết quả UNION trùng với hình hai bảng đầu vào Table1 và Table2, không hiển thị bảng kết quả UNION. [Ghi chú đối chiếu hình: Không có ảnh riêng xác nhận kết quả UNION; từ hai bảng đầu vào, tập cặp giá trị không trùng gồm (a, 1), (b, 2), (c, 3), (d, 4), (a, 5), (b, 6), (d, 3), (e, 4). Đây là kết quả suy ra từ dữ liệu minh họa, không phải bản chép từ ảnh kết quả; thứ tự dòng không được bảo đảm.]
+
+Mặc định, nếu trong các truy vấn thành phần của phép hợp xuất hiện những dòng dữ liệu giống nhau thì trong kết quả truy vấn chỉ giữ lại một dòng. Nếu muốn giữ lại các dòng này, ta phải sử dụng thêm từ khoá ALL trong truy vấn thành phần.
+
+Câu lệnh
+
+SELECT A,B FROM Talbe1 UNION ALL SELECT D,E FROM table2
+[Ghi chú tiền xử lý: Tên bảng Talbe1 trong ví dụ nguồn không nhất quán với Table1.]
+
+Cho kết quả như sau
+
+[Chuyển từ hình minh họa]
+A | B
+a | 1
+b | 2
+c | 3
+d | 4
+a | 5
+b | 6
+a | 1
+b | 2
+d | 3
+e | 4
+Kết quả gồm 10 dòng, giữ lại các cặp (a, 1) và (b, 2) xuất hiện hai lần.
+
+Khi sử dụng toán tử UNION để thực hiện phép hợp, ta cần chú ý các nguyên tắc sau:
+
+• Danh sách cột trong các truy vấn thành phần phải có cùng số lượng.
+
+• Các cột tương ứng trong tất cả các bảng, hoặc tập con bất kỳ các cột được sử dụng trong bản thân mỗi truy vấn thành phần phải cùng kiểu dữ liệu.
+
+• Các cột tương ứng trong bản thân từng truy vấn thành phần của một câu lệnh UNION phải xuất hiện theo thứ tự như nhau. Nguyên nhân là do phép hợp so sánh các cột từng cột một theo thứ tự được cho trong mỗi truy vấn.
+
+• Khi các kiểu dữ liệu khác nhau được kết hợp với nhau trong câu lệnh UNION, chúng sẽ được chuyển sang kiểu dữ liệu cao hơn (nếu có thể được).
+
+• Tiêu đề cột trong kết quả của phép hợp sẽ là tiêu đề cột được chỉ định trong truy vấn đầu tiên.
+
+• Truy vấn thành phần đầu tiên có thể có INTO để tạo mới một bảng từ kết quả của chính phép hợp.
+
+• Mệnh đề ORDER BY và COMPUTE dùng để sắp xếp kết quả truy vấn hoặc tính toán các giá trị thống kê chỉ được sử dụng ở cuối câu lệnh UNION. Chúng không được sử dụng ở trong bất kỳ truy vấn thành phần nào.
+
+• Mệnh đề GROUP BY và HAVING chỉ có thể được sử dụng trong bản thân từng truy vấn thành phần. Chúng không được phép sử dụng để tác động lên kết quả chung của phép hợp.
+
+• Phép toán UNION có thể được sử dụng bên trong câu lệnh INSERT.
+
+• Phép toán UNION không được sử dụng trong câu lệnh CREATE VIEW.
+[Ghi chú tiền xử lý: Nhận định này cần đối chiếu theo hệ quản trị và phiên bản.]
+
+Phép nối
+
+Khi cần thực hiện một yêu cầu truy vấn dữ liệu từ hai hay nhiều bảng, ta phải sử dụng đến phép nối. Một câu lệnh nối kết hợp các dòng dữ liệu trong các bảng khác nhau lại theo một hoặc nhiều điều kiện nào đó và hiển thị chúng trong kết quả truy vấn.
+
+Xét hai bảng sau đây:
+
+[Chuyển từ hình minh họa]
+Bảng KHOA trong hình gồm 6 dòng, 3 cột MAKHOA, TENKHOA, DIENTHOAI. Không chép lại số điện thoại.
+MAKHOA | TENKHOA
+DHT01 | Khoa Toán cơ - Tin học
+DHT02 | Khoa Công nghệ thông tin
+DHT03 | Khoa Vật lý
+DHT04 | Khoa Hoá học
+DHT05 | Khoa Sinh học
+DHT06 | Khoa Địa lý - Địa chất
+
+Bảng KHOA
+
+[Chuyển từ hình minh họa]
+MALOP | TENLOP | KHOA | HEDAOTAO | NAMNHAPHOC | MAKHOA
+C24101 | Toán K24 | 24 | Chính quy | 2000 | DHT01
+C24102 | Tin K24 | 24 | Chính quy | 2000 | DHT02
+C24103 | Lý K24 | 24 | Chính quy | 2000 | DHT03
+C24301 | Sinh K24 | 24 | Chính quy | 2000 | DHT05
+C25101 | Toán K25 | 25 | Chính quy | 2001 | DHT01
+C25102 | Tin K25 | 25 | Chính quy | 2001 | DHT02
+C25103 | Lý K25 | 25 | Chính quy | 2001 | DHT03
+C25301 | Sinh K25 | 25 | Chính quy | 2001 | DHT05
+C26101 | Toán K26 | 26 | Chính quy | 2002 | DHT01
+C26102 | Tin K26 | 26 | Chính quy | 2002 | DHT02
+
+Bảng LOP
+
+Giả sử ta cần biết mã lớp và tên lớp của các lớp thuộc Khoa Công nghệ Thông tin, ta phải làm như sau:
+
+• Chọn ra dòng trong bảng KHOA có tên khoa là Khoa Công nghệ Thông tin,
+
+từ đó xác định được mã khoa (MAKHOA) là DHT02 .
+
+• Tìm kiếm trong bảng LOP những dòng có giá trị trường MAKHOA là DHT02 (tức là bằng MAKHOA tương ứng trong bảng KHOA) và đưa những dòng này vào kết quả truy vấn
+
+[Chuyển từ hình minh họa]
+Sơ đồ minh họa phép nối: chọn Khoa Công nghệ thông tin trong bảng KHOA, có MAKHOA = DHT02; đối chiếu với cột MAKHOA trong bảng LOP. Các lớp phù hợp trong hình là:
+MALOP | TENLOP
+C24102 | Tin K24
+C25102 | Tin K25
+C26102 | Tin K26
+
+Như vậy, để thực hiện được yêu cầu truy vấn dữ liệu trên, ta phải thực hiện phép nối giữa hai bảng KHOA và LOP với điều kiện nối là MAKHOA của KHOA bằng với MAKHOA của LOP. Câu lệnh sẽ được viết như sau:
+
+SELECT malop,tenlop FROM khoa,lop WHERE khoa.makhoa = lop.makhoa AND tenkhoa='Khoa Công nghệ Thông tin'
+
+Sử dụng phép nối
+
+Phép nối là cơ sở để thực hiện các yêu cầu truy vấn dữ liệu liên quan đến nhiều bảng. Một câu lệnh nối thực hiện lấy các dòng dữ liệu trong các bảng tham gia truy vấn, so sánh giá trị của các dòng này trên một hoặc nhiều cột được chỉ định trong điều kiện nối và kết hợp các dòng thoả mãn điều kiện thành những dòng trong kết quả truy vấn.
+
+Để thực hiện được một phép nối, cần phải xác định được những yếu tố sau:
+
+• Những cột nào cần hiển thị trong kết quả truy vấn
+
+• Những bảng nào có tham gia vào truy vấn.
+
+• Điều kiện để thực hiện phép nối giữa các bảng dữ liệu là gì
+
+Trong các yếu tố kể trên, việc xác định chính xác điều kiện để thực hiện phép nối giữa các bảng đóng vai trò quan trọng nhất. Trong đa số các trường hợp, điều kiện của phép nối được xác định nhờ vào mối quan hệ giữa các bảng cần phải truy xuất dữ liệu. Thông thường, đó là điều kiện bằng nhau giữa khoá chính và khoá ngoài của hai bảng có mối quan hệ với nhau. Như vậy, để có thể đưa ra một câu lệnh nối thực hiện chính xác yêu cầu truy vấn dữ liệu đòi hỏi phải hiểu được mối quan hệ cũng như ý nghĩa của chúng giữa các bảng dữ liệu.
+
+Danh sách chọn trong phép nối
+
+Một câu lệnh nối cũng được bắt đầu với từ khóa SELECT. Các cột được chỉ định tên sau từ khoá SELECT là các cột được hiển thị trong kết quả truy vấn. Việc sử dụng tên các cột trong danh sách chọn có thể là:
+
+• Tên của một số cột nào đó trong các bảng có tham gia vào truy vấn. Nếu tên cột trong các bảng trùng tên nhau thì tên cột phải được viết dưới dạng
+
+tên_bảng.tên_cột
+
+• Dấu sao (*) được sử dụng trong danh sách chọn khi cần hiển thị tất cả các cột của các bảng tham gia truy vấn.
+
+• Trong trường hợp cần hiển thị tất cả các cột của một bảng nào đó, ta sử dụng cách viết:
+
+tên_bảng.*
+
+Mệnh đề FROM trong phép nối
+
+Sau mệnh đề FROM của câu lệnh nối là danh sách tên các bảng (hay khung nhìn) tham gia vào truy vấn. Nếu ta sử dụng dấu * trong danh sách chọn thì thứ tự của
+
+các bảng liệt kê sau FROM sẽ ảnh hưởng đến thứ tự các cột được hiển thị trong kết quả truy vấn.
+
+Mệnh đề WHERE trong phép nối
+
+Khi hai hay nhiều bảng được nối với nhau, ta phải chỉ định điều kiện để thực hiện phép nối ngay sau mệnh đề WHERE. Điều kiện nối được biểu diễn dưới dạng biểu thức logic so sánh giá trị dữ liệu giữa các cột của các bảng tham gia truy vấn.
+
+Các toán tử so sánh dưới đây được sử dụng để xác định điều kiện nối
+
+Toán tử | Ý nghĩa
+= | Bằng
+> | Lớn hơn
+< | Nhỏ hơn
+>= | Lớn hơn hoặc bằng
+<= | Nhỏ hơn hoặc bằng
+<> | khác
+!> | Không lớn hơn
+!< | Không nhỏ hơn
+
+Câu lệnh dưới đây hiển thị danh sách các sinh viên với các thông tin: mã sinh viên, họ và tên, mã lớp, tên lớp và tên khoa
+
+SELECT masv,hodem,ten,sinhvien.malop,tenlop,tenkhoa FROM sinhvien,lop,khoa WHERE sinhvien.malop = lop.malop AND lop.makhoa=khoa.makhoa
+
+Trong câu lệnh trên, các bảng tham gia vào truy vấn bao gồm SINHVIEN, LOP và KHOA. Điều kiện để thực hiện phép nối giữa các bảng bao gồm hai điều kiện:
+
+sinhvien.malop = lop.malop và lop.malop = khoa.malop
+[Ghi chú tiền xử lý: Điều kiện thứ hai trong phần giải thích nguồn không khớp với câu lệnh ngay trước đó; cần đối chiếu.]
+
+Điều kiện nối giữa các bảng tTrong câu lệnh trên là điều kiện bằng giữa khoá ngoài và khoá chính của các bảng có mối quan hệ với nhau. Hay nói cách khác, điều kiện của phép nối được xác định dựa vào mối quan hệ giữa các bảng trong cơ sở dữ liệu.

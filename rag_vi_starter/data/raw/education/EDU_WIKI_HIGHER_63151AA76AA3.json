@@ -1,0 +1,17 @@
+{
+  "doc_id": "EDU_WIKI_HIGHER_63151AA76AA3",
+  "domain": "education",
+  "title": "Moodle",
+  "text": "Moodle (viết tắt của Modular Object-Oriented Dynamic Learning Environment) là một phần mềm nền cho một hệ quản trị đào tạo (LMS). Moodle được sáng lập năm 1999 bởi Martin Dougiamas, người tiếp tục điều hành và phát triển chính của dự án. Moodle hiện là phần mềm được sử dụng rộng rãi với 38.896 trang web đã đăng ký và 16.927.590 người dùng trong 1.713.438 khóa học (tính đến tháng 1 năm 2008) .\n\nMoodle được thiết kế với mục đích tạo ra những khóa học trực tuyến với sự tương tác cao. Tính mã mở cùng độ linh hoạt cao của nó giúp người phát triển có khả năng thêm vào các mô đun cần thiết một cách dễ dàng. Moodle được đăng ký theo bản quyền GNU GPL .\n\nTính năng\n\nMoodle có các tính năng cần thiết cho một hệ thống đào tạo trực tuyến, ngoài ra còn có thêm một số tính năng độc đáo (ví dụ như có thêm bộ lọc,...)\n\nMoodle được xây dựng theo phân đoạn, và nó dễ dàng được mở rộng bằng cách thêm các thành phần phụ. Cấu trúc cơ bản của Moodle hỗ trợ các thành phần phụ sau:\n\nCác trường dữ liệu (dùng cho các hoạt động liên quan đến cơ sở dữ liệu)\n\nLưu ý: Moodle là hệ thống quản lý đào tạo trực tuyến, không có phần tạo bài giảng trực tiếp (Authoring tool). Điều này cũng tốt vì nó cho phép bạn khai thác nhiều authoring tool trên thế giới. Các Authoring tool tuân thủ SCORM, AICC là:\n\nAdobe Presenter (rất tiện, gọn nhẹ) và Adobe Captivate, Adobe Authoware\n\nMicrosoft LCDS và Producer. (Miễn phí)\n\nActive Presenter (đầy đủ các công cụ)\n\nCác hệ thống tương tự\n\nNgoài Moodle, hiện có một số các phần mềm có tính năng đào tạo trực tuyến tương tự, cả miễn phí lẫn thương mại:",
+  "source_url": "https://vi.wikipedia.org/wiki/Moodle",
+  "history_url": "https://vi.wikipedia.org/w/index.php?title=Moodle&action=history",
+  "publisher": "Wikipedia tiếng Việt (các tác giả đóng góp)",
+  "license": "Creative Commons Attribution-Share Alike 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.vi",
+  "source_revision": 72289438,
+  "downloaded_at": "2026-11-23T08:17:36.837942+00:00",
+  "snapshot_sha256": "617d8b5ef0a81c6ccbae37c5729bd503996b7f0809d20f9b56594985d5a6aa3f",
+  "approved_for_research": true,
+  "collection_batch": "EDU-05",
+  "rights_note": "Extracted and modified Wikipedia text; attribute contributors via page history, identify changes, and follow CC BY-SA and other applicable terms. Standalone code, tables and images may not survive text extraction."
+}

@@ -1,0 +1,103 @@
+# Vietnamese Multi-domain RAG Retrieval — Starter Kit
+
+Bộ dữ liệu và pipeline cho đề tài đánh giá BM25, Dense Retrieval, Hybrid-RRF, Adaptive Hybrid Retrieval trên dữ liệu tiếng Việt đa lĩnh vực. Hiện đã có corpus (xem `data/processed/manifest.json`); **chưa** có bộ câu hỏi/nhãn và chưa triển khai các phương pháp truy xuất.
+
+### Trạng thái dữ liệu (corpus `multidomain-v3`)
+
+| Lĩnh vực | Tài liệu | Passage | Nguồn |
+|---|---|---|---|
+| education | 50 | 786 | Wikipedia tiếng Việt (CC BY-SA 4.0) |
+| it | 50 | 768 | Google ML Crash Course, Google Python Class (CC BY 4.0, **20 trang là bản dịch máy**), VOER SQL (CC BY 3.0), Wikipedia |
+| general | 50 | 1618 | Wikipedia tiếng Việt |
+| law | 11 | 1571 | 11 luật 2018–2024 (653 Điều), PDF Công báo có lớp text từ vanban.chinhphu.vn — xem `scripts/collect_official_law01.py` (đợt LAW-01, LAW-02) |
+
+Ghi chú khi phân tích:
+- Tài liệu education/it/general được cắt còn ~4000 từ đầu (`--max-doc-words`, cắt tại ranh giới đoạn văn; trường `truncated_from_words` ghi độ dài gốc). Văn bản luật không bị cắt.
+- Tài liệu `machine_translated: true` có thuật ngữ không nhất quán (vd. accuracy và precision đều dịch là "độ chính xác").
+- Văn bản luật là bản gốc tại thời điểm ban hành, `legal_status: NOT_VERIFIED_FOR_AS_OF_DATE`; không dùng để kết luận hiệu lực hiện hành.
+- Bị loại ở LAW-02: 6 văn bản PDF scan (43/2019, 46/2019, 68/2020, 49/2019, 57/2020, 44/2019) và 2 văn bản tách 2 tệp PDF (45/2024, 36/2024; có thể ghép thủ công nếu cần).
+
+## 1. Tổ chức
+
+- `data/raw/education`, `it`, `law`, `general`: tệp nguồn và metadata.
+- `data/processed/documents.jsonl`: tài liệu sạch và nguồn gốc.
+- `data/processed/passages.jsonl`: đoạn văn bản dùng cho mọi baseline.
+- `data/processed/manifest.json`: lưu tham số và phiên bản dữ liệu.
+- `data/eval/queries.jsonl`: câu hỏi tự viết và duyệt.
+- `data/eval/qrels.jsonl`: cặp câu hỏi–passage có liên quan.
+- `config/wiki_titles.txt`: tiêu đề Wikipedia cần lấy thử.
+- `docs/annotation_guide.md`: hướng dẫn gán nhãn.
+
+## 2. Chuẩn bị môi trường (Windows PowerShell)
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Nếu PowerShell không cho activate, dùng lệnh `\.venv\Scripts\python.exe` thay cho `python`.
+
+## 3. Thu thập thử Wikipedia tiếng Việt
+
+Kiểm tra giấy phép và nghĩa vụ ghi công. Cần cung cấp User-Agent có thông tin liên hệ thực (không dùng email ví dụ):
+
+```powershell
+python scripts/collect_viwiki.py --user-agent "VietnameseRAGResearch/0.1 (contact: your-real-contact@example.org)"
+```
+
+Tên trong `config/wiki_titles.txt` chỉ là chủ đề mẫu, trang có thể thay đổi hoặc trả lỗi API. Chạy online, giữ tần suất thấp, tuân thủ retry/rate limit và điều khoản Wikimedia. Khi gặp thất bại không vượt qua chặn bảo vệ bằng cách lách kỹ thuật.
+
+## 4. Tài liệu thu thập thủ công
+
+1. Tải một tệp `.txt`, `.md` hoặc PDF **có thể trích xuất chữ** vào `data/raw/<domain>/`.
+2. Tạo JSON cùng tên gốc nhưng đuôi `.meta.json`. VD: `quy_che.pdf` -> `quy_che.meta.json`.
+3. Xem `docs/example_metadata.json` rồi sửa: tiêu đề, URL tài liệu thật, đơn vị xuất bản, giấy phép/quyền sử dụng, ghi chú. `approved_for_research` chỉ bật true sau khi đã kiểm tra và có cơ sở sử dụng, **không phải** do script cấp phép.
+4. Không nạp tệp nếu PDF scan chỉ có ảnh, hoặc thiếu quyền sử dụng.
+
+## 5. Chuẩn hóa và chia đoạn
+
+```powershell
+python scripts/tag_machine_translation.py          # gắn cờ dịch máy cho trang Google từ snapshot HTML
+python scripts/build_corpus.py --corpus-version multidomain-v3 --chunk-words 180 --overlap-words 40 --max-doc-words 4000
+python scripts/check_corpus_quality.py             # phải in STRUCTURE: PASS
+python scripts/audit_dataset.py
+```
+
+Cách chia đoạn (`paragraph-pack-v1+law-article-v1`):
+
+- **Tài liệu thường:** gom các đoạn văn liền nhau thành passage tối đa 180 từ, không cắt ngang đoạn văn (trừ đoạn > 180 từ thì dùng cửa sổ trượt). Passage sau lặp lại tối đa 40 từ cuối của passage trước. Phần đuôi < 30 từ được nhập vào passage trước.
+- **Văn bản luật:** bỏ header "CÔNG BÁO/Số…" và khối chữ ký số, nối các dòng bị ngắt do PDF, chia theo **Điều** (một passage không chứa hai Điều). Trường `section` ghi `Chương … > Mục … | Điều …`.
+- **Lọc ngoại ngữ:** bỏ đoạn văn ≥ 25 từ có < 10% từ mang dấu tiếng Việt (vd. danh sách tên trường các nước). Không áp dụng cho IT vì code/SQL hợp lệ cũng ít dấu.
+- **Bất biến** (được `check_corpus_quality.py` kiểm tra): `passage.text == doc.text.split()[word_start : word_start + word_count]`; `manifest.passages_sha256` khớp tệp passages.
+- **Tiêu đề / `section` không ghép vào `text`.** Nếu muốn ghép (thường có lợi cho dense retrieval) thì làm ở bước xây chỉ mục và áp dụng như nhau cho mọi phương pháp; như vậy qrels không bị ảnh hưởng.
+
+Chia theo số từ cách nhau bởi khoảng trắng, không phải tokenizer tiếng Việt; tách từ (pyvi/underthesea) nếu dùng thì thực hiện ở bước index BM25. Nếu thay đổi chunking sau khi gán qrels, **phải gán lại nhãn**.
+
+## 6. Gán nhãn đánh giá
+
+Dùng hai JSONL rỗng trong `data/eval`. Tham khảo ví dụ minh họa dưới đây (ID chỉ minh họa, không nạp ví dụ này vào tập đánh giá thật):
+
+`queries.jsonl`:
+```json
+{"query_id":"Q0001","query":"Sinh viên được xét tốt nghiệp khi đáp ứng điều kiện nào?","domain":"education","query_type":"paraphrase","split":"dev"}
+```
+
+`qrels.jsonl`:
+```json
+{"query_id":"Q0001","passage_id":"EDU_DEMO_P0003","relevance":2}
+```
+
+Thay `EDU_DEMO_P0003` bằng passage ID **có thật** trong `passages.jsonl`, xác minh nội dung trước khi gán nhãn. Không giả định câu hỏi minh họa là câu hỏi có đáp án trong corpus.
+
+## 7. Quy tắc nghiên cứu
+
+- Đóng băng và version dữ liệu trước đo baseline, giữ nguyên queries/qrels, chunking.
+- Điều chỉnh tham số bằng `dev`, không tối ưu trên `test`.
+- Ghi URL, giấy phép, ngày tải, tác giả/nơi phát hành, phiên bản; tuân thủ quy định nguồn.
+- Tránh trùng tài liệu, nội dung rỗng, PDF scan, lỗi dấu tiếng Việt.
+- Dữ liệu luật cần ghi ngày hiệu lực/trạng thái văn bản; dữ liệu giáo dục thay đổi theo năm học.
+- Bộ này chỉ hỗ trợ giai đoạn xây dựng corpus/evaluation và chưa triển khai BM25/Dense/Hybrid.
+- Khi viết câu hỏi cho tài liệu dịch máy, dùng thuật ngữ chuẩn tiếng Việt/tiếng Anh thay vì sao chép thuật ngữ dịch sai; ghi nhận các ca lệch thuật ngữ để phân tích lỗi.
+- Bản OCR `source_snapshots/official_law01/ocr_review/` (Luật BVDLCN) chất lượng thấp (dính chữ, mất dấu) nên **chưa** đưa vào corpus.

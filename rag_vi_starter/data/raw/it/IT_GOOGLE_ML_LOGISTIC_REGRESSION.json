@@ -1,0 +1,17 @@
+{
+  "doc_id": "IT_GOOGLE_ML_LOGISTIC_REGRESSION",
+  "domain": "it",
+  "title": "Hồi quy logistic",
+  "text": "Trong Mô-đun hồi quy tuyến tính , bạn đã tìm hiểu cách xây dựng mô hình để đưa ra dự đoán dạng số liên tục, chẳng hạn như hiệu suất nhiên liệu của ô tô. Nhưng nếu bạn muốn xây dựng một mô hình để trả lời các câu hỏi như \"Hôm nay trời có mưa không?\" hoặc \"Email này có phải là thư rác không?\"\n\nMô-đun này giới thiệu một loại mô hình hồi quy mới có tên là hồi quy logistic . Mô hình này được thiết kế để dự đoán xác suất của một kết quả nhất định.",
+  "source_url": "https://developers.google.com/machine-learning/crash-course/logistic-regression?hl=vi",
+  "publisher": "Google for Developers / Machine Learning Crash Course",
+  "license": "CC BY 4.0 (page notice; exceptions may apply)",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "downloaded_at": "2026-11-19T10:48:29.667368+00:00",
+  "source_revision": "6dac654c5064c526484c5ab9db45137eb3d3ff090f12c6e30a3ff4b5e2984085",
+  "approved_for_research": true,
+  "rights_note": "Text only; removed UI, standalone code blocks, tables, figures and media; verify exceptions and attribute source; source_revision is SHA-256 of HTML snapshot. Translation and formula fidelity need manual review.",
+  "machine_translated": true,
+  "machine_translation_evidence": "source_snapshots/google_ml/IT_GOOGLE_ML_LOGISTIC_REGRESSION.html: language.machineTranslated=True",
+  "translation_note": "Bản dịch máy của Google; thuật ngữ có thể sai/không nhất quán (vd. accuracy và precision cùng dịch là \"độ chính xác\"). Không dùng làm chuẩn thuật ngữ khi viết câu hỏi."
+}

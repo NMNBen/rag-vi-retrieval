@@ -1,0 +1,17 @@
+{
+  "doc_id": "IT_GOOGLE_ML_EMBEDDINGS",
+  "domain": "it",
+  "title": "Mục nhúng",
+  "text": "Tưởng tượng rằng bạn đang phát triển một ứng dụng đề xuất món ăn cho phép người dùng nhập vào món ăn yêu thích của bản thân và ứng dụng sẽ gợi ý các món ăn tương tự mà họ có thể thích. Bạn muốn xây dựng một mô hình học máy (ML) có khả năng dự đoán mức độ tương đồng giữa các món ăn để ứng dụng có thể đưa ra các đề xuất chất lượng cao (\"Vì bạn thích bánh kếp, chúng tôi xin đề xuất bánh crepe\").\n\nĐể huấn luyện mô hình, bạn tuyển chọn một tập dữ liệu gồm 5.000 món ăn phổ biến, bao gồm borscht , bánh mì kẹp xúc xích , rau trộn , pizza , và shawarma .\n\nBạn tạo một tính năng meal sử dụng biểu diễn mã one-hot cho từng món ăn trong tập dữ liệu. Mã hoá là quá trình chọn ra dạng biểu diễn số ban đầu cho dữ liệu nhằm phục vụ việc huấn luyện mô hình.\n\nCác lỗi khi biểu diễn dữ liệu thưa\n\nKhi xem lại các mã one-hot, bạn sẽ nhận thấy một số vấn đề với cách biểu diễn dữ liệu này.\n\nSố lượng trọng số. Các vectơ đầu vào có kích thước lớn đồng nghĩa với việc mạng nơron sẽ có một lượng lớn trọng số . Với M phần tử trong mã one-hot và N nút trong lớp đầu tiên của mạng sau lớp đầu vào, mô hình sẽ phải huấn luyện trọng số MxN chỉ riêng cho lớp đó.\n\nSố lượng điểm dữ liệu. Mô hình của bạn càng có nhiều trọng số, thì bạn càng có nhiều dữ liệu cần huấn luyện một cách hiệu quả.\n\nKhối lượng tính toán. Mô hình của bạn càng có nhiều trọng số, thì bạn càng cần nhiều hoạt động tính toán để huấn luyện và sử dụng mô hình. Tác vụ này rất dễ vượt quá khả năng xử lý của phần cứng mà bạn có.\n\nDung lượng bộ nhớ. Mô hình của bạn càng có nhiều trọng số, thì các trình tăng tốc càng cần nhiều dung lượng bộ nhớ để huấn luyện và phân phát mô hình. Việc mở rộng mô hình một cách hiệu quả rất khó khăn.\n\nKhó khăn khi hỗ trợ học máy trên thiết bị (ODML) . Nếu bạn muốn chạy mô hình ML trực tiếp trên thiết bị cục bộ (thay vì phân phát từ máy chủ), bạn sẽ cần tập trung vào việc thu nhỏ mô hình và giảm số lượng trọng số.\n\nTrong mô-đun này, bạn sẽ học cách tạo các mục nhúng – các biểu diễn ít chiều hơn của dữ liệu thưa – để giải quyết các vấn đề trên.",
+  "source_url": "https://developers.google.com/machine-learning/crash-course/embeddings?hl=vi",
+  "publisher": "Google for Developers / Machine Learning Crash Course",
+  "license": "CC BY 4.0 (page notice; exceptions may apply)",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "downloaded_at": "2026-11-19T10:48:46.356177+00:00",
+  "source_revision": "21aa79a1f0f4c3c1745870ef29d694f5ed83d389ac920b27daed683dcf9e8fc0",
+  "approved_for_research": true,
+  "rights_note": "Text only; removed UI, standalone code blocks, tables, figures and media; verify exceptions and attribute source; source_revision is SHA-256 of HTML snapshot. Translation and formula fidelity need manual review.",
+  "machine_translated": false,
+  "machine_translation_evidence": "source_snapshots/google_ml/IT_GOOGLE_ML_EMBEDDINGS.html: language.machineTranslated=False",
+  "translation_note": null
+}

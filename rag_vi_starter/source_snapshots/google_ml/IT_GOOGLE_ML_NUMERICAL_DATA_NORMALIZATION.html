@@ -1,0 +1,5044 @@
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html 
+      lang="vi-x-mtfrom-en"
+      dir="ltr">
+  <head>
+    <meta name="google-signin-client-id" content="721724668570-nbkv1cfusk7kk4eni4pjvepaus73b13t.apps.googleusercontent.com"><meta name="google-signin-scope"
+          content="profile email https://www.googleapis.com/auth/developerprofiles https://www.googleapis.com/auth/developerprofiles.award https://www.googleapis.com/auth/devprofiles.full_control.firstparty"><meta property="og:site_name" content="Google for Developers">
+    <meta property="og:type" content="website"><meta name="theme-color" content="#fff"><meta charset="utf-8">
+    <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+
+    <link rel="manifest" href="/_pwa/developers/manifest.json"
+          crossorigin="use-credentials">
+    <link rel="preconnect" href="//www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="//fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="//www.google-analytics.com" crossorigin><link rel="stylesheet" href="//fonts.googleapis.com/css?family=Google+Sans:400,500|Roboto:400,400italic,500,500italic,700,700italic|Roboto+Mono:400,500,700&display=swap">
+      <link rel="stylesheet"
+            href="//fonts.googleapis.com/css2?family=Material+Icons&family=Material+Symbols+Outlined&display=block"><link rel="stylesheet" href="//fonts.googleapis.com/css?family=Noto+Sans"><link rel="stylesheet" href="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/developers/css/app.css">
+      <link rel="shortcut icon" href="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/developers/images/favicon-new.png">
+    <link rel="apple-touch-icon" href="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/developers/images/touchicon-180-new.png"><link rel="canonical" href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=vi"><link rel="search" type="application/opensearchdescription+xml"
+            title="Google for Developers" href="https://developers.google.com/s/opensearch.xml?hl=vi">
+      <link rel="alternate" hreflang="en"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization" /><link rel="alternate" hreflang="x-default" href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization" /><link rel="alternate" hreflang="ar"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=ar" /><link rel="alternate" hreflang="bn"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=bn" /><link rel="alternate" hreflang="zh-Hans"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=zh-cn" /><link rel="alternate" hreflang="zh-Hant"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=zh-tw" /><link rel="alternate" hreflang="fa"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=fa" /><link rel="alternate" hreflang="fr"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=fr" /><link rel="alternate" hreflang="de"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=de" /><link rel="alternate" hreflang="he"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=he" /><link rel="alternate" hreflang="hi"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=hi" /><link rel="alternate" hreflang="id"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=id" /><link rel="alternate" hreflang="it"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=it" /><link rel="alternate" hreflang="ja"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=ja" /><link rel="alternate" hreflang="ko"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=ko" /><link rel="alternate" hreflang="pl"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=pl" /><link rel="alternate" hreflang="pt-BR"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=pt-br" /><link rel="alternate" hreflang="ru"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=ru" /><link rel="alternate" hreflang="es-419"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=es-419" /><link rel="alternate" hreflang="th"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=th" /><link rel="alternate" hreflang="tr"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=tr" /><link rel="alternate" hreflang="uk"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=uk" /><link rel="alternate" hreflang="vi"
+          href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=vi" /><link rel="alternate" type="text/markdown" href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization.md.txt"><title>Dữ liệu số: Chuẩn hoá &nbsp;|&nbsp; Machine Learning &nbsp;|&nbsp; Google for Developers</title>
+
+<meta property="og:title" content="Dữ liệu số: Chuẩn hoá &nbsp;|&nbsp; Machine Learning &nbsp;|&nbsp; Google for Developers"><meta name="description" content="Tìm hiểu các kỹ thuật chuẩn hoá dữ liệu khác nhau—chia tỷ lệ tuyến tính, chia tỷ lệ điểm Z, chia tỷ lệ nhật ký và cắt đoạn, cũng như thời điểm sử dụng chúng.">
+  <meta property="og:description" content="Tìm hiểu các kỹ thuật chuẩn hoá dữ liệu khác nhau—chia tỷ lệ tuyến tính, chia tỷ lệ điểm Z, chia tỷ lệ nhật ký và cắt đoạn, cũng như thời điểm sử dụng chúng."><meta property="og:url" content="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=vi"><meta property="og:image" content="https://developers.google.com/static/machine-learning/crash-course/images/mlcc-hero.png?hl=vi">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675"><meta property="og:locale" content="vi"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    
+    "headline": "Dữ liệu số: Chuẩn hoá"
+  }
+</script><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Machine Learning",
+      "item": "https://developers.google.com/machine-learning"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Dữ liệu số: Chuẩn hoá",
+      "item": "https://developers.google.com/machine-learning/crash-course/numerical-data/normalization"
+    }]
+  }
+  </script><link rel="alternate machine-translated-from" hreflang="en"
+        href="https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=en">
+  
+
+  
+
+  
+
+  
+
+
+    </head>
+  <body class="color-scheme--light"
+        template="page"
+        theme="white"
+        type="article"
+        
+        
+        
+        layout="docs"
+        
+        
+        
+        
+        
+          
+            concierge='closed'
+          
+        
+        display-toc
+        pending>
+  
+    <devsite-progress type="indeterminate" id="app-progress"></devsite-progress>
+  
+  
+    <a href="#main-content" class="skip-link button">
+      
+      Chuyển ngay đến nội dung chính
+    </a>
+    <section class="devsite-wrapper">
+      <devsite-cookie-notification-bar></devsite-cookie-notification-bar>
+        <devsite-header role="banner">
+  
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="devsite-header--inner" data-nosnippet>
+  <div class="devsite-top-logo-row-wrapper-wrapper">
+    <div class="devsite-top-logo-row-wrapper">
+      <div class="devsite-top-logo-row">
+        <button type="button" id="devsite-hamburger-menu"
+          class="devsite-header-icon-button button-flat material-icons gc-analytics-event"
+          data-category="Site-Wide Custom Events"
+          data-label="Navigation menu button"
+          visually-hidden
+          aria-label="Mở trình đơn">
+        </button>
+        
+<div class="devsite-product-name-wrapper">
+
+  
+    
+  
+
+
+
+  
+  
+  <span class="devsite-product-name">
+    <ul class="devsite-breadcrumb-list"
+  >
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+    
+    
+      
+      
+        
+  <a href="https://developers.google.com/machine-learning?hl=vi"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Upper Header"
+      
+        data-value="1"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="1"
+      
+        track-metadata-eventdetail="Machine Learning"
+      
+    >
+    
+          Machine Learning
+        
+  </a>
+  
+      
+    
+  </li>
+  
+</ul>
+  </span>
+
+</div>
+        <div class="devsite-top-logo-row-middle">
+          <div class="devsite-header-upper-tabs">
+            
+              
+              
+  <devsite-tabs class="upper-tabs">
+
+    <nav class="devsite-tabs-wrapper" aria-label="Thẻ cấp trên">
+      
+        
+          <tab class="devsite-dropdown
+    
+    devsite-active
+    
+    ">
+  
+    <a href="https://developers.google.com/machine-learning/crash-course?hl=vi"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course?hl=vi"
+    
+       track-type="nav"
+       track-metadata-position="nav - khái niệm về học máy"
+       track-metadata-module="primary nav"
+       aria-label="Khái niệm về học máy, selected" 
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Khái niệm về học máy"
+         
+           track-name="khái niệm về học máy"
+         
+       >
+    Khái niệm về học máy
+  
+    </a>
+    
+      <button
+         aria-haspopup="menu"
+         aria-expanded="false"
+         aria-label="Trình đơn thả xuống cho Khái niệm về học máy"
+         track-type="nav"
+         track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course?hl=vi"
+         track-metadata-position="nav - khái niệm về học máy"
+         track-metadata-module="primary nav"
+         
+          
+            data-category="Site-Wide Custom Events"
+          
+            data-label="Tab: Khái niệm về học máy"
+          
+            track-name="khái niệm về học máy"
+          
+        
+         class="devsite-tabs-dropdown-toggle devsite-icon devsite-icon-arrow-drop-down"></button>
+    
+  
+  <div class="devsite-tabs-dropdown" role="menu" aria-label="submenu" hidden>
+    <div class="devsite-tabs-dropdown-content">
+      
+      
+        <div class="devsite-tabs-dropdown-column
+                    ">
+          
+            <ul class="devsite-tabs-dropdown-section
+                       ">
+              
+                <li class="devsite-nav-title" role="heading" tooltip>Giới thiệu</li>
+              
+              
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/intro-to-ml?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/intro-to-ml?hl=vi"
+                     track-metadata-position="nav - khái niệm về học máy"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="giới thiệu"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Giới thiệu về máy học
+                    </div>
+                    
+                  </a>
+                </li>
+              
+            </ul>
+          
+            <ul class="devsite-tabs-dropdown-section
+                       ">
+              
+                <li class="devsite-nav-title" role="heading" tooltip>Mô hình học máy</li>
+              
+              
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/crash-course/linear-regression?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course/linear-regression?hl=vi"
+                     track-metadata-position="nav - khái niệm về học máy"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="giới thiệu"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Hồi quy tuyến tính
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/crash-course/logistic-regression?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course/logistic-regression?hl=vi"
+                     track-metadata-position="nav - khái niệm về học máy"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="giới thiệu"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Hồi quy logistic
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/crash-course/classification?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course/classification?hl=vi"
+                     track-metadata-position="nav - khái niệm về học máy"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="giới thiệu"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Phân loại
+                    </div>
+                    
+                  </a>
+                </li>
+              
+            </ul>
+          
+            <ul class="devsite-tabs-dropdown-section
+                       ">
+              
+                <li class="devsite-nav-title" role="heading" tooltip>Dữ liệu</li>
+              
+              
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/crash-course/numerical-data?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course/numerical-data?hl=vi"
+                     track-metadata-position="nav - khái niệm về học máy"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="giới thiệu"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Làm việc với dữ liệu dạng số
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/crash-course/categorical-data?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course/categorical-data?hl=vi"
+                     track-metadata-position="nav - khái niệm về học máy"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="giới thiệu"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Làm việc với dữ liệu dạng danh mục
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/crash-course/overfitting?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course/overfitting?hl=vi"
+                     track-metadata-position="nav - khái niệm về học máy"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="giới thiệu"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Tập dữ liệu, khái quát hoá và điều chỉnh quá mức
+                    </div>
+                    
+                  </a>
+                </li>
+              
+            </ul>
+          
+            <ul class="devsite-tabs-dropdown-section
+                       ">
+              
+                <li class="devsite-nav-title" role="heading" tooltip>Mô hình học máy nâng cao</li>
+              
+              
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/crash-course/neural-networks?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course/neural-networks?hl=vi"
+                     track-metadata-position="nav - khái niệm về học máy"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="giới thiệu"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Mạng nơron
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/crash-course/embeddings?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course/embeddings?hl=vi"
+                     track-metadata-position="nav - khái niệm về học máy"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="giới thiệu"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Mục nhúng
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/crash-course/llm?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course/llm?hl=vi"
+                     track-metadata-position="nav - khái niệm về học máy"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="giới thiệu"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Giới thiệu về mô hình ngôn ngữ lớn
+                    </div>
+                    
+                  </a>
+                </li>
+              
+            </ul>
+          
+            <ul class="devsite-tabs-dropdown-section
+                       ">
+              
+                <li class="devsite-nav-title" role="heading" tooltip>Học máy trong thực tế</li>
+              
+              
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/crash-course/production-ml-systems?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course/production-ml-systems?hl=vi"
+                     track-metadata-position="nav - khái niệm về học máy"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="giới thiệu"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Hệ thống học máy chính thức
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/crash-course/automl?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course/automl?hl=vi"
+                     track-metadata-position="nav - khái niệm về học máy"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="giới thiệu"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Học máy tự động
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/crash-course/fairness?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course/fairness?hl=vi"
+                     track-metadata-position="nav - khái niệm về học máy"
+                     track-metadata-module="tertiary nav"
+                     
+                       track-metadata-module_headline="giới thiệu"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Tính công bằng
+                    </div>
+                    
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </div>
+      
+    </div>
+  </div>
+</tab>
+        
+      
+        
+          <tab  >
+            
+    <a href="https://developers.google.com/machine-learning/foundational-courses?hl=vi"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://developers.google.com/machine-learning/foundational-courses?hl=vi"
+    
+       track-type="nav"
+       track-metadata-position="nav - khoá học cơ bản"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Khoá học cơ bản"
+         
+           track-name="khoá học cơ bản"
+         
+       >
+    Khoá học cơ bản
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab  >
+            
+    <a href="https://developers.google.com/machine-learning/advanced-courses?hl=vi"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://developers.google.com/machine-learning/advanced-courses?hl=vi"
+    
+       track-type="nav"
+       track-metadata-position="nav - khoá học nâng cao"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Khoá học nâng cao"
+         
+           track-name="khoá học nâng cao"
+         
+       >
+    Khoá học nâng cao
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab  >
+            
+    <a href="https://developers.google.com/machine-learning/guides?hl=vi"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://developers.google.com/machine-learning/guides?hl=vi"
+    
+       track-type="nav"
+       track-metadata-position="nav - hướng dẫn"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Hướng dẫn"
+         
+           track-name="hướng dẫn"
+         
+       >
+    Hướng dẫn
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab class="devsite-dropdown
+    
+    
+    
+    ">
+  
+    <a href="https://developers.google.com/machine-learning/glossary?hl=vi"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://developers.google.com/machine-learning/glossary?hl=vi"
+    
+       track-type="nav"
+       track-metadata-position="nav - bảng chú giải thuật ngữ"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Bảng chú giải thuật ngữ"
+         
+           track-name="bảng chú giải thuật ngữ"
+         
+       >
+    Bảng chú giải thuật ngữ
+  
+    </a>
+    
+      <button
+         aria-haspopup="menu"
+         aria-expanded="false"
+         aria-label="Trình đơn thả xuống cho Bảng chú giải thuật ngữ"
+         track-type="nav"
+         track-metadata-eventdetail="https://developers.google.com/machine-learning/glossary?hl=vi"
+         track-metadata-position="nav - bảng chú giải thuật ngữ"
+         track-metadata-module="primary nav"
+         
+          
+            data-category="Site-Wide Custom Events"
+          
+            data-label="Tab: Bảng chú giải thuật ngữ"
+          
+            track-name="bảng chú giải thuật ngữ"
+          
+        
+         class="devsite-tabs-dropdown-toggle devsite-icon devsite-icon-arrow-drop-down"></button>
+    
+  
+  <div class="devsite-tabs-dropdown" role="menu" aria-label="submenu" hidden>
+    <div class="devsite-tabs-dropdown-content">
+      
+      
+        <div class="devsite-tabs-dropdown-column
+                    ">
+          
+            <ul class="devsite-tabs-dropdown-section
+                       ">
+              
+              
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/glossary?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/glossary?hl=vi"
+                     track-metadata-position="nav - bảng chú giải thuật ngữ"
+                     track-metadata-module="tertiary nav"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Tất cả các điều khoản
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/glossary/agent?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/glossary/agent?hl=vi"
+                     track-metadata-position="nav - bảng chú giải thuật ngữ"
+                     track-metadata-module="tertiary nav"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Khả năng của trợ lý AI
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/glossary/clustering?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/glossary/clustering?hl=vi"
+                     track-metadata-position="nav - bảng chú giải thuật ngữ"
+                     track-metadata-module="tertiary nav"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Tạo cụm
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/glossary/df?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/glossary/df?hl=vi"
+                     track-metadata-position="nav - bảng chú giải thuật ngữ"
+                     track-metadata-module="tertiary nav"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Rừng quyết định
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/glossary/fundamentals?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/glossary/fundamentals?hl=vi"
+                     track-metadata-position="nav - bảng chú giải thuật ngữ"
+                     track-metadata-module="tertiary nav"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Nguyên tắc cơ bản
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/glossary/googlecloud?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/glossary/googlecloud?hl=vi"
+                     track-metadata-position="nav - bảng chú giải thuật ngữ"
+                     track-metadata-module="tertiary nav"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      GCP
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/glossary/generative?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/glossary/generative?hl=vi"
+                     track-metadata-position="nav - bảng chú giải thuật ngữ"
+                     track-metadata-module="tertiary nav"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      AI tạo sinh
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/glossary/metrics?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/glossary/metrics?hl=vi"
+                     track-metadata-position="nav - bảng chú giải thuật ngữ"
+                     track-metadata-module="tertiary nav"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      Các chỉ số
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/glossary/responsible-ai?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/glossary/responsible-ai?hl=vi"
+                     track-metadata-position="nav - bảng chú giải thuật ngữ"
+                     track-metadata-module="tertiary nav"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      AI có trách nhiệm
+                    </div>
+                    
+                  </a>
+                </li>
+              
+                <li class="devsite-nav-item">
+                  <a href="https://developers.google.com/machine-learning/glossary/tensorflow?hl=vi"
+                    
+                     track-type="nav"
+                     track-metadata-eventdetail="https://developers.google.com/machine-learning/glossary/tensorflow?hl=vi"
+                     track-metadata-position="nav - bảng chú giải thuật ngữ"
+                     track-metadata-module="tertiary nav"
+                     
+                     tooltip
+                  >
+                    
+                    <div class="devsite-nav-item-title">
+                      TensorFlow
+                    </div>
+                    
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </div>
+      
+    </div>
+  </div>
+</tab>
+        
+      
+    </nav>
+
+  </devsite-tabs>
+
+            
+           </div>
+          
+<devsite-search
+    enable-signin
+    enable-search
+    enable-suggestions
+      enable-query-completion
+    
+    enable-search-summaries
+    project-name="Machine Learning"
+    tenant-name="Google for Developers"
+    project-scope="/machine-learning"
+    url-scoped="https://developers.google.com/s/results/machine-learning?hl=vi"
+    
+    
+    
+    >
+  <form class="devsite-search-form" action="https://developers.google.com/s/results?hl=vi" method="GET">
+    <div class="devsite-search-container">
+      <button type="button"
+              search-open
+              class="devsite-search-button devsite-header-icon-button button-flat material-icons"
+              
+              aria-label="Mở hộp tìm kiếm"></button>
+      <div class="devsite-searchbox">
+        <input
+          aria-activedescendant=""
+          aria-autocomplete="list"
+          
+          aria-label="Tìm kiếm"
+          aria-expanded="false"
+          aria-haspopup="listbox"
+          autocomplete="off"
+          class="devsite-search-field devsite-search-query"
+          name="q"
+          
+          placeholder="Tìm kiếm"
+          role="combobox"
+          type="text"
+          value=""
+          >
+          <div class="devsite-search-image material-icons" aria-hidden="true">
+            
+              <svg class="devsite-search-ai-image" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_6641_386)">
+                    <path d="M19.6 21L13.3 14.7C12.8 15.1 12.225 15.4167 11.575 15.65C10.925 15.8833 10.2333 16 9.5 16C7.68333 16 6.14167 15.375 4.875 14.125C3.625 12.8583 3 11.3167 3 9.5C3 7.68333 3.625 6.15 4.875 4.9C6.14167 3.63333 7.68333 3 9.5 3C10.0167 3 10.5167 3.05833 11 3.175C11.4833 3.275 11.9417 3.43333 12.375 3.65L10.825 5.2C10.6083 5.13333 10.3917 5.08333 10.175 5.05C9.95833 5.01667 9.73333 5 9.5 5C8.25 5 7.18333 5.44167 6.3 6.325C5.43333 7.19167 5 8.25 5 9.5C5 10.75 5.43333 11.8167 6.3 12.7C7.18333 13.5667 8.25 14 9.5 14C10.6667 14 11.6667 13.625 12.5 12.875C13.35 12.1083 13.8417 11.15 13.975 10H15.975C15.925 10.6333 15.7833 11.2333 15.55 11.8C15.3333 12.3667 15.05 12.8667 14.7 13.3L21 19.6L19.6 21ZM17.5 12C17.5 10.4667 16.9667 9.16667 15.9 8.1C14.8333 7.03333 13.5333 6.5 12 6.5C13.5333 6.5 14.8333 5.96667 15.9 4.9C16.9667 3.83333 17.5 2.53333 17.5 0.999999C17.5 2.53333 18.0333 3.83333 19.1 4.9C20.1667 5.96667 21.4667 6.5 23 6.5C21.4667 6.5 20.1667 7.03333 19.1 8.1C18.0333 9.16667 17.5 10.4667 17.5 12Z" fill="#5F6368"/>
+                  </g>
+                <defs>
+                <clipPath id="clip0_6641_386">
+                <rect width="24" height="24" fill="white"/>
+                </clipPath>
+                </defs>
+              </svg>
+            
+          </div>
+          <div class="devsite-search-shortcut-icon-container" aria-hidden="true">
+            <kbd class="devsite-search-shortcut-icon">/</kbd>
+          </div>
+      </div>
+    </div>
+  </form>
+  <button type="button"
+          search-close
+          class="devsite-search-button devsite-header-icon-button button-flat material-icons"
+          
+          aria-label="Đóng hộp tìm kiếm"></button>
+</devsite-search>
+
+        </div>
+
+        
+
+          
+
+          
+
+          
+
+          
+
+          
+<devsite-language-selector>
+  <ul role="presentation">
+    
+    
+    <li role="presentation">
+      <a role="menuitem" lang="en"
+        >English</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="de"
+        >Deutsch</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="es"
+        >Español</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="es_419"
+        >Español – América Latina</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="fr"
+        >Français</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="id"
+        >Indonesia</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="it"
+        >Italiano</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="pl"
+        >Polski</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="pt_br"
+        >Português – Brasil</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="vi"
+        >Tiếng Việt</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="tr"
+        >Türkçe</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ru"
+        >Русский</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="uk"
+        >Українська</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="he"
+        >עברית</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ar"
+        >العربيّة</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="fa"
+        >فارسی</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="hi"
+        >हिंदी</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="bn"
+        >বাংলা</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="th"
+        >ภาษาไทย</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="zh_cn"
+        >中文 – 简体</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="zh_tw"
+        >中文 – 繁體</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ja"
+        >日本語</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ko"
+        >한국어</a>
+    </li>
+    
+  </ul>
+</devsite-language-selector>
+
+
+          
+
+        
+
+        
+          <devsite-user 
+                        
+                        
+                          enable-profiles
+                        
+                        
+                          fp-auth
+                        
+                        id="devsite-user">
+            
+              
+              <span class="button devsite-top-button" aria-hidden="true" visually-hidden>Đăng nhập</span>
+            
+          </devsite-user>
+        
+        
+        
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="devsite-collapsible-section
+    ">
+    <div class="devsite-header-background">
+      
+        
+          <div class="devsite-product-id-row"
+           >
+            <div class="devsite-product-description-row">
+              
+                
+                <div class="devsite-product-id">
+                  
+                  
+                  
+                    <ul class="devsite-breadcrumb-list"
+  >
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+    
+    
+      
+        
+  <a href="https://developers.google.com/machine-learning/crash-course?hl=vi"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Lower Header"
+      
+        data-value="1"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="1"
+      
+        track-metadata-eventdetail=""
+      
+    >
+    
+          Khái niệm về học máy
+        
+  </a>
+  
+      
+    
+  </li>
+  
+</ul>
+                </div>
+                
+              
+              
+            </div>
+            
+          </div>
+          
+        
+      
+      
+        <div class="devsite-doc-set-nav-row">
+          
+          
+            
+            
+  <devsite-tabs class="lower-tabs">
+
+    <nav class="devsite-tabs-wrapper" aria-label="Thẻ cấp dưới">
+      
+        
+          <tab  >
+            
+    <a href="https://developers.google.com/machine-learning/crash-course?hl=vi"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course?hl=vi"
+    
+       track-type="nav"
+       track-metadata-position="nav - trang chủ"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Trang chủ"
+         
+           track-name="trang chủ"
+         
+       >
+    Trang chủ
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab  class="devsite-active">
+            
+    <a href="https://developers.google.com/machine-learning/crash-course/prereqs-and-prework?hl=vi"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://developers.google.com/machine-learning/crash-course/prereqs-and-prework?hl=vi"
+    
+       track-type="nav"
+       track-metadata-position="nav - crash course"
+       track-metadata-module="primary nav"
+       aria-label="Crash Course, selected" 
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Crash Course"
+         
+           track-name="crash course"
+         
+       >
+    Crash Course
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+    </nav>
+
+  </devsite-tabs>
+
+          
+          
+        </div>
+      
+    </div>
+  </div>
+
+</div>
+
+
+
+  
+
+  
+</devsite-header>
+        <devsite-book-nav scrollbars >
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="devsite-book-nav-filter"
+     >
+  <span class="filter-list-icon material-icons" aria-hidden="true"></span>
+  <input type="text"
+         placeholder="Lọc"
+         
+         aria-label="Nhập để lọc"
+         role="searchbox">
+  
+  <span class="filter-clear-button hidden"
+        data-title="Xoá bộ lọc"
+        aria-label="Xoá bộ lọc"
+        role="button"
+        tabindex="0"></span>
+</div>
+
+<nav class="devsite-book-nav devsite-nav nocontent" data-nosnippet
+     aria-label="Trình đơn bên">
+  <div class="devsite-mobile-header">
+    <button type="button"
+            id="devsite-close-nav"
+            class="devsite-header-icon-button button-flat material-icons gc-analytics-event"
+            data-category="Site-Wide Custom Events"
+            data-label="Close navigation"
+            aria-label="Đóng trình đơn điều hướng">
+    </button>
+    <div class="devsite-product-name-wrapper">
+
+  
+    
+  
+
+
+  
+      <span class="devsite-product-name">
+        
+        
+        <ul class="devsite-breadcrumb-list"
+  >
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+    
+    
+      
+      
+        
+  <a href="https://developers.google.com/machine-learning?hl=vi"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Upper Header"
+      
+        data-value="1"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="1"
+      
+        track-metadata-eventdetail="Machine Learning"
+      
+    >
+    
+          Machine Learning
+        
+  </a>
+  
+      
+    
+  </li>
+  
+</ul>
+      </span>
+    
+
+</div>
+  </div>
+
+  <div class="devsite-book-nav-wrapper">
+    <div class="devsite-mobile-nav-top">
+      
+        <ul class="devsite-nav-list">
+          
+            <li class="devsite-nav-item">
+              
+  
+  <a href="/machine-learning/crash-course"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              devsite-nav-active"
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Khái niệm về học máy"
+      
+        track-name="khái niệm về học máy"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Khái niệm về học máy"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Khái niệm về học máy
+   </span>
+    
+  
+  </a>
+  
+
+  
+    <ul class="devsite-nav-responsive-tabs devsite-nav-has-menu
+               ">
+      
+<li class="devsite-nav-item">
+
+  
+  <span
+    
+       class="devsite-nav-title"
+       tooltip
+    
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Khái niệm về học máy"
+      
+        track-name="khái niệm về học máy"
+      
+    >
+  
+    <span class="devsite-nav-text" tooltip menu="Khái niệm về học máy">
+      Xem thêm
+   </span>
+    
+    <span class="devsite-nav-icon material-icons" data-icon="forward"
+          menu="Khái niệm về học máy">
+    </span>
+    
+  
+  </span>
+  
+
+</li>
+
+    </ul>
+  
+              
+                <ul class="devsite-nav-responsive-tabs">
+                  
+                    
+                    
+                    
+                    <li class="devsite-nav-item">
+                      
+  
+  <a href="/machine-learning/crash-course"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Trang chủ"
+      
+        track-name="trang chủ"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Trang chủ"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Trang chủ
+   </span>
+    
+  
+  </a>
+  
+
+  
+                    </li>
+                  
+                    
+                    
+                    
+                    <li class="devsite-nav-item">
+                      
+  
+  <a href="/machine-learning/crash-course/prereqs-and-prework"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              devsite-nav-active"
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Crash Course"
+      
+        track-name="crash course"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Crash Course"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip menu="_book">
+      Crash Course
+   </span>
+    
+  
+  </a>
+  
+
+  
+                    </li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="devsite-nav-item">
+              
+  
+  <a href="/machine-learning/foundational-courses"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Khoá học cơ bản"
+      
+        track-name="khoá học cơ bản"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Khoá học cơ bản"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Khoá học cơ bản
+   </span>
+    
+  
+  </a>
+  
+
+  
+              
+            </li>
+          
+            <li class="devsite-nav-item">
+              
+  
+  <a href="/machine-learning/advanced-courses"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Khoá học nâng cao"
+      
+        track-name="khoá học nâng cao"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Khoá học nâng cao"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Khoá học nâng cao
+   </span>
+    
+  
+  </a>
+  
+
+  
+              
+            </li>
+          
+            <li class="devsite-nav-item">
+              
+  
+  <a href="/machine-learning/guides"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Hướng dẫn"
+      
+        track-name="hướng dẫn"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Hướng dẫn"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Hướng dẫn
+   </span>
+    
+  
+  </a>
+  
+
+  
+              
+            </li>
+          
+            <li class="devsite-nav-item">
+              
+  
+  <a href="/machine-learning/glossary"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Bảng chú giải thuật ngữ"
+      
+        track-name="bảng chú giải thuật ngữ"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Bảng chú giải thuật ngữ"
+     track-type="globalNav"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Bảng chú giải thuật ngữ
+   </span>
+    
+  
+  </a>
+  
+
+  
+    <ul class="devsite-nav-responsive-tabs devsite-nav-has-menu
+               ">
+      
+<li class="devsite-nav-item">
+
+  
+  <span
+    
+       class="devsite-nav-title"
+       tooltip
+    
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Bảng chú giải thuật ngữ"
+      
+        track-name="bảng chú giải thuật ngữ"
+      
+    >
+  
+    <span class="devsite-nav-text" tooltip menu="Bảng chú giải thuật ngữ">
+      Xem thêm
+   </span>
+    
+    <span class="devsite-nav-icon material-icons" data-icon="forward"
+          menu="Bảng chú giải thuật ngữ">
+    </span>
+    
+  
+  </span>
+  
+
+</li>
+
+    </ul>
+  
+              
+            </li>
+          
+          
+          
+        </ul>
+      
+    </div>
+    
+      <div class="devsite-mobile-nav-bottom">
+        
+          
+          <ul class="devsite-nav-list" menu="_book">
+            <li class="devsite-nav-item
+           devsite-nav-heading"><div class="devsite-nav-title devsite-nav-title-no-path">
+        <span class="devsite-nav-text" tooltip>Đường liên kết nhanh</span>
+      </div></li>
+
+  <li class="devsite-nav-item"><a href="/machine-learning/crash-course/prereqs-and-prework"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Điều kiện tiên quyết</span></a></li>
+
+  <li class="devsite-nav-item"><a href="/machine-learning/crash-course/exercises"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Bài tập</span></a></li>
+
+  <li class="devsite-nav-item"><a href="https://support.google.com/machinelearningeducation?utm_source=mlcc&amp;utm_campaign=helpcenter&amp;utm_medium=referral&amp;utm_content=leftnav"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Trung tâm trợ giúp</span></a></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-heading"><div class="devsite-nav-title devsite-nav-title-no-path">
+        <span class="devsite-nav-text" tooltip>Mô hình học máy</span>
+      </div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-expandable"><div class="devsite-expandable-nav">
+      <a class="devsite-nav-toggle" aria-hidden="true"></a><div class="devsite-nav-title devsite-nav-title-no-path" tabindex="0" role="button">
+        <span class="devsite-nav-text" tooltip>Hồi quy tuyến tính (80 phút)</span>
+      </div><ul class="devsite-nav-section"><li class="devsite-nav-item"><a href="/machine-learning/crash-course/linear-regression"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Hồi quy tuyến tính (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/linear-regression/loss"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Thua (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/linear-regression/parameters-exercise"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Bài tập tương tác: Tham số (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/linear-regression/gradient-descent"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Phương pháp giảm độ dốc (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/linear-regression/hyperparameters"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Siêu tham số (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/linear-regression/gradient-descent-exercise"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Bài tập tương tác: Phương pháp giảm độ dốc (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/linear-regression/programming-exercise"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Bài tập lập trình (20 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/linear-regression/test-your-knowledge"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Kiểm tra kiến thức (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/linear-regression/test-your-knowledge#whats_next"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các bước tiếp theo</span></a></li></ul></div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-expandable"><div class="devsite-expandable-nav">
+      <a class="devsite-nav-toggle" aria-hidden="true"></a><div class="devsite-nav-title devsite-nav-title-no-path" tabindex="0" role="button">
+        <span class="devsite-nav-text" tooltip>Hồi quy logistic (35 phút)</span>
+      </div><ul class="devsite-nav-section"><li class="devsite-nav-item"><a href="/machine-learning/crash-course/logistic-regression"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Giới thiệu (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/logistic-regression/sigmoid-function"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Tính xác suất (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/logistic-regression/loss-regularization"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Mất mát và chuẩn hoá (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/logistic-regression/test-your-knowledge"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Kiểm tra kiến thức (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/logistic-regression/test-your-knowledge#whats_next"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các bước tiếp theo</span></a></li></ul></div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-expandable"><div class="devsite-expandable-nav">
+      <a class="devsite-nav-toggle" aria-hidden="true"></a><div class="devsite-nav-title devsite-nav-title-no-path" tabindex="0" role="button">
+        <span class="devsite-nav-text" tooltip>Phân loại (70 phút)</span>
+      </div><ul class="devsite-nav-section"><li class="devsite-nav-item"><a href="/machine-learning/crash-course/classification"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Giới thiệu (3 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/classification/thresholding"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Ngưỡng và ma trận nhầm lẫn (12 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/classification/accuracy-precision-recall"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Độ chính xác, tỷ lệ thu hồi, độ chính xác và các chỉ số có liên quan (15 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/classification/roc-and-auc"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>ROC và AUC (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/classification/prediction-bias"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Độ lệch của dự đoán (3 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/classification/multiclass"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Phân loại đa lớp (2 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/classification/programming-exercise"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Bài tập lập trình (15 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/classification/test-your-knowledge"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Kiểm tra kiến thức (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/classification/test-your-knowledge#whats_next"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các bước tiếp theo</span></a></li></ul></div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-heading"><div class="devsite-nav-title devsite-nav-title-no-path">
+        <span class="devsite-nav-text" tooltip>Dữ liệu</span>
+      </div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-expandable"><div class="devsite-expandable-nav">
+      <a class="devsite-nav-toggle" aria-hidden="true"></a><div class="devsite-nav-title devsite-nav-title-no-path" tabindex="0" role="button">
+        <span class="devsite-nav-text" tooltip>Làm việc với dữ liệu dạng số (85 phút)</span>
+      </div><ul class="devsite-nav-section"><li class="devsite-nav-item"><a href="/machine-learning/crash-course/numerical-data"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Giới thiệu (3 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/numerical-data/feature-vectors"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Cách mô hình nhập dữ liệu bằng vectơ đặc điểm (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/numerical-data/first-steps"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các bước đầu tiên (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/numerical-data/programming-exercises"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Bài tập lập trình (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/numerical-data/normalization"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Chuẩn hoá (20 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/numerical-data/binning"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Kết hợp (15 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/numerical-data/scrubbing"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Tua (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/numerical-data/qualities-of-good-numerical-features"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các đặc điểm của các đặc điểm dạng số tốt (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/numerical-data/polynomial-transforms"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Biến đổi đa thức (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/numerical-data/test-your-knowledge"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Kiểm tra kiến thức (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/numerical-data/conclusion"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Phần kết luận (2 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/numerical-data/conclusion#whats_next"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các bước tiếp theo</span></a></li></ul></div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-expandable"><div class="devsite-expandable-nav">
+      <a class="devsite-nav-toggle" aria-hidden="true"></a><div class="devsite-nav-title devsite-nav-title-no-path" tabindex="0" role="button">
+        <span class="devsite-nav-text" tooltip>Làm việc với dữ liệu dạng danh mục (50 phút)</span>
+      </div><ul class="devsite-nav-section"><li class="devsite-nav-item"><a href="/machine-learning/crash-course/categorical-data"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Giới thiệu (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/categorical-data/one-hot-encoding"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Từ vựng và mã hoá một nóng (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/categorical-data/issues"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các vấn đề thường gặp với dữ liệu dạng danh mục (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/categorical-data/feature-crosses"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Tính năng chéo (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/categorical-data/feature-cross-exercises"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Bài tập nhân chéo tính chất (15 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/categorical-data/test-your-knowledge"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Kiểm tra kiến thức (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/categorical-data/test-your-knowledge#whats_next"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các bước tiếp theo</span></a></li></ul></div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-expandable"><div class="devsite-expandable-nav">
+      <a class="devsite-nav-toggle" aria-hidden="true"></a><div class="devsite-nav-title devsite-nav-title-no-path" tabindex="0" role="button">
+        <span class="devsite-nav-text" tooltip>Tập dữ liệu, khái quát hoá và điều chỉnh quá mức (105 phút)</span>
+      </div><ul class="devsite-nav-section"><li class="devsite-nav-item"><a href="/machine-learning/crash-course/overfitting"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Giới thiệu (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/overfitting/data-characteristics"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Đặc điểm dữ liệu (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/overfitting/labels"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Nhãn (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/overfitting/imbalanced-datasets"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Tập dữ liệu không cân bằng (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/overfitting/dividing-datasets"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Chia tập dữ liệu gốc (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/overfitting/transforming-data"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Biến đổi dữ liệu (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/overfitting/generalization"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Tổng quát hoá (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/overfitting/overfitting"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Quá trình điều chỉnh quá mức (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/overfitting/model-complexity"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Độ phức tạp của mô hình (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/overfitting/regularization"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Điều hoà L2 (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/overfitting/interpreting-loss-curves"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Diễn giải đường cong tổn thất (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/overfitting/test-your-knowledge"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Kiểm tra kiến thức (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/overfitting/test-your-knowledge#whats_next"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các bước tiếp theo</span></a></li></ul></div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-heading"><div class="devsite-nav-title devsite-nav-title-no-path">
+        <span class="devsite-nav-text" tooltip>Mô hình học máy nâng cao</span>
+      </div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-expandable"><div class="devsite-expandable-nav">
+      <a class="devsite-nav-toggle" aria-hidden="true"></a><div class="devsite-nav-title devsite-nav-title-no-path" tabindex="0" role="button">
+        <span class="devsite-nav-text" tooltip>Mạng nơron (75 phút)</span>
+      </div><ul class="devsite-nav-section"><li class="devsite-nav-item"><a href="/machine-learning/crash-course/neural-networks"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Giới thiệu (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/neural-networks/nodes-hidden-layers"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Nút và lớp ẩn (15 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/neural-networks/activation-functions"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Hàm kích hoạt (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/neural-networks/backpropagation"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Huấn luyện bằng phương pháp hồi quy ngược (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/neural-networks/interactive-exercises"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Bài tập tương tác (15 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/neural-networks/multi-class"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Phân loại đa lớp (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/neural-networks/test-your-knowledge"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Kiểm tra kiến thức (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/neural-networks/test-your-knowledge#whats_next"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các bước tiếp theo</span></a></li></ul></div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-expandable"><div class="devsite-expandable-nav">
+      <a class="devsite-nav-toggle" aria-hidden="true"></a><div class="devsite-nav-title devsite-nav-title-no-path" tabindex="0" role="button">
+        <span class="devsite-nav-text" tooltip>Mục nhúng (45 phút)</span>
+      </div><ul class="devsite-nav-section"><li class="devsite-nav-item"><a href="/machine-learning/crash-course/embeddings"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Giới thiệu (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/embeddings/embedding-space"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Không gian nhúng và mục nhúng tĩnh (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/embeddings/interactive-exercises"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Bài tập tương tác (15 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/embeddings/obtaining-embeddings"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Nhận nội dung nhúng (15 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/embeddings/test-your-knowledge"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Kiểm tra kiến thức (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/embeddings/test-your-knowledge#whats_next"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các bước tiếp theo</span></a></li></ul></div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-expandable"><div class="devsite-expandable-nav">
+      <a class="devsite-nav-toggle" aria-hidden="true"></a><div class="devsite-nav-title devsite-nav-title-no-path" tabindex="0" role="button">
+        <span class="devsite-nav-text" tooltip>Giới thiệu về Mô hình ngôn ngữ lớn (45 phút)</span>
+      </div><ul class="devsite-nav-section"><li class="devsite-nav-item"><a href="/machine-learning/crash-course/llm"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Mô hình ngôn ngữ là gì? (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/llm/transformers"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Mô hình ngôn ngữ lớn là gì? (15 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/llm/tuning"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Điều chỉnh, tinh chỉnh và thiết kế câu lệnh (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/llm/test-your-knowledge"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Kiểm tra kiến thức (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/llm/test-your-knowledge#whats_next"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các bước tiếp theo</span></a></li></ul></div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-heading"><div class="devsite-nav-title devsite-nav-title-no-path">
+        <span class="devsite-nav-text" tooltip>Học máy trong thực tế</span>
+      </div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-expandable"><div class="devsite-expandable-nav">
+      <a class="devsite-nav-toggle" aria-hidden="true"></a><div class="devsite-nav-title devsite-nav-title-no-path" tabindex="0" role="button">
+        <span class="devsite-nav-text" tooltip>Hệ thống ML sản xuất (80 phút)</span>
+      </div><ul class="devsite-nav-section"><li class="devsite-nav-item"><a href="/machine-learning/crash-course/production-ml-systems"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Giới thiệu (2 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-training"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Bài tập tĩnh so với bài tập động (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Suy luận tĩnh so với suy luận động (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/production-ml-systems/transforming-data"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Khi nào nên chuyển đổi dữ liệu? (3 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/production-ml-systems/deployment-testing"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Kiểm thử triển khai (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/production-ml-systems/monitoring"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Giám sát quy trình (25 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/production-ml-systems/questions"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Câu hỏi cần đặt ra (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/production-ml-systems/test-your-knowledge"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Kiểm tra kiến thức (15 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/production-ml-systems/test-your-knowledge#whats_next"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các bước tiếp theo</span></a></li></ul></div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-expandable"><div class="devsite-expandable-nav">
+      <a class="devsite-nav-toggle" aria-hidden="true"></a><div class="devsite-nav-title devsite-nav-title-no-path" tabindex="0" role="button">
+        <span class="devsite-nav-text" tooltip>Học máy tự động (30 phút)</span>
+      </div><ul class="devsite-nav-section"><li class="devsite-nav-item"><a href="/machine-learning/crash-course/automl"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Giới thiệu (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/automl/benefits-limitations"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Lợi ích và hạn chế (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/automl/getting-started"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Bắt đầu (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/automl/getting-started#whats_next"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các bước tiếp theo</span></a></li></ul></div></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-expandable"><div class="devsite-expandable-nav">
+      <a class="devsite-nav-toggle" aria-hidden="true"></a><div class="devsite-nav-title devsite-nav-title-no-path" tabindex="0" role="button">
+        <span class="devsite-nav-text" tooltip>Fairness (110 phút)</span>
+      </div><ul class="devsite-nav-section"><li class="devsite-nav-item"><a href="/machine-learning/crash-course/fairness"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Giới thiệu (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/fairness/types-of-bias"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các loại thiên kiến (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/fairness/identifying-bias"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Xác định thiên kiến (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/fairness/mitigating-bias"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Giảm thiểu thiên kiến (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/fairness/evaluating-for-bias"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Đánh giá độ lệch (5 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/fairness/demographic-parity"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Tương đương về thông tin nhân khẩu học (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/fairness/equality-of-opportunity"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Bình đẳng về cơ hội (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/fairness/counterfactual-fairness"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Tính công bằng phản chứng (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/fairness/programming-exercise"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Bài tập lập trình (40 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/fairness/test-your-knowledge"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Kiểm tra kiến thức (10 phút)</span></a></li><li class="devsite-nav-item"><a href="/machine-learning/crash-course/fairness/test-your-knowledge#whats_next"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Các bước tiếp theo</span></a></li></ul></div></li>
+          </ul>
+        
+        
+          
+    
+      
+      <ul class="devsite-nav-list" menu="Khái niệm về học máy"
+          aria-label="Trình đơn bên" hidden>
+        
+          
+            
+              
+<li class="devsite-nav-item devsite-nav-heading">
+
+  
+  <span
+    
+       class="devsite-nav-title"
+       tooltip
+    
+    >
+  
+    <span class="devsite-nav-text" tooltip >
+      Giới thiệu
+   </span>
+    
+  
+  </span>
+  
+
+</li>
+
+            
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/intro-to-ml"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Giới thiệu về máy học"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Giới thiệu về máy học
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+          
+            
+              
+<li class="devsite-nav-item devsite-nav-heading">
+
+  
+  <span
+    
+       class="devsite-nav-title"
+       tooltip
+    
+    >
+  
+    <span class="devsite-nav-text" tooltip >
+      Mô hình học máy
+   </span>
+    
+  
+  </span>
+  
+
+</li>
+
+            
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/crash-course/linear-regression"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Hồi quy tuyến tính"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Hồi quy tuyến tính
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/crash-course/logistic-regression"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Hồi quy logistic"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Hồi quy logistic
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/crash-course/classification"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Phân loại"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Phân loại
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+          
+            
+              
+<li class="devsite-nav-item devsite-nav-heading">
+
+  
+  <span
+    
+       class="devsite-nav-title"
+       tooltip
+    
+    >
+  
+    <span class="devsite-nav-text" tooltip >
+      Dữ liệu
+   </span>
+    
+  
+  </span>
+  
+
+</li>
+
+            
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/crash-course/numerical-data"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Làm việc với dữ liệu dạng số"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Làm việc với dữ liệu dạng số
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/crash-course/categorical-data"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Làm việc với dữ liệu dạng danh mục"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Làm việc với dữ liệu dạng danh mục
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/crash-course/overfitting"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Tập dữ liệu, khái quát hoá và điều chỉnh quá mức"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Tập dữ liệu, khái quát hoá và điều chỉnh quá mức
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+          
+            
+              
+<li class="devsite-nav-item devsite-nav-heading">
+
+  
+  <span
+    
+       class="devsite-nav-title"
+       tooltip
+    
+    >
+  
+    <span class="devsite-nav-text" tooltip >
+      Mô hình học máy nâng cao
+   </span>
+    
+  
+  </span>
+  
+
+</li>
+
+            
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/crash-course/neural-networks"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Mạng nơron"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Mạng nơron
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/crash-course/embeddings"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Mục nhúng"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Mục nhúng
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/crash-course/llm"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Giới thiệu về mô hình ngôn ngữ lớn"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Giới thiệu về mô hình ngôn ngữ lớn
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+          
+            
+              
+<li class="devsite-nav-item devsite-nav-heading">
+
+  
+  <span
+    
+       class="devsite-nav-title"
+       tooltip
+    
+    >
+  
+    <span class="devsite-nav-text" tooltip >
+      Học máy trong thực tế
+   </span>
+    
+  
+  </span>
+  
+
+</li>
+
+            
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/crash-course/production-ml-systems"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Hệ thống học máy chính thức"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Hệ thống học máy chính thức
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/crash-course/automl"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Học máy tự động"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Học máy tự động
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/crash-course/fairness"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Tính công bằng"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Tính công bằng
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+          
+        
+      </ul>
+    
+  
+    
+  
+    
+  
+    
+  
+    
+      
+      <ul class="devsite-nav-list" menu="Bảng chú giải thuật ngữ"
+          aria-label="Trình đơn bên" hidden>
+        
+          
+            
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/glossary"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Tất cả các điều khoản"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Tất cả các điều khoản
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/glossary/agent"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Khả năng của trợ lý AI"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Khả năng của trợ lý AI
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/glossary/clustering"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Tạo cụm"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Tạo cụm
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/glossary/df"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Rừng quyết định"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Rừng quyết định
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/glossary/fundamentals"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Nguyên tắc cơ bản"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Nguyên tắc cơ bản
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/glossary/googlecloud"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: GCP"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      GCP
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/glossary/generative"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: AI tạo sinh"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      AI tạo sinh
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/glossary/metrics"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Các chỉ số"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Các chỉ số
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/glossary/responsible-ai"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: AI có trách nhiệm"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      AI có trách nhiệm
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+              
+<li class="devsite-nav-item">
+
+  
+  <a href="/machine-learning/glossary/tensorflow"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: TensorFlow"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      TensorFlow
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+            
+          
+        
+      </ul>
+    
+  
+        
+        
+          
+    
+  
+    
+  
+        
+      </div>
+    
+  </div>
+</nav>
+          
+        </devsite-book-nav>
+      
+      <section id="gc-wrapper">
+        <main role="main" id="main-content" class="devsite-main-content"
+            
+              has-book-nav
+              has-sidebar
+            >
+          <div class="devsite-sidebar">
+            <div class="devsite-sidebar-content">
+                
+                <devsite-toc class="devsite-nav"
+                            role="navigation"
+                            aria-label="Trên trang này"
+                            depth="2"
+                            scrollbars
+                            data-nosnippet
+                  ></devsite-toc>
+                <devsite-recommendations-sidebar class="nocontent devsite-nav" data-nosnippet>
+                </devsite-recommendations-sidebar>
+            </div>
+          </div>
+          <devsite-content>
+            
+              
+
+
+
+
+
+
+
+
+
+
+<article class="devsite-article"><style>
+      /* Styles inlined from /machine-learning/ml.css */
+/**
+ * Left navigation icons indicating the type of lesson.
+ * 
+ * 
+ */
+
+/**
+ * Default icon.
+ */
+ nav a.devsite-nav-title::before {
+  content: 'subject';
+  display: inline-block;
+  font-family: 'Material Icons';
+  font-size: 16px;
+  text-transform: none;
+  width: 21px;
+  min-width: 21px;
+  vertical-align: middle;
+} 
+
+nav a.devsite-nav-title > span {
+  vertical-align: middle;
+}
+
+/**
+ * Match programming-exercise or programming exercises.
+ */
+nav a.devsite-nav-title[href*='programming-exercise']::before {
+  content: 'code';
+}
+
+/**
+ * In Practica, use code icon for generic "exercise" page.
+ */
+nav a.devsite-nav-title[href*='/exercise']::before {
+  content: 'code';
+}
+
+/**
+ * Match playground-exercise, playground-exercises,
+ * interactive-exercise, and interactive-exercises.
+ */
+nav a.devsite-nav-title[href*='playground-exercise']::before,
+nav a.devsite-nav-title[href*='interactive-exercise']::before {
+  content: 'touch_app';
+}
+
+/**
+ * Match check-your-intuition, check-your-understanding,
+ * and test-your-knowledge.
+ */
+nav a.devsite-nav-title[href*='check-your-intuition']::before,
+nav a.devsite-nav-title[href*='check-your-understanding']::before,
+nav a.devsite-nav-title[href*='test-your-knowledge']::before {
+  content: 'check_circle';
+}
+
+/**
+ * Match video-lecture.
+ * Uses background image because the video icon is proprietary and can't be
+ *   included as font icon / content attribute.
+ */
+ nav a.devsite-nav-title[href*='video-lecture']::before {
+  background-image: url(images/video_icon.svg);
+  background-repeat: no-repeat;
+  background-size: 16px;
+  height: 16px;
+  content: '';
+}
+
+/* Estimated time callouts */
+aside.note.time::before {
+  content: 'schedule';
+}
+
+/* Prereqs callout */
+aside.caution.prereqs::before {
+  content: 'done_all';
+}
+
+/* Example callouts */
+aside.note.example::before {
+  content: 'event_note';
+}
+
+/* For left-aligning equations where appropriate */
+div.left-align div.MathJax_SVG_Display {
+  text-align: left !important;
+}
+
+/* SVG handling */
+.doc-svg-container svg {
+  max-height: 100%;
+  max-width: 100%;
+}
+
+/* li elements containing exercise tables should be display: inline,
+   so whitespace is rendered properly */
+li.exercise-table {
+  display: inline;
+}
+
+/* Highlighting for table rows/cells */
+tr.highlight td,
+tr td.highlight,
+tr th.highlight {
+  background-color: #f7f7b0;
+}
+
+tr.highlight-bad td,
+tr td.highlight-bad,
+tr th.highlight-bad {
+  background-color: #f76868;
+}
+
+table.glossary {
+  border-width: 0;
+}
+
+td.glossary {
+  background-color: #fff;
+  color: #000;
+  visited: #9c9;
+}
+
+.learn-action-button,
+.learn-action-button:visited {
+  background-color: #06C;
+  background-image: none;
+  border: blue solid 1px;
+  color: white;
+  display: inline;
+  font-size: 15px;
+  padding: 5px;
+  text-decoration: none;
+  text-shadow: 0 1px rgba(0, 0, 0, 0.1);
+  text-transform: uppercase;
+  -webkit-border-radius: 2px;
+}
+
+.learn-action-button:hover {
+  background-color: rgb(38, 119, 202);
+  box-shadow: 0px 1px 5px #333;
+}
+
+/* Styling for instructor-led schedules */
+
+/* Module column text in bold */
+table.ml-il-agenda td:first-child {
+  font-weight: bold;
+}
+
+/* Styling for break rows */
+table.ml-il-agenda tr.break td {
+  background-color: #fbe5ce;
+}
+
+/* Styling for "total" (end of day) rows */
+table.ml-il-agenda tr.total td {
+  background-color: #b6b6b6;
+}
+
+/* Text styling for break and total rows */
+table.ml-il-agenda tr.break td.break,
+table.ml-il-agenda tr.total td.total,
+table.ml-il-agenda tr.total p.total {
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* Partner Chat Styling */
+table.ml-il-agenda li.partner-chat {
+  color: brown;
+}
+
+table.ml-il-agenda li.playground {
+  color: green;
+}
+
+table.ml-il-agenda li.programming {
+  color: blue;
+}
+
+/**
+ * Styling for content blocks which consist of a colored header and a lightly-
+ * colored body.
+ */
+.content-block-header {
+  color: #fff;
+  font: 500 16px/24px Roboto,sans-serif;
+  height: 48px;
+  line-height: 48px;
+  padding: 0 8px;
+}
+
+.content-block-body {
+  background: rgba(255, 255, 255, 0.95);
+  color: #212121;
+  font: 14px/20px Roboto,sans-serif;
+  padding: 8px;
+}
+
+.content-block.cyan {
+  background: #00acc1;
+}
+
+.content-block.blue {
+  background: #3949ab;
+}
+
+.content-block.green {
+  background: #7cb342;
+}
+
+.expand-background {
+  background-color: rgb(232, 232, 232);
+  border-radius: 0 4px 4px 4px;
+  border-width: 0 1px 1px 1px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .24);
+  margin-left: 40px;
+  padding: 5px 5px 5px 9px;
+}
+
+/* Styles for Decision forests */
+
+.tfdf_snippet {
+  overflow-x: auto;
+  margin: 16px -40px;
+  padding: 20px 40px;
+  color: #654100;
+  background-color: #ffefd1;
+}
+
+.tfdf_snippet .tfdf_header {
+  font-weight: bold;
+  padding-bottom: 13px;
+}
+
+table.df-table {
+  /* The table do not take all the page width. */
+  width: auto;
+}
+
+/* Special handling for EdKit "Open in New tab" buttons */
+p.edkit-outlink-para {
+  text-align: right
+}
+
+
+      </style><style>
+      /* Styles inlined from /machine-learning/crash-course/mlcc.css */
+/* Styling for badge callouts on Test Your Knowledge pages */
+aside.badge {
+  padding-inline-start: 5px;
+  padding-inline-end: 5px;
+}
+
+aside.badge p {
+  font-size: large;
+}
+
+aside.badge::before {
+  content: '';
+}
+
+aside.badge img {
+  width: 150px;
+  float: left;
+  position: relative;
+  top: -30px;
+}
+
+aside.badge + * {
+  clear: both;
+}
+
+/* Styling for "Open Quiz" buttons on Test Your Knowledge pages,
+   and "Open Exercise" buttons on Programming exercise pages */
+.open_quiz,
+.open_exercise {
+  text-align: center;
+}
+
+.open_quiz button,
+.open_exercise button {
+  font-size: larger;
+}
+
+/* MLCC-specific nav customizations */
+
+/**
+ * Match "What's next" sections
+ */
+nav li a.devsite-nav-title[href*='whats_next']::before {
+  content: 'forward';
+}
+
+/**
+ * Match "Help Center" leftnav link
+ */
+nav li a.devsite-nav-title[href*='support.google.com']::before {
+  content: 'help_center';
+}
+
+.expand-background pre {
+  background-color: inherit;
+  color: inherit;
+}
+
+.expand-background th {
+  background-color: black;
+  color: white;
+}
+
+pre.mlcc-good {
+  background-color: #cdebdd;
+  color: #000;
+}
+
+pre.mlcc-bad {
+  background-color: #f7d2ce;
+  color: #000;
+}
+
+td.mlcc-bad {
+  background-color: #ff9999;
+}
+
+td.mlcc-good {
+  background-color: #99ff99;
+}
+
+/* Used for Dos and Don'ts bullets in MLCC Instructor Guide */
+span.do, span.dont {
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+span.do { color: green }
+span.dont { color: red }
+
+      </style>
+  
+  
+  
+  
+  
+    <div class="devsite-banner devsite-banner-translated nocontent">
+      <div class="devsite-banner-message">
+        <div class="devsite-banner-message-text">
+          <img src="https://developers.google.com/_static/images/translated.svg?hl=vi"
+               class="devsite-banner-translated-image invert"
+               alt="">
+          <span class="devsite-banner-translated-text">
+            
+            Google sử dụng công nghệ AI để dịch nội dung sang ngôn ngữ bạn ưu tiên. Bản dịch bằng AI có thể có lỗi.
+          </span>
+        </div>
+        <devsite-switch-to-english-button></devsite-switch-to-english-button>
+      </div>
+    </div>
+  
+
+  <div class="devsite-article-meta nocontent" role="navigation" data-nosnippet>
+    
+    
+    <ul class="devsite-breadcrumb-list"
+  
+    aria-label="Tập hợp liên kết phân cấp">
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+    
+    
+      
+        
+  <a href="https://developers.google.com/?hl=vi"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Breadcrumbs"
+      
+        data-value="1"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="1"
+      
+        track-metadata-eventdetail=""
+      
+    >
+    
+          Trang chủ
+        
+  </a>
+  
+      
+    
+  </li>
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+      
+      <div class="devsite-breadcrumb-guillemet material-icons" aria-hidden="true"></div>
+    
+    
+    
+      
+        
+  <a href="https://developers.google.com/products?hl=vi"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Breadcrumbs"
+      
+        data-value="2"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="2"
+      
+        track-metadata-eventdetail=""
+      
+    >
+    
+          Sản phẩm
+        
+  </a>
+  
+      
+    
+  </li>
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+      
+      <div class="devsite-breadcrumb-guillemet material-icons" aria-hidden="true"></div>
+    
+    
+    
+      
+        
+  <a href="https://developers.google.com/machine-learning?hl=vi"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Breadcrumbs"
+      
+        data-value="3"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="3"
+      
+        track-metadata-eventdetail="Machine Learning"
+      
+    >
+    
+          Machine Learning
+        
+  </a>
+  
+      
+    
+  </li>
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+      
+      <div class="devsite-breadcrumb-guillemet material-icons" aria-hidden="true"></div>
+    
+    
+    
+      
+        
+  <a href="https://developers.google.com/machine-learning/crash-course?hl=vi"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Breadcrumbs"
+      
+        data-value="4"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="4"
+      
+        track-metadata-eventdetail=""
+      
+    >
+    
+          Khái niệm về học máy
+        
+  </a>
+  
+      
+    
+  </li>
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+      
+      <div class="devsite-breadcrumb-guillemet material-icons" aria-hidden="true"></div>
+    
+    
+    
+      
+        
+  <a href="https://developers.google.com/machine-learning/crash-course/prereqs-and-prework?hl=vi"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Breadcrumbs"
+      
+        data-value="5"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="5"
+      
+        track-metadata-eventdetail=""
+      
+    >
+    
+          Crash Course
+        
+  </a>
+  
+      
+    
+  </li>
+  
+</ul>
+    
+      
+    <devsite-thumb-rating position="header">
+    </devsite-thumb-rating>
+  
+    
+  </div>
+  
+    <devsite-feedback
+  position="header"
+  project-name="Machine Learning"
+  product-id="5005867"
+  bucket=""
+  context=""
+  version="t-devsite-webserver-20261112-r00-rc00.481796205399988031"
+  data-label="Send Feedback Button"
+  track-type="feedback"
+  track-name="sendFeedbackLink"
+  track-metadata-position="header"
+  class="nocontent"
+  data-nosnippet
+  
+  
+  
+    project-icon="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/developers/images/touchicon-180-new.png"
+  
+  
+  
+  >
+
+  <button>
+  
+    
+    Gửi ý kiến phản hồi
+  
+  </button>
+</devsite-feedback>
+  
+    <h1 class="devsite-page-title" tabindex="-1">
+      Dữ liệu số: Chuẩn hoá<devsite-actions hidden data-nosnippet><devsite-feature-tooltip
+      ack-key="AckCollectionsBookmarkTooltipDismiss"
+      analytics-category="Site-Wide Custom Events"
+      analytics-action-show="Callout Profile displayed"
+      analytics-action-close="Callout Profile dismissed"
+      analytics-label="Create Collection Callout"
+      class="devsite-page-bookmark-tooltip nocontent"
+      data-nosnippet
+      dismiss-button="true"
+      id="devsite-collections-dropdown"
+      
+      dismiss-button-text="Đóng"
+
+      
+      close-button-text="Đã hiểu">
+
+    
+    
+      <devsite-bookmark></devsite-bookmark>
+    
+
+    <span slot="popout-heading">
+      
+      Sử dụng bộ sưu tập để sắp xếp ngăn nắp các trang
+    </span>
+    <span slot="popout-contents">
+      
+      Lưu và phân loại nội dung dựa trên lựa chọn ưu tiên của bạn.
+    </span>
+  </devsite-feature-tooltip>
+    <devsite-llm-tools></devsite-llm-tools></devsite-actions>
+  
+      
+    </h1>
+  <div class="devsite-page-title-meta"><devsite-view-release-notes></devsite-view-release-notes></div>
+  
+
+  <devsite-toc class="devsite-nav"
+    depth="2"
+    devsite-toc-embedded
+    >
+  </devsite-toc>
+  <div class="devsite-article-body clearfix
+  ">
+
+  
+    
+    
+    
+<p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<devsite-mathjax config="TeX-AMS-MML_SVG"></devsite-mathjax>
+<devsite-engedu-telemetry program="ML_EDU"></devsite-engedu-telemetry></p>
+
+
+
+<p>Sau khi kiểm tra dữ liệu bằng các kỹ thuật thống kê và trực quan hoá, bạn nên chuyển đổi dữ liệu theo cách sẽ giúp mô hình của bạn huấn luyện hiệu quả hơn. Mục tiêu của việc <a href="https://developers.google.com/machine-learning/glossary?hl=vi#normalization"><strong>chuẩn hoá</strong></a> là chuyển đổi các đối tượng thành một tỷ lệ tương tự. Ví dụ: hãy xem xét 2 tính năng sau:</p>
+
+<ul>
+<li>Đối tượng <code dir="ltr" translate="no">X</code> có phạm vi từ 154 đến 24.917.482.</li>
+<li>Đặc điểm <code dir="ltr" translate="no">Y</code> trải dài từ 5 đến 22.</li>
+</ul>
+
+<p>Hai tính năng này có phạm vi rất khác nhau. Quá trình chuẩn hoá có thể thao tác <code dir="ltr" translate="no">X</code> và <code dir="ltr" translate="no">Y</code> để chúng trải rộng trên một dải tương tự, có thể là từ 0 đến 1.</p>
+
+<p>Việc chuẩn hoá mang lại những lợi ích sau:</p>
+
+<ul>
+<li>Giúp các mô hình <em>hội tụ nhanh hơn</em> trong quá trình huấn luyện.
+Khi các đối tượng có nhiều phạm vi khác nhau, phương pháp hạ dốc có thể "bật" và làm chậm quá trình hội tụ. Tuy nhiên, các trình tối ưu hoá nâng cao hơn như <a href="https://developers.google.com/machine-learning/glossary?hl=vi#adagrad">Adagrad</a> và <a href="https://arxiv.org/abs/1412.6980">Adam</a> sẽ bảo vệ bạn khỏi vấn đề này bằng cách thay đổi tốc độ học tập hiệu quả theo thời gian.</li>
+<li>Giúp các mô hình <em>suy luận để đưa ra dự đoán chính xác hơn</em>.
+Khi các đối tượng có nhiều phạm vi khác nhau, mô hình kết quả có thể đưa ra những dự đoán ít hữu ích hơn.</li>
+<li>Giúp <em>tránh "bẫy NaN"</em> khi giá trị của đối tượng rất cao.
+<a href="https://wikipedia.org/wiki/NaN">NaN</a> là từ viết tắt của <em>không phải là số</em>. Khi một giá trị trong mô hình vượt quá giới hạn độ chính xác của số thực dấu phẩy động, hệ thống sẽ đặt giá trị thành <code dir="ltr" translate="no">NaN</code> thay vì một số. Khi một số trong mô hình trở thành NaN, các số khác trong mô hình cũng sẽ trở thành NaN.</li>
+<li>Giúp mô hình <em>tìm hiểu các trọng số phù hợp</em> cho từng đối tượng.
+Nếu không có tính năng điều chỉnh tỷ lệ, mô hình sẽ chú ý quá nhiều đến các tính năng có phạm vi rộng và không đủ chú ý đến các tính năng có phạm vi hẹp.</li>
+</ul>
+
+<p>Bạn nên chuẩn hoá các đặc điểm bằng số bao gồm các phạm vi khác nhau rõ rệt (ví dụ: độ tuổi và thu nhập).
+Bạn cũng nên chuẩn hoá một đặc điểm số duy nhất bao gồm nhiều phạm vi, chẳng hạn như <code dir="ltr" translate="no">city population.</code></p>
+
+<aside class="caution">
+Cảnh báo: Nếu chuẩn hoá một đối tượng trong quá trình huấn luyện, bạn cũng phải chuẩn hoá đối tượng đó khi đưa ra dự đoán.
+</aside>
+
+<p>Hãy cân nhắc 2 tính năng sau:</p>
+
+<ul>
+<li>Giá trị thấp nhất của đối tượng <code dir="ltr" translate="no">A</code> là -0,5 và giá trị cao nhất là +0,5.</li>
+<li>Giá trị thấp nhất của đối tượng <code dir="ltr" translate="no">B</code> là -5.0 và cao nhất là +5.0.</li>
+</ul>
+
+<p>Đối tượng <code dir="ltr" translate="no">A</code> và Đối tượng <code dir="ltr" translate="no">B</code> có khoảng cách tương đối hẹp. Tuy nhiên, khoảng cách của Đối tượng <code dir="ltr" translate="no">B</code> rộng gấp 10 lần khoảng cách của Đối tượng <code dir="ltr" translate="no">A</code>. Vì thế:</p>
+
+<ul>
+<li>Khi bắt đầu huấn luyện, mô hình giả định rằng Đặc điểm <code dir="ltr" translate="no">B</code> quan trọng hơn Đặc điểm <code dir="ltr" translate="no">A</code> gấp 10 lần.</li>
+<li>Quá trình huấn luyện sẽ mất nhiều thời gian hơn bình thường.</li>
+<li>Mô hình thu được có thể không tối ưu.</li>
+</ul>
+
+<p>Nhìn chung, thiệt hại do không chuẩn hoá sẽ tương đối nhỏ; tuy nhiên, bạn vẫn nên chuẩn hoá Đặc điểm A và Đặc điểm B theo cùng một tỷ lệ, có thể là từ -1,0 đến +1,0.</p>
+
+<p>Bây giờ, hãy xem xét 2 đối tượng có sự khác biệt lớn hơn về phạm vi:</p>
+
+<ul>
+<li>Giá trị thấp nhất của tính năng <code dir="ltr" translate="no">C</code> là -1 và cao nhất là +1.</li>
+<li>Giá trị thấp nhất của tính năng <code dir="ltr" translate="no">D</code> là +5000 và giá trị cao nhất là +1.000.000.000.</li>
+</ul>
+
+<p>Nếu bạn không chuẩn hoá Đặc điểm <code dir="ltr" translate="no">C</code> và Đặc điểm <code dir="ltr" translate="no">D</code>, mô hình của bạn có thể sẽ không đạt hiệu quả tối ưu. Hơn nữa, quá trình huấn luyện sẽ mất nhiều thời gian hơn để hội tụ hoặc thậm chí không hội tụ hoàn toàn!</p>
+
+<p>Phần này đề cập đến 3 phương pháp chuẩn hoá phổ biến:</p>
+
+<ul>
+<li>thang đo tuyến tính</li>
+<li>Chuyển đổi tỷ lệ điểm Z</li>
+<li>chia tỷ lệ nhật ký</li>
+</ul>
+
+<p>Phần này cũng đề cập đến <a href="https://developers.google.com/machine-learning/glossary?hl=vi#clipping"><strong>việc cắt</strong></a>. Mặc dù không phải là một kỹ thuật chuẩn hoá thực sự, nhưng việc cắt bớt sẽ giúp kiểm soát các đặc điểm số không theo quy tắc thành các phạm vi tạo ra mô hình tốt hơn.</p>
+
+
+
+<h2 data-text="Chia độ tuyến tính" id="linear_scaling" tabindex="-1">Chia độ tuyến tính</h2>
+
+<p><strong><a href="https://developers.google.com/machine-learning/glossary?hl=vi#scaling">Điều chỉnh tỷ lệ tuyến tính</a></strong> (thường được rút gọn thành <strong>điều chỉnh tỷ lệ</strong>) có nghĩa là chuyển đổi các giá trị dấu phẩy động từ phạm vi tự nhiên của chúng thành một phạm vi tiêu chuẩn – thường là từ 0 đến 1 hoặc từ -1 đến +1.</p>
+
+<section class="expandable">
+
+<h4 class="showalways" data-text=" Nhấp vào biểu tượng để xem phép tính. " id="click-the-icon-to-see-the-math." tabindex="-1">
+Nhấp vào biểu tượng để xem phép tính.
+</h4>
+
+<div class="expand-background">
+
+<p>Sử dụng công thức sau để điều chỉnh theo phạm vi tiêu chuẩn từ 0 đến 1 (bao gồm cả 0 và 1):</p>
+
+$$ x' = (x - x_{min}) / (x_{max} - x_{min}) $$
+
+<p>trong đó:</p>
+
+<ul>
+  <li>"x" là giá trị được chia tỷ lệ.</li>
+  <li>$x$ là giá trị ban đầu.</li>
+  <li>$x_{min}$ là giá trị thấp nhất trong tập dữ liệu của tính năng này.</li>
+  <li>$x_{max}$ là giá trị cao nhất trong tập dữ liệu của đối tượng này.</li>
+</ul>
+
+<p>Ví dụ: hãy xem xét một tính năng có tên là <code dir="ltr" translate="no">quantity</code> có phạm vi tự nhiên từ 100 đến 900. Giả sử giá trị tự nhiên của <code dir="ltr" translate="no">quantity</code> trong một ví dụ cụ thể là 300. Do đó, bạn có thể tính giá trị được chuẩn hoá của 300 như sau:</p>
+
+<ul>
+ <li>$x$ = 300</li>
+ <li>$x_{min}$ = 100</li>
+ <li>$x_{max}$ = 900</li>
+</ul>
+
+<div></div><devsite-code><pre translate="no" dir="ltr" is-upgraded>
+x' = (300 - 100) / (900 - 100)
+x' = 200 / 800
+x' = 0.25
+</pre></devsite-code>
+
+</div>
+
+<hr />
+</section>
+
+<p>Bạn nên chọn phương pháp mở rộng tuyến tính khi đáp ứng tất cả các điều kiện sau:</p>
+
+<ul>
+<li>Giới hạn dưới và giới hạn trên của dữ liệu không thay đổi nhiều theo thời gian.</li>
+<li>Đối tượng này có ít hoặc không có giá trị ngoại lệ và những giá trị ngoại lệ đó không phải là giá trị cực đoan.</li>
+<li>Đối tượng có phân bố gần như đồng đều trong phạm vi của đối tượng.
+Tức là biểu đồ tần suất sẽ cho thấy các thanh gần như bằng nhau cho hầu hết các giá trị.</li>
+</ul>
+
+<p>Giả sử <code dir="ltr" translate="no">age</code> của con người là một đặc điểm. Điều chỉnh tỷ lệ tuyến tính là một kỹ thuật chuẩn hoá tốt cho <code dir="ltr" translate="no">age</code> vì:</p>
+
+<ul>
+<li>Giới hạn dưới và giới hạn trên gần đúng là từ 0 đến 100.</li>
+<li><code dir="ltr" translate="no">age</code> chứa một tỷ lệ tương đối nhỏ các giá trị ngoại lệ. Chỉ khoảng 0,3% dân số là trên 100 tuổi.</li>
+<li>Mặc dù một số độ tuổi được thể hiện rõ ràng hơn những độ tuổi khác, nhưng một tập dữ liệu lớn phải chứa đủ ví dụ về tất cả các độ tuổi.</li>
+</ul>
+<aside class="note"><strong>Lưu ý:</strong><span> Hầu hết các đối tượng trong thế giới thực đều không đáp ứng tất cả các tiêu chí để có thể mở rộng theo đường thẳng. Thường thì việc điều chỉnh theo điểm Z là lựa chọn chuẩn hoá tốt hơn so với việc điều chỉnh tuyến tính.</span></aside>
+<h3 data-text="Bài tập: Kiểm tra mức độ hiểu biết của bạn" id="exercise_check_your_understanding" tabindex="-1">Bài tập: Kiểm tra mức độ hiểu biết của bạn</h3>
+
+
+Giả sử mô hình của bạn có một tính năng tên là <code dir="ltr" translate="no">net_worth</code>, chứa giá trị tài sản ròng của nhiều người. Liệu việc điều chỉnh tỷ lệ tuyến tính có phải là một kỹ thuật chuẩn hoá phù hợp cho <code dir="ltr" translate="no">net_worth</code> không? Tại sao (hoặc tại sao lại không)?<p></p>
+
+<section class="expandable">
+
+<h4 class="showalways" data-text=" Nhấp vào biểu tượng đó để xem câu trả lời. " id="click-the-icon-to-see-the-answer." tabindex="-1">
+Nhấp vào biểu tượng đó để xem câu trả lời.
+</h4>
+
+<div class="expand-background">
+
+<p><b>Trả lời:</b> Việc sử dụng phương pháp chia tỷ lệ tuyến tính sẽ không phù hợp để chuẩn hoá <code dir="ltr" translate="no">net_worth</code>. Tính năng này chứa nhiều giá trị ngoại lệ và các giá trị không được phân phối đồng đều trong phạm vi chính của tính năng. Hầu hết mọi người sẽ bị dồn vào một dải rất hẹp trong phạm vi tổng thể.</p>
+
+</div>
+
+<hr />
+</section>
+
+
+
+<h2 data-text="Chuyển đổi tỷ lệ điểm Z" id="z-score_scaling" tabindex="-1">Chuyển đổi tỷ lệ điểm Z</h2>
+
+<p><strong>Điểm Z</strong> là số độ lệch chuẩn của một giá trị so với giá trị trung bình.
+Ví dụ: một giá trị <em>lớn hơn</em> giá trị trung bình 2 độ lệch chuẩn có điểm Z là +2.0. <em>Giá trị nhỏ hơn giá trị trung bình 1,5 độ lệch chuẩn có điểm Z là -1,5.</em></p>
+
+<p>Việc biểu thị một đối tượng bằng <strong>thang đo điểm Z</strong> có nghĩa là lưu trữ điểm Z của đối tượng đó trong vectơ đối tượng. Ví dụ: hình sau đây cho thấy 2 biểu đồ tần suất:</p>
+
+<ul>
+<li>Ở bên trái, một hàm phân phối chuẩn cổ điển.</li>
+<li>Ở bên phải, cùng một hàm phân phối được chuẩn hoá bằng cách chia tỷ lệ điểm Z.</li>
+</ul>
+
+<figure>
+  <img alt="Hình 4. Hai biểu đồ phân bố: cả hai đều cho thấy phân phối chuẩn với phân phối giống hệt nhau. Biểu đồ đầu tiên chứa dữ liệu thô, có giá trị trung bình là 200 và độ lệch chuẩn là 30. Biểu đồ thứ hai chứa phiên bản điểm Z của phân phối đầu tiên, có giá trị trung bình là 0 và độ lệch chuẩn là 1." loading="lazy" src="https://developers.google.com/static/machine-learning/crash-course/images/z-scaling_classic.png?hl=vi" />
+  <figcaption>
+    <b>Hình 4.</b> Dữ liệu thô (bên trái) so với điểm Z (bên phải) cho một phân phối chuẩn.
+  </figcaption>
+</figure>
+
+<p>Việc điều chỉnh theo điểm Z cũng là một lựa chọn phù hợp cho dữ liệu như trong hình sau, chỉ có phân phối gần như bình thường.</p>
+
+<figure>
+  <img alt="Hình 5. Hai biểu đồ có hình dạng giống hệt nhau, mỗi biểu đồ cho thấy mức tăng mạnh lên đến một cao nguyên, sau đó là mức giảm tương đối nhanh, tiếp theo là mức giảm dần. Một biểu đồ minh hoạ sự phân phối của dữ liệu thô; biểu đồ còn lại minh hoạ sự phân phối của dữ liệu thô khi được chuẩn hoá bằng phương pháp chia tỷ lệ điểm Z.
+            Các giá trị trên trục X của hai biểu đồ tần suất rất khác nhau.
+            Biểu đồ tần suất dữ liệu thô trải dài trên miền từ 0 đến 29.000,trong khi biểu đồ tần suất được chia tỷ lệ theo điểm Z có phạm vi từ -1 đến khoảng +4, 8" loading="lazy" src="https://developers.google.com/static/machine-learning/crash-course/images/z-scaling-non-classic-normal-distribution.png?hl=vi" />
+  <figcaption>
+    <b>Hình 5.</b> Dữ liệu thô (bên trái) so với phương pháp chuyển tỷ lệ điểm Z (bên phải) cho phân phối chuẩn không phải phân phối chuẩn cổ điển.
+  </figcaption>
+</figure>
+
+<section class="expandable">
+
+<h4 class="showalways" data-text=" Nhấp vào biểu tượng để xem phép tính. " id="click-the-icon-to-see-the-math._1" tabindex="-1">
+Nhấp vào biểu tượng để xem phép tính.
+</h4>
+
+<div class="expand-background">
+
+<p>Sử dụng công thức sau để chuẩn hoá một giá trị, $x$, thành điểm Z:</p>
+
+$$ x' = (x - μ) / σ $$
+
+<p>trong đó:</p>
+
+<ul>
+  <li>$x'$ là điểm Z.</li>
+  <li>$x$ là giá trị thô; tức là $x$ là giá trị mà bạn đang chuẩn hoá.</li>
+  <li>$μ$ là giá trị trung bình.</li>
+  <li>$σ$ là độ lệch chuẩn.</li>
+</ul>
+
+<p>Ví dụ: Giả sử:</p>
+
+<ul>
+  <li> giá trị trung bình = 100 </li>
+  <li> độ lệch chuẩn = 20 </li>
+  <li> giá trị ban đầu = 130 </li>
+</ul>
+
+<p>Vì thế:</p>
+
+<div></div><devsite-code><pre translate="no" dir="ltr" is-upgraded>
+  Z-score = (130 - 100) / 20
+  Z-score = 30 / 20
+  Z-score = +1.5
+</pre></devsite-code>
+
+</div>
+
+<hr />
+</section>
+
+<section class="expandable">
+
+<h4 class="showalways" data-text=" Nhấp vào biểu tượng để tìm hiểu thêm về phân phối chuẩn. " id="click-the-icon-to-learn-more-about-normal-distributions." tabindex="-1">
+Nhấp vào biểu tượng để tìm hiểu thêm về phân phối chuẩn.
+</h4>
+
+<div class="expand-background">
+
+<p>Trong phân phối chuẩn cổ điển:</p>
+
+<ul>
+<li>Ít nhất 68,27% dữ liệu có điểm Z nằm trong khoảng từ -1,0 đến +1,0.</li>
+<li>Ít nhất 95,45% dữ liệu có điểm Z nằm trong khoảng từ -2,0 đến +2,0.</li>
+<li>Ít nhất 99,73% dữ liệu có điểm Z nằm trong khoảng từ -3,0 đến +3,0.</li>
+<li>Ít nhất 99,994% dữ liệu có điểm Z nằm trong khoảng từ -4,0 đến +4,0.</li>
+</ul>
+
+Vì vậy, các điểm dữ liệu có điểm Z nhỏ hơn -4,0 hoặc lớn hơn +4,0 rất hiếm, nhưng liệu chúng có thực sự là giá trị ngoại lệ không? Vì <i>giá trị ngoại lệ</i> là một khái niệm không có định nghĩa chính xác, nên không ai có thể chắc chắn.
+Xin lưu ý rằng một tập dữ liệu có đủ số lượng ví dụ chắc chắn sẽ chứa ít nhất một vài ví dụ "hiếm" này.
+Ví dụ: một đối tượng có 1 tỷ ví dụ tuân theo phân phối chuẩn cổ điển có thể có tới 60.000 ví dụ có điểm số nằm ngoài phạm vi từ -4, 0 đến +4,0.
+
+</div>
+
+<hr />
+</section>
+
+<p>Điểm Z là lựa chọn phù hợp khi dữ liệu tuân theo phân phối chuẩn hoặc phân phối tương tự như phân phối chuẩn.</p>
+
+<p>Xin lưu ý rằng một số phân phối có thể bình thường trong phần lớn phạm vi của chúng, nhưng vẫn chứa các giá trị ngoại lệ cực đoan. Ví dụ: hầu hết các điểm trong một đối tượng <code dir="ltr" translate="no">net_worth</code> có thể nằm gọn trong 3 độ lệch chuẩn, nhưng một vài ví dụ về đối tượng này có thể cách xa giá trị trung bình hàng trăm độ lệch chuẩn. Trong những trường hợp này, bạn có thể kết hợp việc điều chỉnh điểm Z với một hình thức chuẩn hoá khác (thường là cắt bớt) để xử lý tình huống này.</p>
+
+<h3 data-text="Bài tập: Kiểm tra mức độ hiểu biết của bạn" id="exercise_check_your_understanding_2" tabindex="-1">Bài tập: Kiểm tra mức độ hiểu biết của bạn</h3>
+
+
+Giả sử mô hình của bạn huấn luyện trên một đối tượng có tên là <code dir="ltr" translate="no">height</code>, chứa chiều cao của 10 triệu phụ nữ trưởng thành. Liệu việc điều chỉnh điểm Z có phải là một kỹ thuật chuẩn hoá phù hợp cho <code dir="ltr" translate="no">height</code> không? Tại sao (hoặc tại sao lại không)?<p></p>
+
+<section class="expandable">
+
+<h4 class="showalways" data-text=" Nhấp vào biểu tượng đó để xem câu trả lời. " id="click-the-icon-to-see-the-answer._1" tabindex="-1">
+Nhấp vào biểu tượng đó để xem câu trả lời.
+</h4>
+
+<div class="expand-background">
+
+<p><b>Trả lời:</b> Phương pháp điều chỉnh điểm Z sẽ là một kỹ thuật chuẩn hoá phù hợp cho <code dir="ltr" translate="no">height</code> vì đặc điểm này tuân theo phân phối chuẩn.
+10 triệu ví dụ ngụ ý có rất nhiều giá trị ngoại lệ – có lẽ đủ giá trị ngoại lệ để mô hình học các mẫu trên điểm Z rất cao hoặc rất thấp.</p>
+
+</div>
+
+<hr />
+</section>
+
+
+
+<h2 data-text="Chia tỷ lệ nhật ký" id="log_scaling" tabindex="-1">Chia tỷ lệ nhật ký</h2>
+
+<p>Thang đo lôgarit tính toán lôgarit của giá trị thô. Về lý thuyết, lôgarit có thể là bất kỳ cơ số nào; trên thực tế, việc chia tỷ lệ theo logarit thường tính toán lôgarit tự nhiên (ln).</p>
+
+<section class="expandable">
+
+<h4 class="showalways" data-text=" Nhấp vào biểu tượng để xem phép tính. " id="click-the-icon-to-see-the-math._2" tabindex="-1">
+Nhấp vào biểu tượng để xem phép tính.
+</h4>
+
+<div class="expand-background">
+
+<p>Sử dụng công thức sau để chuẩn hoá một giá trị, $x$, thành nhật ký của giá trị đó:</p>
+
+$$ x' = ln(x) $$
+
+<p>trong đó:</p>
+
+<ul>
+  <li>$x'$ là lôgarit tự nhiên của $x$.</li>
+  <li> giá trị ban đầu = 54.598 </li>
+</ul>
+
+<p>Do đó, nhật ký của giá trị ban đầu là khoảng 4.0:</p>
+
+<div></div><devsite-code><pre translate="no" dir="ltr" is-upgraded>
+  4.0 = ln(54.598)
+</pre></devsite-code>
+
+</div>
+
+<hr />
+</section>
+
+<p>Việc điều chỉnh tỷ lệ theo hàm log sẽ hữu ích khi dữ liệu tuân theo phân phối <em>quy luật lũy thừa</em>.
+Nói một cách thông thường, hàm phân phối theo quy luật lũy thừa có dạng như sau:</p>
+
+<ul>
+<li>Giá trị thấp của <code dir="ltr" translate="no">X</code> có giá trị rất cao của <code dir="ltr" translate="no">Y</code>.</li>
+<li>Khi giá trị của <code dir="ltr" translate="no">X</code> tăng lên, giá trị của <code dir="ltr" translate="no">Y</code> sẽ giảm nhanh chóng.
+Do đó, các giá trị cao của <code dir="ltr" translate="no">X</code> có các giá trị rất thấp của <code dir="ltr" translate="no">Y</code>.</li>
+</ul>
+
+<p>Mức phân loại phim là một ví dụ điển hình về phân phối theo quy luật lũy thừa. Trong hình sau, hãy lưu ý:</p>
+
+<ul>
+<li>Một số bộ phim có nhiều điểm xếp hạng của người dùng. (Giá trị <code dir="ltr" translate="no">X</code> thấp thì giá trị <code dir="ltr" translate="no">Y</code> cao.)</li>
+<li>Hầu hết các bộ phim đều có rất ít lượt đánh giá của người dùng. (Giá trị <code dir="ltr" translate="no">X</code> cao có giá trị <code dir="ltr" translate="no">Y</code> thấp.)</li>
+</ul>
+
+<p>Việc điều chỉnh tỷ lệ nhật ký sẽ thay đổi phân phối, giúp huấn luyện một mô hình đưa ra dự đoán chính xác hơn.</p>
+
+<figure id="log">
+  <img alt="Hình 6. Hai biểu đồ so sánh dữ liệu thô với nhật ký dữ liệu thô.
+            Biểu đồ dữ liệu thô cho thấy nhiều lượt đánh giá của người dùng ở phần đầu, theo sau là một phần đuôi dài. Đồ thị nhật ký có sự phân phối đồng đều hơn." loading="lazy" src="https://developers.google.com/static/machine-learning/data-prep/images/norm-log-scaling-movie-ratings.svg?hl=vi" />
+  <figcaption>
+    <b>Hình 6.</b> So sánh một phân phối thô với nhật ký của phân phối đó.
+  </figcaption>
+</figure>
+
+<p>Ví dụ thứ hai, doanh số bán sách tuân theo quy luật phân phối lũy thừa vì:</p>
+
+<ul>
+<li>Hầu hết các cuốn sách đã xuất bản chỉ bán được một số lượng rất nhỏ, có thể là một hoặc hai trăm bản.</li>
+<li>Một số cuốn sách bán được số lượng vừa phải, khoảng vài nghìn bản.</li>
+<li>Chỉ một vài <em>cuốn sách bán chạy nhất</em> sẽ bán được hơn một triệu bản.</li>
+</ul>
+
+<p>Giả sử bạn đang huấn luyện một mô hình tuyến tính để tìm mối quan hệ giữa, chẳng hạn như bìa sách với doanh số bán sách. Một mô hình tuyến tính được huấn luyện trên các giá trị thô sẽ phải tìm ra điều gì đó về bìa sách của những cuốn sách bán được một triệu bản mạnh hơn 10.000 lần so với bìa sách chỉ bán được 100 bản.
+Tuy nhiên, việc chia tỷ lệ tất cả số liệu bán hàng sẽ giúp nhiệm vụ này trở nên khả thi hơn nhiều.
+Ví dụ: logarit của 100 là:</p>
+
+<div></div><devsite-code><pre translate="no" dir="ltr" is-upgraded>
+  ~4.6 = ln(100)
+</pre></devsite-code>
+
+<p>trong khi log của 1.000.000 là:</p>
+
+<div></div><devsite-code><pre translate="no" dir="ltr" is-upgraded>
+  ~13.8 = ln(1,000,000)
+</pre></devsite-code>
+
+<p>Vì vậy, log của 1.000.000 chỉ lớn hơn khoảng 3 lần so với log của 100.
+Có lẽ bạn <em>có thể</em> tưởng tượng rằng một bìa sách bán chạy sẽ mạnh hơn khoảng 3 lần (theo một cách nào đó) so với một bìa sách bán rất ít.</p>
+
+<h2 data-text="Cắt" id="clipping" tabindex="-1">Cắt</h2>
+
+<p><a href="https://developers.google.com/machine-learning/glossary?hl=vi#clipping"><strong>Cắt bớt</strong></a> là một kỹ thuật giúp giảm thiểu ảnh hưởng của các giá trị ngoại lệ cực đoan. Nói tóm lại, việc cắt thường giới hạn (giảm) giá trị của các giá trị ngoại lệ xuống một giá trị tối đa cụ thể. Cắt là một ý tưởng kỳ lạ, nhưng nó có thể rất hiệu quả.</p>
+
+<p>Ví dụ: hãy tưởng tượng một tập dữ liệu chứa một đối tượng có tên là <code dir="ltr" translate="no">roomsPerPerson</code>, đại diện cho số phòng (tổng số phòng chia cho số người cư trú) của nhiều ngôi nhà. Biểu đồ sau đây cho thấy hơn 99% giá trị của tính năng tuân theo phân phối chuẩn (xấp xỉ giá trị trung bình là 1,8 và độ lệch chuẩn là 0,7). Tuy nhiên, tính năng này có một số giá trị ngoại lệ, trong đó có một số giá trị cực đoan:</p>
+
+<figure id="preclipping">
+  <img alt="Hình 7. Một biểu đồ về roomsPerPerson trong đó hầu hết các giá trị đều được nhóm lại trong khoảng từ 0 đến 4, nhưng có một đuôi rất dài kéo dài đến 17 phòng mỗi người" src="https://developers.google.com/static/machine-learning/crash-course/images/PreClipping.png?hl=vi" />
+  <figcaption>
+    <b>Hình 7.</b> Chủ yếu là bình thường, nhưng không hoàn toàn bình thường.
+  </figcaption>
+</figure>
+
+<p>Làm cách nào để giảm thiểu ảnh hưởng của những giá trị ngoại lệ cực đoan đó? Biểu đồ này không phải là một phân phối đồng đều, phân phối chuẩn hay phân phối theo quy luật lũy thừa. Điều gì sẽ xảy ra nếu bạn chỉ cần <em>giới hạn</em> hoặc <em>cắt</em> giá trị tối đa của <code dir="ltr" translate="no">roomsPerPerson</code> ở một giá trị tuỳ ý, chẳng hạn như 4,0?</p>
+
+<figure>
+  <img alt="Biểu đồ roomsPerPerson trong đó tất cả các giá trị nằm trong khoảng từ 0 đến 4.0. Đồ thị có dạng hình chuông, nhưng có một đỉnh bất thường ở 4.0" src="https://developers.google.com/static/machine-learning/crash-course/images/Clipping.png?hl=vi" width="80%" />
+  <figcaption>
+    <b>Hình 8.</b> Cắt các giá trị đối tượng ở mức 4.0.
+  </figcaption>
+</figure>
+
+<p>Việc cắt giá trị của đặc điểm ở mức 4.0 không có nghĩa là mô hình của bạn bỏ qua tất cả các giá trị lớn hơn 4.0. Thay vào đó, điều này có nghĩa là tất cả các giá trị lớn hơn 4.0 giờ đây sẽ trở thành 4.0. Điều này giải thích cho ngọn đồi đặc biệt ở 4.0. Mặc dù có sự khác biệt đó, nhưng hiện tại, tập hợp các đối tượng được mở rộng hữu ích hơn dữ liệu ban đầu.</p>
+
+<p>Đợi một chút! Bạn có thực sự giảm mọi giá trị ngoại lệ xuống một ngưỡng trên tuỳ ý nào đó không? Có, khi huấn luyện mô hình.</p>
+
+<p>Bạn cũng có thể cắt các giá trị sau khi áp dụng các hình thức chuẩn hoá khác.
+Ví dụ: giả sử bạn sử dụng phương pháp chia tỷ lệ điểm Z, nhưng một số giá trị ngoại lệ có giá trị tuyệt đối lớn hơn 3. Trong trường hợp này, bạn có thể:</p>
+
+<ul>
+<li>Cắt các điểm Z lớn hơn 3 thành đúng 3.</li>
+<li>Cắt các điểm Z nhỏ hơn -3 thành chính xác -3.</li>
+</ul>
+
+<p>Tính năng cắt bớt giúp mô hình của bạn không bị lập chỉ mục quá mức đối với dữ liệu không quan trọng. Tuy nhiên, một số giá trị ngoại lệ thực sự quan trọng, vì vậy, hãy cắt các giá trị một cách cẩn thận.</p>
+
+<h2 data-text="Tóm tắt các kỹ thuật chuẩn hoá" id="summary_of_normalization_techniques" tabindex="-1">Tóm tắt các kỹ thuật chuẩn hoá</h2>
+
+<aside class="key-point">Kỹ thuật chuẩn hoá tốt nhất là kỹ thuật hoạt động hiệu quả trong thực tế. Vì vậy, hãy thử những ý tưởng mới nếu bạn nghĩ rằng chúng sẽ hoạt động hiệu quả trên phân phối tính năng của bạn.</aside>
+
+<table>
+  <tbody><tr><th>Kỹ thuật chuẩn hoá</th><th>Công thức</th><th>Trường hợp sử dụng</th></tr>
+  <tr><td>Chia độ tuyến tính</td>
+      <td>$$ x' = \frac{x - x_{min}}{x_{max} - x_{min}} $$</td>
+      <td>Khi đối tượng được phân phối đồng đều trong phạm vi.
+        <b>Dạng phẳng</b></td></tr>
+  <tr><td>Chuyển đổi tỷ lệ điểm Z</td>
+      <td>$$ x' = \frac{x - μ}{σ}$$</td>
+      <td>Khi đối tượng được phân phối chuẩn (đỉnh gần với giá trị trung bình).
+        <b>Hình chuông</b></td></tr>
+  <tr><td>Chia tỷ lệ nhật ký</td>
+      <td>$$ x' = log(x)$$</td>
+      <td>Khi phân phối tính năng bị lệch nhiều ở ít nhất một trong hai phía của phần đuôi.
+       <b>Đuôi nặng</b></td></tr>
+  <tr><td>Cắt</td>
+      <td>Nếu $x > max$, hãy đặt $x' = max$<br />
+          Nếu $x &lt; min$, hãy đặt $x' = min$</td>
+      <td>Khi đối tượng có giá trị ngoại lệ cực đoan.</td></tr>
+</tbody></table>
+
+<h2 data-text="Bài tập: Kiểm tra kiến thức" id="exercise_test_your_knowledge" tabindex="-1">Bài tập: Kiểm tra kiến thức</h2>
+
+
+<div>
+  <devsite-multiple-choice>
+    <div>
+      Kỹ thuật nào sẽ phù hợp nhất để chuẩn hoá một đối tượng có phân phối sau đây?<p></p>
+
+<p><img alt="Biểu đồ tần suất cho thấy một cụm dữ liệu có các giá trị trong phạm vi từ 0 đến 200.000. Số lượng điểm dữ liệu tăng dần cho phạm vi từ 0 đến 100.000, sau đó giảm dần từ 100.000 xuống 200.000." height="350" loading="lazy" src="https://developers.google.com/static/machine-learning/crash-course/images/representing_numerical_data_test_your_knowledge_normalization.png?hl=vi" />
+    </p></div>
+    <div correct="">
+      <div>
+        Chuyển đổi tỷ lệ điểm Z
+      </div>
+      <div>
+        Các điểm dữ liệu thường tuân theo phân phối chuẩn, vì vậy việc mở rộng quy mô điểm Z sẽ buộc các điểm dữ liệu vào phạm vi từ -3 đến +3.
+      </div>
+    </div>
+    <div>
+      <div>
+        Chia độ tuyến tính
+      </div>
+      <div>
+        Xem lại các thảo luận về kỹ thuật chuẩn hoá trên trang này, rồi thử lại.
+      </div>
+    </div>
+    <div>
+      <div>
+        Chia tỷ lệ nhật ký
+      </div>
+      <div>
+        Xem lại các thảo luận về kỹ thuật chuẩn hoá trên trang này, rồi thử lại.
+      </div>
+    </div>
+    <div>
+      <div>
+        Cắt
+      </div>
+      <div>
+        Xem lại các thảo luận về kỹ thuật chuẩn hoá trên trang này, rồi thử lại.
+      </div>
+    </div>
+  </devsite-multiple-choice>
+</div>
+
+
+
+<div>
+  <devsite-multiple-choice>
+    <div>
+    <p>Giả sử bạn đang phát triển một mô hình dự đoán năng suất của một trung tâm dữ liệu dựa trên nhiệt độ đo được bên trong trung tâm dữ liệu.
+       Hầu hết các giá trị <code dir="ltr" translate="no">temperature</code> trong tập dữ liệu của bạn đều nằm trong khoảng từ 15 đến 30 (độ C), ngoại trừ những giá trị sau:</p>
+       <ul>
+         <li>Một hoặc hai lần mỗi năm, vào những ngày cực kỳ nóng, một số giá trị từ 31 đến 45 được ghi nhận ở <code dir="ltr" translate="no">temperature</code>.</li>
+         <li>Cứ 1.000 điểm trong <code dir="ltr" translate="no">temperature</code> sẽ được đặt thành 1.000 thay vì nhiệt độ thực tế.</li>
+       </ul>
+    <p>Đâu là kỹ thuật chuẩn hoá hợp lý cho <code dir="ltr" translate="no">temperature</code>?</p>
+    </div>
+    <div correct="">
+      <div>
+        Cắt các giá trị ngoại lệ trong khoảng từ 31 đến 45, nhưng xoá các giá trị ngoại lệ có giá trị là 1.000
+      </div>
+      <div>
+       <p>Giá trị 1.000 là sai và cần được xoá thay vì bị cắt.</p>
+        <p>Các giá trị từ 31 đến 45 là các điểm dữ liệu hợp lệ.
+        Việc cắt có lẽ là một ý tưởng hay cho những giá trị này, giả sử tập dữ liệu không chứa đủ ví dụ trong phạm vi nhiệt độ này để huấn luyện mô hình đưa ra dự đoán chính xác. Tuy nhiên, trong quá trình suy luận, lưu ý rằng mô hình bị cắt do đó sẽ đưa ra cùng một dự đoán cho nhiệt độ 45 như cho nhiệt độ 35.</p>
+      </div>
+    </div>
+    <div>
+      <div>
+        Cắt tất cả các giá trị ngoại lệ
+      </div>
+      <div>
+        Xem lại các thảo luận về kỹ thuật chuẩn hoá trên trang này, rồi thử lại.
+      </div>
+    </div>
+    <div>
+      <div>
+        Xoá tất cả giá trị ngoại lệ
+      </div>
+      <div>
+        Xem lại các thảo luận về kỹ thuật chuẩn hoá trên trang này, rồi thử lại.
+      </div>
+    </div>
+    <div>
+      <div>
+        Xoá các giá trị ngoại lệ trong khoảng từ 31 đến 45, nhưng cắt các giá trị ngoại lệ có giá trị là 1.000.
+      </div>
+      <div>
+        Xem lại các thảo luận về kỹ thuật chuẩn hoá trên trang này, rồi thử lại.
+      </div>
+    </div>
+  </devsite-multiple-choice>
+</div>
+
+
+<aside class="key-term"><b>Từ khoá:</b>
+  <ul>
+    <li><a href="https://developers.google.com/machine-learning/glossary?hl=vi#clipping">Cắt</a></li>
+    <li><a href="https://developers.google.com/machine-learning/glossary?hl=vi#NaN_trap">Bẫy NaN</a></li>
+    <li><a href="https://developers.google.com/machine-learning/glossary?hl=vi#normalization">Chuẩn hoá</a></li>
+    <li><a href="https://developers.google.com/machine-learning/glossary?hl=vi#scaling">Điều chỉnh tỷ lệ</a></li>
+    <li><a href="https://developers.google.com/machine-learning/glossary?hl=vi#Z-score-normalization">Chuẩn hoá điểm số tiêu chuẩn</a></li>
+  </ul>
+</aside>
+
+
+
+
+
+<div style="text-align: center; padding-top: 20px;">
+  <a class="button button-primary" href="https://support.google.com/machinelearningeducation?hl=vi">Trung tâm trợ giúp</a>
+</div>
+
+
+
+  
+  
+
+  
+</div>
+    <div class="devsite-steps">
+  
+  <div class="steps-previous steps-direction">
+    <a href="https://developers.google.com/machine-learning/crash-course/numerical-data/programming-exercises?hl=vi"
+       class="steps-link gc-analytics-event"
+       data-category="Site-Wide Custom Events"
+       data-action="Previous step"
+       data-label="/machine-learning/crash-course/numerical-data/programming-exercises">
+      
+      <div class="steps-link-direction">Trước</div>
+      <span class="steps-link-arrow steps-link-arrow-left material-icons" aria-hidden="true">
+        arrow_back
+      </span>
+      <span class="steps-link-title-previous steps-link-title">
+        Bài tập lập trình (10 phút)
+      </span>
+    </a>
+  </div>
+  
+  
+  <div class="steps-next steps-direction">
+    <a href="https://developers.google.com/machine-learning/crash-course/numerical-data/binning?hl=vi"
+       class="steps-link gc-analytics-event"
+       data-category="Site-Wide Custom Events"
+       data-action="Next step"
+       data-label="/machine-learning/crash-course/numerical-data/binning">
+      
+      <div class="steps-link-direction">Tiếp</div>
+      <span class="steps-link-title-next steps-link-title">
+        Kết hợp (15 phút)
+      </span>
+      <span class="steps-link-arrow steps-link-arrow-right material-icons" aria-hidden="true">
+        arrow_forward
+      </span>
+    </a>
+  </div>
+  
+</div>
+  
+
+  
+    
+      <devsite-recommendations display="in-page" hidden yield>
+      </devsite-recommendations>
+    
+    
+      
+    <devsite-thumb-rating position="footer">
+    </devsite-thumb-rating>
+  
+       
+         <devsite-feedback
+  position="footer"
+  project-name="Machine Learning"
+  product-id="5005867"
+  bucket=""
+  context=""
+  version="t-devsite-webserver-20261112-r00-rc00.481796205399988031"
+  data-label="Send Feedback Button"
+  track-type="feedback"
+  track-name="sendFeedbackLink"
+  track-metadata-position="footer"
+  class="nocontent"
+  data-nosnippet
+  
+  
+  
+    project-icon="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/developers/images/touchicon-180-new.png"
+  
+  
+  
+  >
+
+  <button>
+  
+    
+    Gửi ý kiến phản hồi
+  
+  </button>
+</devsite-feedback>
+       
+    
+    
+      <devsite-recommendations id="recommendations-link" yield></devsite-recommendations>
+    
+  
+
+  <div class="devsite-floating-action-buttons"></div></article>
+
+
+<devsite-content-footer class="nocontent" data-nosnippet>
+  <p>Trừ phi có lưu ý khác, nội dung của trang này được cấp phép theo <a href="https://creativecommons.org/licenses/by/4.0/">Giấy phép ghi nhận tác giả 4.0 của Creative Commons</a> và các mẫu mã lập trình được cấp phép theo <a href="https://www.apache.org/licenses/LICENSE-2.0">Giấy phép Apache 2.0</a>. Để biết thông tin chi tiết, vui lòng tham khảo <a href="https://developers.google.com/site-policies?hl=vi">Chính sách trang web của Google Developers</a>. Java là nhãn hiệu đã đăng ký của Oracle và/hoặc các đơn vị liên kết với Oracle.</p>
+  <p>Cập nhật lần gần đây nhất: 2025-07-10 UTC.</p>
+</devsite-content-footer>
+
+
+<devsite-notification
+>
+</devsite-notification>
+
+
+  
+<div class="devsite-content-data">
+  
+    
+    
+    <template class="devsite-thumb-rating-feedback">
+      <devsite-feedback
+  position="thumb-rating"
+  project-name="Machine Learning"
+  product-id="5005867"
+  bucket=""
+  context=""
+  version="t-devsite-webserver-20261112-r00-rc00.481796205399988031"
+  data-label="Send Feedback Button"
+  track-type="feedback"
+  track-name="sendFeedbackLink"
+  track-metadata-position="thumb-rating"
+  class="nocontent"
+  data-nosnippet
+  
+  
+  
+    project-icon="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/developers/images/touchicon-180-new.png"
+  
+  
+  
+  >
+
+  <button>
+  
+    Bạn muốn chia sẻ thêm với chúng tôi?
+  
+  </button>
+</devsite-feedback>
+    </template>
+  
+  
+    <template class="devsite-content-data-template">
+      [[["Dễ hiểu","easyToUnderstand","thumb-up"],["Giúp tôi giải quyết được vấn đề","solvedMyProblem","thumb-up"],["Khác","otherUp","thumb-up"]],[["Thiếu thông tin tôi cần","missingTheInformationINeed","thumb-down"],["Quá phức tạp/quá nhiều bước","tooComplicatedTooManySteps","thumb-down"],["Đã lỗi thời","outOfDate","thumb-down"],["Vấn đề về bản dịch","translationIssue","thumb-down"],["Vấn đề về mẫu/mã","samplesCodeIssue","thumb-down"],["Khác","otherDown","thumb-down"]],["Cập nhật lần gần đây nhất: 2025-07-10 UTC."],[],[]]
+    </template>
+  
+</div>
+            
+          </devsite-content>
+        </main>
+        <devsite-footer-promos class="devsite-footer">
+          
+            
+          
+        </devsite-footer-promos>
+        <devsite-footer-linkboxes class="devsite-footer">
+          
+            
+<nav class="devsite-footer-linkboxes nocontent"
+     aria-label="Đường liên kết ở chân trang"
+     data-nosnippet>
+  
+  <ul class="devsite-footer-linkboxes-list">
+    
+    <li class="devsite-footer-linkbox ">
+    <h3 class="devsite-footer-linkbox-heading no-link">Tương tác</h3>
+      <ul class="devsite-footer-linkbox-list">
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://discuss.ai.google.dev/?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 1)"
+            >
+            
+          
+            Google AI Forum
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://developers.google.com/program?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 2)"
+            >
+            
+          
+            Google Developer Program
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://developers.google.com/community?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 3)"
+            >
+            
+          
+            Google Developer Groups
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://developers.google.com/community/experts?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 4)"
+            >
+            
+          
+            Google Developer Experts
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://developers.google.com/community/accelerators?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 5)"
+            >
+            
+          
+            Accelerators
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://developers.google.com/community/nvidia?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 6)"
+            >
+            
+              
+              
+            
+          
+            Google Cloud & NVIDIA
+          
+          </a>
+          
+          
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li class="devsite-footer-linkbox ">
+    <h3 class="devsite-footer-linkbox-heading no-link">Connect</h3>
+      <ul class="devsite-footer-linkbox-list">
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//googledevelopers.blogspot.com"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 1)"
+            >
+            
+          
+            Blog
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://bsky.app/profile/developers.google.com"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 2)"
+            >
+            
+          
+            Bluesky
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://www.instagram.com/googlefordevs/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 3)"
+            >
+            
+          
+            Instagram
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://www.linkedin.com/showcase/googledevelopers/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 4)"
+            >
+            
+          
+            LinkedIn
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//twitter.com/googledevs"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 5)"
+            >
+            
+          
+            X (Twitter)
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//www.youtube.com/user/GoogleDevelopers?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 6)"
+            >
+            
+              
+              
+            
+          
+            YouTube
+          
+          </a>
+          
+          
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li class="devsite-footer-linkbox ">
+    <h3 class="devsite-footer-linkbox-heading no-link">Bản dựng</h3>
+      <ul class="devsite-footer-linkbox-list">
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://developer.android.com/?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 1)"
+            >
+            
+          
+            Android
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://developer.chrome.com/?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 2)"
+            >
+            
+          
+            Chrome
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://firebase.google.com/?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 3)"
+            >
+            
+          
+            Firebase
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://aistudio.google.com/?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 4)"
+            >
+            
+          
+            Google AI Studio
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://antigravity.google/?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 5)"
+            >
+            
+          
+            Google Antigravity
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://cloud.google.com/?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 6)"
+            >
+            
+          
+            Google Cloud
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://play.google.com/console/about/?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 7)"
+            >
+            
+          
+            Google Play
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://developers.google.com/products?hl=vi"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 8)"
+            >
+            
+              
+              
+            
+          
+            View all
+          
+          </a>
+          
+          
+        </li>
+        
+      </ul>
+    </li>
+    
+  </ul>
+  
+</nav>
+          
+        </devsite-footer-linkboxes>
+        <devsite-footer-utility class="devsite-footer">
+          
+            
+
+<div class="devsite-footer-utility nocontent" data-nosnippet>
+  
+  
+  <nav class="devsite-footer-sites" aria-label="Các trang web khác của Google Developers">
+    <a href="https://developers.google.com/?hl=vi"
+       class="devsite-footer-sites-logo-link gc-analytics-event"
+       data-category="Site-Wide Custom Events"
+       data-label="Footer Google Developers Link">
+      <picture>
+        
+        <img class="devsite-footer-sites-logo"
+             src="https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/developers/images/lockup-google-for-developers.svg"
+             loading="lazy"
+             alt="Google Developers">
+      </picture>
+    </a>
+    <ul class="devsite-footer-sites-list">
+      
+      <li class="devsite-footer-sites-item">
+        <a href="//developer.android.com?hl=vi"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Footer Android Link"
+         
+         >
+          Android
+        </a>
+      </li>
+      
+      <li class="devsite-footer-sites-item">
+        <a href="//developer.chrome.com/home?hl=vi"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Footer Chrome Link"
+         
+         >
+          Chrome
+        </a>
+      </li>
+      
+      <li class="devsite-footer-sites-item">
+        <a href="//firebase.google.com?hl=vi"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Footer Firebase Link"
+         
+         >
+          Firebase
+        </a>
+      </li>
+      
+      <li class="devsite-footer-sites-item">
+        <a href="//cloud.google.com?hl=vi"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Footer Google Cloud Platform Link"
+         
+         >
+          Google Cloud Platform
+        </a>
+      </li>
+      
+      <li class="devsite-footer-sites-item">
+        <a href="//ai.google.dev/?hl=vi"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Footer Google AI Link"
+         
+         >
+          Google AI
+        </a>
+      </li>
+      
+      <li class="devsite-footer-sites-item">
+        <a href="https://developers.google.com/products?hl=vi"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Footer All products Link"
+         
+         >
+          Tất cả sản phẩm
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  
+  <nav class="devsite-footer-utility-links" aria-label="Đường liên kết tiện ích">
+    
+    <ul class="devsite-footer-utility-list">
+      
+      <li class="devsite-footer-utility-item
+                 ">
+        
+        
+        <a class="devsite-footer-utility-link gc-analytics-event"
+           href="https://developers.google.com/terms/site-terms?hl=vi"
+           data-category="Site-Wide Custom Events"
+           data-label="Footer Terms link"
+         >
+          Điều khoản
+        </a>
+        
+      </li>
+      
+      <li class="devsite-footer-utility-item
+                 ">
+        
+        
+        <a class="devsite-footer-utility-link gc-analytics-event"
+           href="//policies.google.com/privacy?hl=vi"
+           data-category="Site-Wide Custom Events"
+           data-label="Footer Privacy link"
+         >
+          Quyền riêng tư
+        </a>
+        
+      </li>
+      
+      <li class="devsite-footer-utility-item
+                 glue-cookie-notification-bar-control">
+        
+        
+        <a class="devsite-footer-utility-link gc-analytics-event"
+           href="#"
+           data-category="Site-Wide Custom Events"
+           data-label="Footer Manage cookies link"
+         
+           aria-hidden="true"
+         >
+          Manage cookies
+        </a>
+        
+      </li>
+      
+    </ul>
+    
+    
+<devsite-language-selector>
+  <ul role="presentation">
+    
+    
+    <li role="presentation">
+      <a role="menuitem" lang="en"
+        >English</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="de"
+        >Deutsch</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="es"
+        >Español</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="es_419"
+        >Español – América Latina</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="fr"
+        >Français</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="id"
+        >Indonesia</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="it"
+        >Italiano</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="pl"
+        >Polski</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="pt_br"
+        >Português – Brasil</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="vi"
+        >Tiếng Việt</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="tr"
+        >Türkçe</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ru"
+        >Русский</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="uk"
+        >Українська</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="he"
+        >עברית</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ar"
+        >العربيّة</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="fa"
+        >فارسی</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="hi"
+        >हिंदी</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="bn"
+        >বাংলা</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="th"
+        >ภาษาไทย</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="zh_cn"
+        >中文 – 简体</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="zh_tw"
+        >中文 – 繁體</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ja"
+        >日本語</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ko"
+        >한국어</a>
+    </li>
+    
+  </ul>
+</devsite-language-selector>
+
+  </nav>
+</div>
+          
+        </devsite-footer-utility>
+        <devsite-panel>
+          
+        </devsite-panel>
+        
+          <devsite-concierge
+  
+  
+    data-info-panel
+  
+  
+    data-ai-panel
+  
+  
+  
+  
+    data-api-explorer-panel
+  >
+</devsite-concierge>
+        
+      </section>
+      </section>
+    <devsite-sitemask></devsite-sitemask>
+    <devsite-snackbar></devsite-snackbar>
+    <devsite-tooltip ></devsite-tooltip>
+    <devsite-heading-link></devsite-heading-link>
+    <devsite-analytics>
+      
+        <script type="application/json" analytics>[{&#34;dimensions&#34;: {&#34;dimension3&#34;: false, &#34;dimension6&#34;: &#34;vi&#34;, &#34;dimension5&#34;: &#34;vi&#34;, &#34;dimension1&#34;: &#34;Signed out&#34;, &#34;dimension4&#34;: &#34;Machine Learning&#34;, &#34;dimension11&#34;: true}, &#34;gaid&#34;: &#34;UA-24532603-1&#34;, &#34;metrics&#34;: {&#34;ratings_value&#34;: &#34;metric1&#34;, &#34;ratings_count&#34;: &#34;metric2&#34;}, &#34;purpose&#34;: 1}, {&#34;dimensions&#34;: {&#34;dimension3&#34;: false, &#34;dimension6&#34;: &#34;vi&#34;, &#34;dimension5&#34;: &#34;vi&#34;, &#34;dimension1&#34;: &#34;Signed out&#34;, &#34;dimension4&#34;: &#34;Machine Learning&#34;, &#34;dimension11&#34;: true}, &#34;gaid&#34;: &#34;UA-76465953-5&#34;, &#34;metrics&#34;: {&#34;ratings_value&#34;: &#34;metric1&#34;, &#34;ratings_count&#34;: &#34;metric2&#34;}, &#34;purpose&#34;: 0}]</script>
+<script type="application/json" tag-management>{&#34;at&#34;: &#34;True&#34;, &#34;ga4&#34;: [{&#34;id&#34;: &#34;G-272J68FCRF&#34;, &#34;purpose&#34;: 1}, {&#34;id&#34;: &#34;G-HFD02D315Q&#34;, &#34;purpose&#34;: 0}], &#34;ga4p&#34;: [{&#34;id&#34;: &#34;G-272J68FCRF&#34;, &#34;purpose&#34;: 1}], &#34;gtm&#34;: [{&#34;id&#34;: &#34;GTM-T98GCPGN&#34;, &#34;purpose&#34;: 1}], &#34;parameters&#34;: {&#34;internalUser&#34;: &#34;False&#34;, &#34;language&#34;: {&#34;machineTranslated&#34;: &#34;True&#34;, &#34;requested&#34;: &#34;vi&#34;, &#34;served&#34;: &#34;vi&#34;}, &#34;pageType&#34;: &#34;article&#34;, &#34;projectName&#34;: &#34;Machine Learning&#34;, &#34;signedIn&#34;: &#34;False&#34;, &#34;tenant&#34;: &#34;developers&#34;, &#34;recommendations&#34;: {&#34;sourcePage&#34;: &#34;&#34;, &#34;sourceType&#34;: 0, &#34;sourceRank&#34;: 0, &#34;sourceIdenticalDescriptions&#34;: 0, &#34;sourceTitleWords&#34;: 0, &#34;sourceDescriptionWords&#34;: 0, &#34;experiment&#34;: &#34;&#34;}, &#34;experiment&#34;: {&#34;ids&#34;: &#34;&#34;}}}</script>
+      
+    </devsite-analytics>
+    
+      <devsite-badger></devsite-badger>
+    
+    
+    
+    
+    
+<script nonce="THFYaQZqn5nISgxBSb3QdA0vZsl8BS">
+  
+  (function(d,e,v,s,i,t,E){d['GoogleDevelopersObject']=i;
+    t=e.createElement(v);t.async=1;t.src=s;E=e.getElementsByTagName(v)[0];
+    E.parentNode.insertBefore(t,E);})(window, document, 'script',
+    'https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/developers/js/app_loader.js', '[1,"vi",null,"/js/devsite_app_module.js","https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217","https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/developers","https://developers-dot-devsite-v2-prod.appspot.com",null,null,["/_pwa/developers/manifest.json","https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/images/video-placeholder.svg","https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/developers/images/favicon-new.png","https://fonts.googleapis.com/css?family=Google+Sans:400,500|Roboto:400,400italic,500,500italic,700,700italic|Roboto+Mono:400,500,700&display=swap"],1,null,[1,6,8,12,14,17,21,25,50,52,63,70,75,76,80,87,91,92,93,97,98,100,101,102,103,104,105,107,108,109,110,112,113,117,118,120,122,124,125,126,127,129,130,131,132,133,134,135,136,138,140,141,147,148,149,151,152,156,157,158,159,161,163,164,168,169,170,179,180,182,183,186,191,193,196],"AIzaSyAP-jjEJBzmIyKR4F-3XITp8yM9T1gEEI8","AIzaSyB6xiKGDR5O3Ak2okS4rLkauxGUG7XP0hg","developers.google.com","AIzaSyAQk0fBONSGUqCNznf6Krs82Ap1-NV6J4o","AIzaSyCCxcqdrZ_7QMeLCRY20bh_SXdAYqy70KY",null,null,null,["Cloud__cache_serialized_dynamic_content","MiscFeatureFlags__enable_framebox_badge_methods","DevPro__enable_google_payments_buyflow","DevPro__enable_code_assist","MiscFeatureFlags__enable_firebase_utm","Home__enable_chatbot","Profiles__enable_playlist_community_acl","Concierge__enable_key_takeaways","Analytics__enable_devpro_interaction_logging","DevPro__enable_devpro_offers","Profiles__enable_user_type","MiscFeatureFlags__enable_appearance_cookies","MiscFeatureFlags__enable_markdown_accept_header","Concierge__enable_devsite_llm_tools","Concierge__enable_key_takeaways_new_ui","Cloud__enable_cloud_shell","DevPro__enable_free_benefits","Experiments__reqs_query_experiments","DevPro__enable_developer_subscriptions","Search__enable_ai_eligibility_checks","DevPro__enable_cloud_innovators_plus","Profiles__enable_awarding_url","Profiles__enable_developer_profiles_callout","EngEduTelemetry__enable_engedu_telemetry","DevPro__remove_eu_tax_intake_form","DevPro__enable_embed_profile_creation","MiscFeatureFlags__enable_variable_operator_index_yaml","MiscFeatureFlags__enable_markdown_noindex_and_link_tags","Search__enable_suggestions_from_borg","Cloud__enable_cloudx_experiment_ids","Significatio__enable_by_tenant","Profiles__enable_complete_playlist_endpoint","Profiles__enable_public_developer_profiles","DevPro__enable_devsite_captcha","Profiles__enable_join_program_group_endpoint","Cloud__enable_free_trial_server_call","Profiles__enable_release_notes_notifications","Cloud__enable_cloud_shell_fte_user_flow","Cloud__enable_legacy_calculator_redirect","Profiles__enable_targeted_hero","Profiles__require_profile_eligibility_for_signin","MiscFeatureFlags__developers_footer_dark_image","DevPro__enable_g1_integration","Profiles__enable_developer_profile_pages_as_content","BookNav__enable_tenant_cache_key","MiscFeatureFlags__gdp_dashboard_reskin_enabled","Cloud__enable_cloud_dlp_service","MiscFeatureFlags__enable_view_transitions","Search__enable_dynamic_content_confidential_banner","MiscFeatureFlags__fix_lower_breadcrumbs","Analytics__enable_clearcut_logging","Search__enable_ai_search_summaries","Profiles__enable_auto_apply_credits","MiscFeatureFlags__enable_variable_operator","Search__enable_ai_search_summaries_for_all","MiscFeatureFlags__enable_explicit_template_dependencies","DevPro__enable_nvidia_credits_card","DevPro__enable_g1_ineligible_redirect","MiscFeatureFlags__developers_footer_image","Concierge__enable_concierge","DevPro__enable_google_one_card","Profiles__enable_completecodelab_endpoint","SignIn__enable_l1_signup_flow","CloudShell__cloud_shell_button","Concierge__enable_concierge_restricted","Search__enable_ai_search_summaries_restricted","ProgramGroups__enable_auto_enroll","Profiles__enable_dashboard_curated_recommendations","Search__enable_page_map","TpcFeatures__enable_unmirrored_page_left_nav","CloudShell__cloud_code_overflow_menu","TpcFeatures__proxy_prod_host","Profiles__enable_developer_profile_benefits_ui_redesign","DevPro__enable_vertex_credit_card","Profiles__enable_stripe_subscription_management","DevPro__enable_enterprise","Profiles__enable_page_saving","Concierge__enable_remove_info_panel_tags","Concierge__enable_pushui","Profiles__enable_completequiz_endpoint","Profiles__enable_callout_notifications","Profiles__enable_recognition_badges","Cloud__fast_free_trial","MiscFeatureFlags__remove_cross_domain_tracking_params","Concierge__enable_actions_menu","MiscFeatureFlags__enable_project_variables","AIStudioInteractionsToggle__interactions_are_default","MiscFeatureFlags__enable_explain_this_code","DevPro__enable_firebase_workspaces_card","Profiles__enable_profile_collections","Profiles__enable_purchase_prompts","DevPro__enable_credits_banner"],null,null,"AIzaSyBLEMok-5suZ67qRPzx0qUtbnLmyT_kCVE","https://developerscontentserving-pa.clients6.google.com","AIzaSyCM4QpTRSqP5qI4Dvjt4OAScIN8sOUlO-k","https://developerscontentsearch-pa.clients6.google.com",1,4,null,"https://developerprofiles-pa.clients6.google.com",[1,"developers","Google for Developers","developers.google.com",null,"developers-dot-devsite-v2-prod.appspot.com",null,null,[1,1,[1],null,null,null,null,null,null,null,null,[1],null,null,null,null,null,null,[1],[1,null,null,[1,20],"/recommendations/information"],null,null,null,[1,1,1],[1,1,null,1,1,null,null,["/meridian"]],[1,null,null,null,null,null,null,["/admob","/ad-manager/mobile-ads-sdk","/ml-kit"]],null,[null,["/meridian","/youtube/devices/"]],1,null,[1]],null,[null,null,null,null,null,null,"/images/lockup-new.svg","/images/touchicon-180-new.png",null,null,null,null,1,null,null,null,null,null,null,null,null,1,null,null,null,"/images/lockup-dark-theme-new.svg",[]],[],null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[6,1,14,15,20,22,23,29,32,36],null,[[null,null,null,[3,7,10,2,39,17,4,32,24,11,12,13,34,15,25],null,null,[1,[["docType","Choose a content type",[["Tutorial",null,null,null,null,null,null,null,null,"Tutorial"],["Guide",null,null,null,null,null,null,null,null,"Guide"],["Sample",null,null,null,null,null,null,null,null,"Sample"]]],["product","Choose a product",[["Android",null,null,null,null,null,null,null,null,"Android"],["ARCore",null,null,null,null,null,null,null,null,"ARCore"],["ChromeOS",null,null,null,null,null,null,null,null,"ChromeOS"],["Firebase",null,null,null,null,null,null,null,null,"Firebase"],["Flutter",null,null,null,null,null,null,null,null,"Flutter"],["Assistant",null,null,null,null,null,null,null,null,"Google Assistant"],["GoogleCloud",null,null,null,null,null,null,null,null,"Google Cloud"],["GoogleMapsPlatform",null,null,null,null,null,null,null,null,"Google Maps Platform"],["GooglePay",null,null,null,null,null,null,null,null,"Google Pay & Google Wallet"],["GooglePlay",null,null,null,null,null,null,null,null,"Google Play"],["Tensorflow",null,null,null,null,null,null,null,null,"TensorFlow"]]],["category","Choose a topic",[["AiAndMachineLearning",null,null,null,null,null,null,null,null,"AI and Machine Learning"],["Data",null,null,null,null,null,null,null,null,"Data"],["Enterprise",null,null,null,null,null,null,null,null,"Enterprise"],["Gaming",null,null,null,null,null,null,null,null,"Gaming"],["Mobile",null,null,null,null,null,null,null,null,"Mobile"],["Web",null,null,null,null,null,null,null,null,"Web"]]]]]],[1,1],null,1],[[["UA-24532603-1"],["UA-22084204-5"],null,null,["UA-24532603-5"],["GTM-T98GCPGN"],null,[["G-272J68FCRF"],null,null,[["G-272J68FCRF",2]]],[["UA-24532603-1",2]],null,[["UA-24532603-5",2]],[["GTM-T98GCPGN",2]],1],[[4,3],[6,5],[12,9],[16,13],[13,10],[3,2],[14,11],[15,12],[5,4],[1,1],[11,8]],[[1,1],[2,2]]],null,4,null,null,null,null,null,null,null,null,null,null,null,null,null,"developers.devsite.google",null,null,null,null,null,[]],null,"pk_live_5170syrHvgGVmSx9sBrnWtA5luvk9BwnVcvIi7HizpwauFG96WedXsuXh790rtij9AmGllqPtMLfhe2RSwD6Pn38V00uBCydV4m",1,null,"https://developerscontentinsights-pa.clients6.google.com","AIzaSyCg-ZUslalsEbXMfIo9ZP8qufZgo3LSBDU","AIzaSyDxT0vkxnY_KeINtA4LSePJO-4MAZPMRsE","https://developers.clients6.google.com",["https://codeassist.google.com","https://code-assist-free-tier.corp.google.com","https://pay.google.com","https://pay-merchant-console-autopush-qual.corp.google.com","https://pay-merchant-console-dev.corp.google.com","https://pay-merchant-console-preprod-qual.corp.google.com"],null,"AIzaSyBQom12tzI-rybN7Sf-KfeL4nwm-Rf7PmI\n",null,null,"https://developers.googleapis.com"]')
+  
+</script>
+
+    <devsite-a11y-announce></devsite-a11y-announce>
+  </body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html prefix="dc: http://purl.org/dc/terms/ mw: http://mediawiki.org/rdf/" about="//vi.wikipedia.org/wiki/%C4%90%E1%BA%B7c_bi%E1%BB%87t:%C4%90%E1%BB%95i_h%C6%B0%E1%BB%9Bng/revision/68540377"><head prefix="mwr: //vi.wikipedia.org/wiki/%C4%90%E1%BA%B7c_bi%E1%BB%87t:%C4%90%E1%BB%95i_h%C6%B0%E1%BB%9Bng/"><meta charset="utf-8"/><link rel="dc:replaces" resource="mwr:revision/68540370"/><meta property="mw:revisionSHA1" content="n313qjzb3bo6ru1kkyltfxx8mgjdmi5"/><meta property="dc:modified" content="2022-04-28T14:15:20Z"/><meta property="mw:pageNamespace" content="0"/><meta property="mw:pageId" content="48713"/><meta property="mw:htmlVersion" content="2.8.0"/><meta property="mw:html:version" content="2.8.0"/><base href="//vi.wikipedia.org/wiki/"/><link rel="dc:isVersionOf" href="//vi.wikipedia.org/wiki/H%C3%A0ng_%C4%91%E1%BB%A3i"/><title>Hàng đợi</title><meta property="mw:jsConfigVars" content='{"wgParsoidHtmlVersion":"2.8.0"}'/><meta property="mw:generalModules" content="ext.cite.ux-enhancements"/><meta property="mw:moduleStyles" content="ext.cite.parsoid.styles|ext.cite.styles"/><link rel="stylesheet" href="/w/load.php?lang=vi&amp;modules=ext.cite.parsoid.styles%7Cext.cite.styles%7Cmediawiki.skinning.content.parsoid%7Cmediawiki.skinning.interface%7Csite.styles&amp;only=styles&amp;skin=vector"/><meta http-equiv="content-language" content="vi"/><meta http-equiv="vary" content="Accept"/><meta http-equiv="x-mediawiki-render-id" content="3901a3ed-cd09-11f1-8e95-19bcf1f4351e"/></head><body class="mw-content-ltr sitedir-ltr ltr mw-body-content mediawiki mw-parser-output parsoid-body" lang="vi" dir="ltr" data-mw-parsoid-version="0.24.0.0-alpha27" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><p id="mwAg"><b id="mwAw">Hàng đợi</b> (<a rel="mw:WikiLink" href="./Tiếng_Anh" title="Tiếng Anh" id="mwBA">tiếng Anh</a>: <i id="mwBQ">queue</i>) là một <a rel="mw:WikiLink" href="./Cấu_trúc_dữ_liệu" title="Cấu trúc dữ liệu" id="mwBg">cấu trúc dữ liệu</a> dùng để chứa các đối tượng làm việc theo cơ chế <b id="mwBw">FIFO</b> (viết tắt từ tiếng Anh: <i id="mwCA">First In First Out</i>), nghĩa là "vào trước ra trước"</p>
+
+<p id="mwCQ">Trong hàng đợi, các đối tượng có thể được thêm vào hàng đợi bất kỳ lúc nào, nhưng chỉ có đối tượng thêm vào đầu tiên mới được phép lấy ra khỏi hàng đợi. Thao tác thêm vào và lấy một đối tượng ra khỏi hàng đợi được gọi lần lượt là "enqueue" và "dequeue". Việc thêm một đối tượng luôn diễn ra ở cuối hàng đợi và một phần tử luôn được lấy ra từ đầu hàng đợi.</p>
+
+<p id="mwCg">Trong tin học, cấu trúc dữ liệu hàng đợi có nhiều ứng dụng: khử <a rel="mw:WikiLink" href="./Đệ_quy" title="Đệ quy" id="mwCw">đệ quy</a>, tổ chức lưu vết các quá trình <a rel="mw:WikiLink" href="./Tìm_kiếm_theo_chiều_rộng" title="Tìm kiếm theo chiều rộng" id="mwDA">tìm kiếm theo chiều rộng</a> và <a rel="mw:WikiLink" href="./Quay_lui_(khoa_học_máy_tính)" title="Quay lui (khoa học máy tính)" id="mwDQ">quay lui</a>, <a rel="mw:WikiLink" href="./Vét_cạn?action=edit&amp;redlink=1" title="Vét cạn" class="new" typeof="mw:LocalizedAttrs" data-mw-i18n='{"title":{"lang":"x-page","key":"red-link-title","params":["Vét cạn"]}}' id="mwDg">vét cạn</a>, tổ chức quản lý và phân phối <a rel="mw:WikiLink" href="./Tiến_trình" title="Tiến trình" class="mw-redirect" id="mwDw">tiến trình</a> trong các <a rel="mw:WikiLink" href="./Hệ_điều_hành" title="Hệ điều hành" id="mwEA">hệ điều hành</a>, tổ chức <a rel="mw:WikiLink" href="./Bộ_đệm_bàn_phím?action=edit&amp;redlink=1" title="Bộ đệm bàn phím" class="new" typeof="mw:LocalizedAttrs" data-mw-i18n='{"title":{"lang":"x-page","key":"red-link-title","params":["Bộ đệm bàn phím"]}}' id="mwEQ">bộ đệm bàn phím</a>.</p>
+
+<p id="mwEg">Cấu trúc dữ liệu hàng đợi có thể định nghĩa như sau: Hàng đợi là một <a rel="mw:WikiLink" href="./Cấu_trúc_dữ_liệu_trừu_tượng" title="Cấu trúc dữ liệu trừu tượng" class="mw-redirect" id="mwEw">cấu trúc dữ liệu trừu tượng</a> (ADT) tuyến tính. Tương tự như <a rel="mw:WikiLink" href="./Ngăn_xếp" title="Ngăn xếp" id="mwFA">ngăn xếp</a>, hàng đợi hỗ trợ các thao tác:</p>
+
+<ul id="mwFQ"><li id="mwFg">EnQueue(o): thêm đối tượng o vào cuối hàng đợi.</li>
+<li id="mwFw">DeQueue(): lấy đối tượng ở đầu queue ra khỏi hàng đợi và trả về giá trị của nó. Nếu hàng đợi rỗng thì lỗi sẽ xảy ra.</li>
+<li id="mwGA">IsEmpty(): kiểm tra xem hàng đợi có rỗng không.</li>
+<li id="mwGQ">Front(): trả về giá trị của phần tử nằm ở đầu hàng đợi mà không hủy nó. Nếu hàng đợi rỗng thì lỗi sẽ xảy ra.</li></ul>
+
+<p id="mwGg">Các thao tác thêm, trích và huỷ một phần tử phải được thực hiện ở hai phía khác nhau của hàng đợi, do đó hoạt động của hàng đợi được thực hiện theo nguyên tắc FIFO. Cũng như ngăn xếp, cấu trúc mảng một chiều hoặc cấu trúc <a rel="mw:WikiLink" href="./Danh_sách_liên_kết" title="Danh sách liên kết" id="mwGw">danh sách liên kết</a> có thể dùng để biểu diễn cấu trúc hàng đợi.</p>
+
+</section><section data-mw-section-id="1" id="mwHA"><h2 data-mw-wikitext="" id="Cài_đặt_hàng_đợi"><span id="C.C3.A0i_.C4.91.E1.BA.B7t_h.C3.A0ng_.C4.91.E1.BB.A3i" typeof="mw:FallbackId"></span>Cài đặt hàng đợi</h2>
+<p id="mwHQ">Có 2 cách cài đặt hàng đợi:</p>
+
+<p id="mwHg">- Dùng mảng.</p>
+
+<p id="mwHw">- Dùng danh sách liên kết.</p>
+
+<p id="mwIA">1. Cài đặt hàng đợi sử dụng mảng trong C (Implementation Queue using Array)</p>
+
+<p id="mwIQ">a) Mảng bình thường:</p>
+
+<pre id="mwIg">#include &lt;stdio.h>
+#include &lt;stdlib.h></pre>
+
+<pre id="mwIw">#define MAX 20</pre>
+
+<pre id="mwJA">typedef &lt;Element's type> El_type;
+typedef struct Queue
+{
+El_type el[MAX];
+int front;
+int rear;
+} Queue;</pre>
+
+<p id="mwJQ">Các thao tác:
+- Khởi tạo hàng đợi(Initialize Queue)</p>
+<pre id="mwJg">Eltype *initQ(Queue *q)
+{
+q = (Queue *)malloc(sizeof(Queue));
+if(q!= NULL) 
+{
+ q->front = -1;
+ q->rear = -1;
+}
+return q;
+}</pre>
+
+<p id="mwJw">- Kiểm tra xem hàng đợi có rỗng không? (Check if a queue is empty)</p>
+<pre id="mwKA">int isEmpty(Queue *q)
+{
+return (q->front == -1);
+}</pre>
+
+<p id="mwKQ">- Kiểm tra xem hàng đợi có đầy không? (Check if a queue is full)</p>
+<pre id="mwKg">int isFull(Queue q)
+{
+return (q.rear-q.front+1 == MAX);
+}</pre>
+
+<p id="mwKw">- Đưa thêm một phần tử vào hàng đợi</p>
+<pre id="mwLA">void enQ(El_type new_el, Queue *q)
+{
+if(!isFull(q))
+{
+ if(isEmpty(q)) q->front = q->front+1;
+ q->rear = q->rear+1;
+ q->el[q->rear] = new_el;
+}
+else
+ printf("Queue is full.\n");
+}</pre>
+
+<p id="mwLQ">- Xóa một phần tử khỏi hàng đợi</p>
+<pre id="mwLg">void deQ(Queue *q)
+{
+if(!isEmpty(q)) 
+q->front = q->front+1;  
+else
+printf("Queue is empty.\n");
+}</pre>
+
+<p id="mwLw">Nhược điểm:</p>
+
+<p id="mwMA">- Qua mỗi lần xóa (deQ): phần sử dụng được của mảng sẽ giảm đi (do front tăng lên).</p>
+
+<p id="mwMQ">Cách khắc phục:</p>
+
+<p id="mwMg">- Sử dụng mảng vòng (Circular Array).</p>
+
+<p id="mwMw">b) Mảng vòng:</p>
+<pre id="mwNA">tương ta có:</pre>
+<p id="mwNQ">- Khởi tạo hàng đợi(Initialize Queue)</p>
+<pre id="mwNg">Eltype *initQ(Queue *q)
+{
+q = (Queue *)malloc(sizeof(Queue));
+if(q!= NULL) 
+{
+ q->front = -1;
+ q->rear = -1;
+}
+return q;
+}</pre>
+
+<p id="mwNw">- Kiểm tra xem hàng đợi có rỗng không? (Check if a queue is empty)</p>
+
+<pre id="mwOA">int empty_queue(queue q)
+{
+return q.front==-1;
+}</pre>
+
+<p id="mwOQ">- Kiểm tra xem hàng đợi có đầy không? (Check if a queue is full)</p>
+
+<pre id="mwOg">int full_queue(queue q)
+{
+return (q.rear-q.front+1)%maxlength==0;
+}</pre>
+
+<p id="mwOw">- Đưa thêm một phần tử vào hàng đợi</p>
+
+<pre id="mwPA">void enqueue(elementtype x,queue *q)
+{
+if(!full_queue(*q))
+{
+if(empty_queue(*q))q->front=0;
+q->rear=(q->rear+1)%maxlength;
+q->data[q->rear]=x;  
+}
+else printf("Hang Day!");
+}</pre>
+
+<p id="mwPQ">- Xóa một phần tử khỏi hàng đợi</p>
+
+<pre id="mwPg">void dequeue(queue *q)
+{
+if(!empty_queue(*q))
+{
+if(q->front==q->rear)makenull_queue(q);
+else q->front=(q->front+1)%maxlength;
+}
+else printf("Hang rong!");
+}</pre>
+
+<p id="mwPw">Nhược điểm:</p>
+
+<p id="mwQA">- Mặc dù phương pháp sử dụng mảng vòng có thể tận dùng toàn bộ các mảng đã được cấp pháp ban đầu nhưng khi mảng đầy thì không thể thêm phần tử vào hàng được nữa.
+Cách khắc phục:</p>
+
+<p id="mwQQ">- Sử dụng Danh sách liên kết.</p>
+
+<p id="mwQg">2. Cài hàng đợi sử dụng Danh Sách Liên Kết: (Implementation Queue using List Point)</p>
+
+<pre id="mwQw">Khai báo cài đặt hàng bằng con trỏ</pre>
+
+<pre id="mwRA">#include &lt;stdio.h>
+#include &lt;conio.h>
+#include &lt;malloc.h></pre>
+
+<pre id="mwRQ">typedef int elementtype;
+typedef struct node{
+elementtype data;
+node* next;
+};
+typedef node* position;
+typedef struct queue{
+position front,rear; 
+};</pre>
+
+<pre id="mwRg">Các thao tác:</pre>
+
+<p id="mwRw">- Khởi tạo hàng đợi(Initialize Queue)</p>
+
+<pre id="mwSA">void makenull_queue(queue *q)
+{
+q->front=(node*)malloc(sizeof(node));
+q->front->next=NULL;
+q->rear=q->front;
+}</pre>
+
+<p id="mwSQ">- Kiểm tra xem hàng đợi có rỗng không? (Check if a queue is empty)</p>
+
+<pre id="mwSg">int empty_queue(queue q)
+{
+return (q.front==q.rear); 
+}</pre>
+
+<p id="mwSw">- Kiểm tra hàng đợi có đầy không (ở đây không có hàm này vì danh sách liên kết làm sao đầy được ^^!)</p>
+
+<p id="mwTA">- Đưa thêm một phần tử vào hàng đợi</p>
+
+<pre id="mwTQ">void enqueue(elementtype x, queue *q)
+{
+q->rear->next=(node*)malloc(sizeof(node));
+q->rear=q->rear->next;
+q->rear->data=x;
+q->rear->next=NULL; 
+}</pre>
+
+<p id="mwTg">- Xóa một phần tử khỏi hàng đợi</p>
+
+<pre id="mwTw">void dequeue(queue *q)
+{
+position t;
+t=q->front;
+q->front=q->front->next;
+free(t);
+}</pre>
+
+<p id="mwUA">Ưu điểm:
+- khắc phục được tình trạng đầy của việc sử dụng mảng để cài đặt queue.</p>
+
+</section><section data-mw-section-id="2" id="mwUQ"><h2 data-mw-wikitext="" id="Ứng_dụng_của_hàng_đợi"><span id=".E1.BB.A8ng_d.E1.BB.A5ng_c.E1.BB.A7a_h.C3.A0ng_.C4.91.E1.BB.A3i" typeof="mw:FallbackId"></span>Ứng dụng của hàng đợi</h2>
+
+<p id="mwUg">Hàng đợi có thể được sử dụng trong một số bài toán:</p>
+
+<ul id="mwUw"><li id="mwVA"><i id="mwVQ">Sản xuất và tiêu thụ</i> (ứng dụng trong các <a rel="mw:WikiLink" href="./Hệ_điều_hành" title="Hệ điều hành" id="mwVg">hệ điều hành</a> song song).</li>
+<li id="mwVw">Bộ đệm (ví dụ: Nhấn phím -> Bộ đệm -> CPU xử lý).</li>
+<li id="mwWA">Xử lý các lệnh trong máy tính (ứng dụng trong hệ điều hành, trình biên dịch), hàng đợi các tiến trình chờ được xử lý.</li></ul>
+
+</section><section data-mw-section-id="3" id="mwWQ"><h2 data-mw-wikitext="" id="Tham_khảo"><span id="Tham_kh.E1.BA.A3o" typeof="mw:FallbackId"></span>Tham khảo</h2>
+<span class="mw-empty-elt" about="#mwt1" typeof="mw:Transclusion" data-mw='{"parts":[{"template":{"target":{"wt":"tham khảo","href":"./Bản_mẫu:Tham_khảo"},"params":{},"i":0}}]}' id="mwWg"><style data-mw-deduplicate="TemplateStyles:r74643120" typeof="mw:Extension/templatestyles" about="#mwt2" data-mw='{"name":"templatestyles","attrs":{"src":"Tham khảo/styles.css"}}'>.mw-parser-output .reflist-columns-2{column-width:30em}.mw-parser-output .reflist-columns-3{column-width:25em}body.skin-vector-2022 .mw-parser-output .reflist-columns-2{column-width:27em}body.skin-vector-2022 .mw-parser-output .reflist-columns-3{column-width:22.5em}.mw-parser-output .references[data-mw-group=upper-alpha]{list-style-type:upper-alpha}.mw-parser-output .references[data-mw-group=upper-roman]{list-style-type:upper-roman}.mw-parser-output .references[data-mw-group=lower-alpha]{list-style-type:lower-alpha}.mw-parser-output .references[data-mw-group=lower-greek]{list-style-type:lower-greek}.mw-parser-output .references[data-mw-group=lower-roman]{list-style-type:lower-roman}.mw-parser-output div.reflist-liststyle-upper-alpha .references{list-style-type:upper-alpha}.mw-parser-output div.reflist-liststyle-upper-roman .references{list-style-type:upper-roman}.mw-parser-output div.reflist-liststyle-lower-alpha .references{list-style-type:lower-alpha}.mw-parser-output div.reflist-liststyle-lower-greek .references{list-style-type:lower-greek}.mw-parser-output div.reflist-liststyle-lower-roman .references{list-style-type:lower-roman}</style></span><div about="#mwt1" id="mwWw">
+</div>
+<span class="mw-empty-elt" about="#mwt4" typeof="mw:Transclusion" data-mw='{"parts":[{"template":{"target":{"wt":"sơ khai","href":"./Bản_mẫu:Sơ_khai"},"params":{},"i":0}}]}' id="mwXA"><style data-mw-deduplicate="TemplateStyles:r73516600" typeof="mw:Extension/templatestyles" about="#mwt5" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Article stub box/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .asbox{position:relative;overflow:hidden}.mw-parser-output .asbox table{background:transparent}.mw-parser-output .asbox p{margin:0}.mw-parser-output .asbox p+p{margin-top:0.25em}.mw-parser-output .asbox-body{font-style:italic}.mw-parser-output .asbox-note{font-size:smaller}.mw-parser-output .asbox .navbar{position:absolute;top:-0.75em;right:1em;display:none}.mw-parser-output :not(p):not(.asbox)+style+.asbox,.mw-parser-output :not(p):not(.asbox)+link+.asbox{margin-top:3em}</style></span><div role="note" class="metadata plainlinks asbox stub" about="#mwt4" id="mwXQ"><table role="presentation"><tbody><tr class="noresize"><td><p class="asbox-body">Bài viết này vẫn còn <a rel="mw:WikiLink" href="./Wikipedia:Bài_sơ_khai" title="Wikipedia:Bài sơ khai">sơ khai</a>. Bạn hãy giúp Wikipedia <a rel="mw:ExtLink" href="https://vi.wikipedia.org/w/index.php?title=H%C3%A0ng_%C4%91%E1%BB%A3i&amp;action=edit" class="external text" data-mw-original-href="//vi.wikipedia.org/w/index.php?title=H%C3%A0ng_%C4%91%E1%BB%A3i&amp;action=edit">mở rộng nội dung</a> để bài được hoàn chỉnh hơn.</p></td></tr></tbody></table><span class="mw-empty-elt"><style data-mw-deduplicate="TemplateStyles:r73398829" typeof="mw:Extension/templatestyles" about="#mwt6" data-mw='{"name":"templatestyles","attrs":{"src":"Hlist/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .hlist dl,.mw-parser-output .hlist ol,.mw-parser-output .hlist ul{margin:0;padding:0}.mw-parser-output .hlist dd,.mw-parser-output .hlist dt,.mw-parser-output .hlist li{margin:0;display:inline}.mw-parser-output .hlist.inline,.mw-parser-output .hlist.inline dl,.mw-parser-output .hlist.inline ol,.mw-parser-output .hlist.inline ul,.mw-parser-output .hlist dl dl,.mw-parser-output .hlist dl ol,.mw-parser-output .hlist dl ul,.mw-parser-output .hlist ol dl,.mw-parser-output .hlist ol ol,.mw-parser-output .hlist ol ul,.mw-parser-output .hlist ul dl,.mw-parser-output .hlist ul ol,.mw-parser-output .hlist ul ul{display:inline}.mw-parser-output .hlist .mw-empty-li{display:none}.mw-parser-output .hlist dt::after{content:": "}.mw-parser-output .hlist dd::after,.mw-parser-output .hlist li::after{content:" · ";font-weight:bold}.mw-parser-output .hlist dd:last-child::after,.mw-parser-output .hlist dt:last-child::after,.mw-parser-output .hlist li:last-child::after{content:none}.mw-parser-output .hlist dd dd:first-child::before,.mw-parser-output .hlist dd dt:first-child::before,.mw-parser-output .hlist dd li:first-child::before,.mw-parser-output .hlist dt dd:first-child::before,.mw-parser-output .hlist dt dt:first-child::before,.mw-parser-output .hlist dt li:first-child::before,.mw-parser-output .hlist li dd:first-child::before,.mw-parser-output .hlist li dt:first-child::before,.mw-parser-output .hlist li li:first-child::before{content:" (";font-weight:normal}.mw-parser-output .hlist dd dd:last-child::after,.mw-parser-output .hlist dd dt:last-child::after,.mw-parser-output .hlist dd li:last-child::after,.mw-parser-output .hlist dt dd:last-child::after,.mw-parser-output .hlist dt dt:last-child::after,.mw-parser-output .hlist dt li:last-child::after,.mw-parser-output .hlist li dd:last-child::after,.mw-parser-output .hlist li dt:last-child::after,.mw-parser-output .hlist li li:last-child::after{content:")";font-weight:normal}.mw-parser-output .hlist ol{counter-reset:listitem}.mw-parser-output .hlist ol>li{counter-increment:listitem}.mw-parser-output .hlist ol>li::before{content:" "counter(listitem)"\a0 "}.mw-parser-output .hlist dd ol>li:first-child::before,.mw-parser-output .hlist dt ol>li:first-child::before,.mw-parser-output .hlist li ol>li:first-child::before{content:" ("counter(listitem)"\a0 "}</style><style data-mw-deduplicate="TemplateStyles:r72022842" typeof="mw:Extension/templatestyles" about="#mwt7" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Navbar/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .navbar{display:inline;font-size:88%;font-weight:normal}.mw-parser-output .navbar-collapse{float:left;text-align:left}.mw-parser-output .navbar-boxtext{word-spacing:0}.mw-parser-output .navbar ul{display:inline-block;white-space:nowrap;line-height:inherit}.mw-parser-output .navbar-brackets::before{margin-right:-0.125em;content:"[ "}.mw-parser-output .navbar-brackets::after{margin-left:-0.125em;content:" ]"}.mw-parser-output .navbar li{word-spacing:-0.125em}.mw-parser-output .navbar a>span,.mw-parser-output .navbar a>abbr{text-decoration:inherit}.mw-parser-output .navbar-mini abbr{font-variant:small-caps;border-bottom:none;text-decoration:none;cursor:inherit}.mw-parser-output .navbar-ct-full{font-size:114%;margin:0 7em}.mw-parser-output .navbar-ct-mini{font-size:114%;margin:0 4em}html.skin-theme-clientpref-night .mw-parser-output .navbar li a abbr{color:var(--color-base)!important}@media(prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .navbar li a abbr{color:var(--color-base)!important}}@media print{.mw-parser-output .navbar{display:none!important}}</style></span><div class="navbar plainlinks hlist navbar-mini"><ul><li class="nv-view"><a rel="mw:WikiLink" href="./Bản_mẫu:Sơ_khai" title="Bản mẫu:Sơ khai"><abbr title="Xem bản mẫu này">x</abbr></a></li><li class="nv-talk"><a rel="mw:WikiLink" href="./Thảo_luận_Bản_mẫu:Sơ_khai" title="Thảo luận Bản mẫu:Sơ khai"><abbr title="Thảo luận bản mẫu này">t</abbr></a></li><li class="nv-edit"><a rel="mw:WikiLink" href="./Đặc_biệt:EditPage/Bản_mẫu:Sơ_khai" title="Đặc biệt:EditPage/Bản mẫu:Sơ khai"><abbr title="Sửa bản mẫu này">s</abbr></a></li></ul></div><span class="mw-empty-elt"><link rel="mw:PageProp/Category" href="./Thể_loại:Tất_cả_bài_viết_sơ_khai"/><link rel="mw:PageProp/Category" href="./Thể_loại:Sơ_khai"/></span></div>
+
+<link rel="mw:PageProp/Category" href="./Thể_loại:Cấu_trúc_dữ_liệu" id="mwXg"/></section></body></html>

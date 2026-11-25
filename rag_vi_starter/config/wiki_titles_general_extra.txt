@@ -1,0 +1,52 @@
+# 46 chủ đề dự kiến bổ sung, không gồm 4 chủ đề pilot-v2
+# Vật lý và thiên văn (10)
+Vật lý học
+Cơ học
+Nhiệt động lực học
+Điện từ học
+Quang học
+Lực hấp dẫn
+Mặt Trời
+Mặt Trăng
+Sao Hỏa
+Dải Ngân Hà
+# Hóa học và vật liệu (8)
+Hóa học
+Nguyên tử
+Phân tử
+Bảng tuần hoàn
+Oxy
+Hydro
+Carbon
+Nước
+# Sinh học (10)
+Tế bào
+DNA
+RNA
+Quang hợp
+Hô hấp tế bào
+Vi khuẩn
+Virus
+Nấm
+Tiến hóa
+Di truyền học
+# Môi trường và địa lý tự nhiên (8)
+Hệ sinh thái
+Đa dạng sinh học
+Biến đổi khí hậu
+Hiệu ứng nhà kính
+Ô nhiễm không khí
+Động đất
+Núi lửa
+Chu trình nước
+# Địa lý và lịch sử (10)
+Việt Nam
+Hà Nội
+Huế
+Sông Hồng
+Sông Mê Kông
+Biển Đông
+Vịnh Hạ Long
+Văn Lang
+Nhà Lý
+Nhà Trần

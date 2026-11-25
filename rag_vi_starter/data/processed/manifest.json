@@ -1,0 +1,47 @@
+{
+  "corpus_version": "multidomain-v3",
+  "generated_at": "2026-11-25T15:26:47.348300+00:00",
+  "chunker": "paragraph-pack-v1+law-article-v1",
+  "chunk_words": 180,
+  "overlap_words": 40,
+  "min_new_words": 30,
+  "max_doc_words": 4000,
+  "max_doc_words_applies_to": [
+    "education",
+    "general",
+    "it"
+  ],
+  "foreign_filter": {
+    "min_words": 25,
+    "max_vi_ratio": 0.1,
+    "exempt_domains": [
+      "it"
+    ]
+  },
+  "document_count": 161,
+  "passage_count": 4743,
+  "documents_per_domain": {
+    "education": 50,
+    "general": 50,
+    "it": 50,
+    "law": 11
+  },
+  "passages_per_domain": {
+    "education": 786,
+    "general": 1618,
+    "it": 768,
+    "law": 1571
+  },
+  "machine_translated_documents": 20,
+  "cleaning_stats": {
+    "documents_truncated": 50,
+    "foreign_paragraphs_dropped": 11,
+    "foreign_words_dropped": 442,
+    "words_truncated": 258625,
+    "law_noise_lines_dropped": 474,
+    "law_lines_joined": 7380,
+    "law_articles": 653
+  },
+  "passages_sha256": "31aca2adedc475cc74e05a0ad35e22c4bb75ff05ec10ae44f0700ea282f1eea8",
+  "warning": "KHÔNG thay đổi cách chunking sau khi gán nhãn qrels nếu không tái gán nhãn."
+}

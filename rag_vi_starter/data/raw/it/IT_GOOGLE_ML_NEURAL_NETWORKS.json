@@ -1,0 +1,17 @@
+{
+  "doc_id": "IT_GOOGLE_ML_NEURAL_NETWORKS",
+  "domain": "it",
+  "title": "Mạng nơron",
+  "text": "Bạn có thể nhớ lại từ Bài tập chéo tính năng trong mô-đun dữ liệu danh mục , rằng vấn đề phân loại sau đây là phi tuyến tính:\n\n\"Không tuyến tính\" có nghĩa là bạn không thể dự đoán chính xác một nhãn bằng mô hình ở dạng \\(b + w_1x_1 + w_2x_2\\). Nói cách khác, \"bề mặt quyết định\" không phải là một đường thẳng.\n\nTuy nhiên, nếu thực hiện phép nhân các đặc điểm trên các đặc điểm $x_1$ và $x_2$, chúng ta có thể biểu thị mối quan hệ phi tuyến tính giữa hai đặc điểm này bằng cách sử dụng mô hình tuyến tính : $b + w_1x_1 + w_2x_2 + w_3x_3$, trong đó $x_3$ là phép nhân các đặc điểm giữa $x_1$ và $x_2$:\n\nBây giờ, hãy xem xét tập dữ liệu sau:\n\nBạn cũng có thể nhớ lại từ Bài tập về phép lai ghép tính năng rằng việc xác định đúng phép lai ghép tính năng để phù hợp với mô hình tuyến tính cho dữ liệu này cần nhiều nỗ lực và thử nghiệm hơn một chút.\n\nNhưng nếu bạn không phải tự mình thực hiện tất cả các thử nghiệm đó thì sao? Mạng nơron là một gia đình cấu trúc mô hình được thiết kế để tìm nonlinear trong dữ liệu. Trong quá trình huấn luyện mạng nơron, mô hình sẽ tự động học các giao điểm đặc điểm tối ưu để thực hiện trên dữ liệu đầu vào nhằm giảm thiểu tổn thất.\n\nTrong các phần sau, chúng ta sẽ xem xét kỹ hơn về cách hoạt động của mạng nơron.",
+  "source_url": "https://developers.google.com/machine-learning/crash-course/neural-networks?hl=vi",
+  "publisher": "Google for Developers / Machine Learning Crash Course",
+  "license": "CC BY 4.0 (page notice; exceptions may apply)",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "downloaded_at": "2026-11-19T10:48:43.063268+00:00",
+  "source_revision": "f0f4ac5c1fea99d6bf4392d0bf5bdff2db6ea7b2e3e1ef02b01a43dc7ebd7202",
+  "approved_for_research": true,
+  "rights_note": "Text only; removed UI, standalone code blocks, tables, figures and media; verify exceptions and attribute source; source_revision is SHA-256 of HTML snapshot. Translation and formula fidelity need manual review.",
+  "machine_translated": true,
+  "machine_translation_evidence": "source_snapshots/google_ml/IT_GOOGLE_ML_NEURAL_NETWORKS.html: language.machineTranslated=True",
+  "translation_note": "Bản dịch máy của Google; thuật ngữ có thể sai/không nhất quán (vd. accuracy và precision cùng dịch là \"độ chính xác\"). Không dùng làm chuẩn thuật ngữ khi viết câu hỏi."
+}

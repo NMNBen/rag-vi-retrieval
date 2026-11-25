@@ -1,0 +1,16 @@
+{
+  "doc_id": "IT_WIKI_DSA_84C720D7B97E",
+  "domain": "it",
+  "title": "Ngăn xếp",
+  "text": "Trong khoa học máy tính , một ngăn xếp (còn gọi là bộ xếp chồng , tiếng Anh: stack ) là một cấu trúc dữ liệu trừu tượng hoạt động theo nguyên lý \"vào sau ra trước\" ( Last In First Out (LIFO) .\n\nNgăn xếp còn được triển khai với mô hình vô cùng nổi tiếng đó chính là danh sách liên kết đơn.\n\nThuật ngữ\n\nThông thường, các thuật ngữ được sử dụng trong một mô hình ngăn xếp như sau:\n\nPush : Thêm một dữ liệu vào ngăn xếp.\n\nPop : Bỏ ra một dữ liệu khỏi ngăn xếp, không xóa hoàn toàn.\n\nKiểu dữ liệu trừu tượng ngăn xếp\n\nMột ngăn xếp là một cấu trúc dữ liệu dạng thùng chứa (container) của các phần tử (thường gọi là các nút (node)) và có hai phép toán cơ bản: push and pop . Push bổ sung một phần tử vào đỉnh (top) của ngăn xếp, nghĩa là sau các phần tử đã có trong ngăn xếp. Pop giải phóng và trả về phần tử đang đứng ở đỉnh của ngăn xếp.\n\nTrong stack, các đối tượng có thể được thêm vào stack bất kỳ lúc nào nhưng chỉ có đối tượng thêm vào sau cùng mới được phép lấy ra khỏi stack.\n\nNgoài ra, stack cũng hỗ trợ một số thao tác khác như:\n\nisEmpty(): Kiểm tra xem stack có rỗng không.\n\nTop(): Trả về giá trị của phần tử nằm ở đầu stack mà không hủy nó khỏi stack. Nếu stack rỗng thì lỗi sẽ xảy ra.\n\nCác phép toán\n\nTrong ngôn ngữ máy tính hiện nay, một ngăn xếp thường được dùng với các phép toán \"push\" và \"pop\". Độ dài (số phần tử) của ngăn xếp cũng là một tham số cần thiết của nó. Đôi khi cần tới một phép toán chỉ cần lấy giá trị của phần từ trên đỉnh ngăn xếp mà không xóa nó khỏi ngăn xếp ( peak ).\n\nSau đây là đoạn mã giả để bổ sung, loại bỏ, tính độ dài, và lấy giá trị phần tử ở đỉnh của ngăn xếp.\n\nỨng dụng\n\nNgăn xếp có nhiều ứng dụng trong khoa học máy tính.\n\nTính các biểu thức đại số\n\nTrước hết viết biểu thức theo hậu thứ tự :\n\nKhi tính một biểu thức ta dùng một ngăn xếp để cất dữ liệu trung gian như sau: Đọc từ trái sang phải mỗi lần một phần tử:\n\nnếu gặp một toán hạng (biến hoặc hằng), đặt (push) toán hạng đó vào ngăn xếp;\n\nnếu gặp một toán tử, lấy (pop) hai phần tử trên đỉnh ngăn xếp ra, thực hiện phép toán và đặt (push) lại kết quả vào ngăn xếp.\n\nKết quả 15 đặt ở đỉnh của ngăn xếp khi tính xong.\n\nQuản lý bộ nhớ khi thi hành chương trình",
+  "source_url": "https://vi.wikipedia.org/wiki/Ng%C4%83n_x%E1%BA%BFp",
+  "history_url": "https://vi.wikipedia.org/w/index.php?title=Ng%C4%83n_x%E1%BA%BFp&action=history",
+  "publisher": "Wikipedia tiếng Việt (các tác giả đóng góp)",
+  "license": "Creative Commons Attribution-Share Alike 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.vi",
+  "source_revision": 74982536,
+  "downloaded_at": "2026-11-19T17:15:50.412896+00:00",
+  "snapshot_sha256": "29eddd12d5a6384089f09ea7b7442a26453469e0494a2d987968fb214c150bb5",
+  "approved_for_research": true,
+  "rights_note": "Extracted and cleaned Wikipedia text; attribute authors via history, identify changes, comply with source license and exceptions. Images and standalone code may be omitted by extraction."
+}
