@@ -11,10 +11,12 @@ Tệp dữ liệu (data/eval/):
 import argparse
 import hashlib
 import json
+import math
 import random
 import re
 import sys
 import threading
+from collections import Counter
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -26,9 +28,10 @@ sys.stdout.reconfigure(encoding='utf-8')
 from ragvi.bm25 import BM25  # noqa: E402
 from ragvi.corpus import (DOMAINS, EVAL, QUERY_TYPES, append_jsonl, index_text, load_manifest,  # noqa: E402
                           load_passages, read_jsonl, write_jsonl_atomic)
-from ragvi.text import tokenize  # noqa: E402
+from ragvi.text import strip_accents, tokenize, tokenize_no_accent  # noqa: E402
 
 Q_PATH, POOL_PATH, J_PATH = EVAL / 'queries.jsonl', EVAL / 'pool.jsonl', EVAL / 'judgments.jsonl'
+OFF_TOPIC_THRESHOLD = 0.25
 LOCK = threading.Lock()
 
 
@@ -44,6 +47,9 @@ class State:
             self.docs_by_domain.setdefault(p['domain'], {}).setdefault(p['doc_id'], []).append(p['passage_id'])
         print('Lập chỉ mục BM25 cho ô "Tìm thêm"...')
         self.bm25 = BM25([tokenize(index_text(p)) for p in self.passages])
+        self.df_plain = Counter()  # tần suất tài liệu của token không dấu, dùng cho kiểm tra lệch đề
+        for p in self.passages:
+            self.df_plain.update(set(tokenize_no_accent(index_text(p))))
 
     # ---------------------------------------------------------------- tiện ích
     def queries(self):
@@ -90,6 +96,33 @@ class State:
             if pid not in used and p['word_count'] >= 60 and p.get('section') not in ('Phần mở đầu', 'Phần kết'):
                 return self.passage_view(pid)
         raise ValueError('Không tìm được passage phù hợp')
+
+    def check_query(self, body):
+        """Tỷ lệ 'độ hiếm' (IDF) của từ trong câu hỏi xuất hiện trong đoạn đề bài.
+
+        Hiệu chỉnh trên corpus v3: câu hỏi đúng đề >= ~0.30, câu hỏi gắn nhầm đoạn thường < 0.25.
+        Chỉ dùng để nhắc người soạn kiểm tra lại, không chặn lưu.
+        """
+        p = self.by_id.get(body.get('source_passage_id') or '')
+        query = str(body.get('query', ''))
+        if p is None or not query.strip():
+            return {'coverage': None, 'warn': False}
+        if strip_accents(query) == query:
+            tok, df = tokenize_no_accent, self.df_plain
+            q_terms = {w for w in tok(query) if len(w) > 1}
+        else:
+            tok, df = tokenize, None
+            q_terms = {w for w in tok(query) if len(w) > 1}
+        p_terms = set(tok(index_text(p)))
+        n = len(self.passages)
+
+        def idf(w):
+            if df is None:
+                return self.bm25.idf.get(w, math.log(1 + (n + 0.5) / 0.5))
+            return math.log(1 + (n - df[w] + 0.5) / (df[w] + 0.5))
+        total = sum(idf(w) for w in q_terms)
+        coverage = sum(idf(w) for w in q_terms & p_terms) / total if total else 1.0
+        return {'coverage': round(coverage, 2), 'warn': coverage < OFF_TOPIC_THRESHOLD}
 
     def add_query(self, body):
         text = ' '.join(str(body.get('query', '')).split())
@@ -144,7 +177,9 @@ class State:
             cands = [c['passage_id'] for c in pool.get(q['query_id'], {}).get('candidates', [])]
             labels = [judged[(self.annotator, q['query_id'], pid)]['relevance'] for pid in cands
                       if (self.annotator, q['query_id'], pid) in judged]
-            out.append(q | {'pool_size': len(cands), 'judged': len(labels), 'positives': sum(r > 0 for r in labels)})
+            seed = self.by_id.get(q.get('source_passage_id') or '')
+            out.append(q | {'pool_size': len(cands), 'judged': len(labels), 'positives': sum(r > 0 for r in labels),
+                            'source_title': seed['title'] if seed else None})
         return out
 
     def query_detail(self, qid):
@@ -236,6 +271,7 @@ def make_handler(state):
                 ('GET', '/api/query'): lambda: state.query_detail(qs.get('id')),
                 ('GET', '/api/search'): lambda: state.search(qs.get('q', ''), int(qs.get('k', 10))),
                 ('POST', '/api/queries'): lambda: state.add_query(body),
+                ('POST', '/api/check_query'): lambda: state.check_query(body),
                 ('POST', '/api/query_update'): lambda: state.update_query(body),
                 ('POST', '/api/judge'): lambda: state.judge(body),
                 ('POST', '/api/pool_add'): lambda: state.pool_add(body),
@@ -300,16 +336,19 @@ PAGE = r'''<!doctype html>
  <span id="stat"></span></header>
 <main>
 <section id="s1">
- <div class="help">Đọc đoạn văn, viết một câu hỏi tự nhiên mà đoạn này trả lời được. Ưu tiên ô ít câu hỏi trong bảng.
- Dạng <i>diễn đạt lại</i>: tránh lặp từ của đoạn văn. Với tài liệu <span class="badge mt">dịch máy</span>, dùng thuật ngữ chuẩn thay vì thuật ngữ dịch sai.</div>
+ <div class="card" style="background:#eef4ff;border-color:#b8ccf5"><b>Cách làm:</b> công cụ này <u>không trả lời câu hỏi</u>.
+ Nó đưa cho bạn một <b>đoạn văn làm đề bài</b> → bạn <b>đọc đoạn đó</b> → viết một câu hỏi mà <b>chính đoạn đó trả lời được</b>.
+ Không ưng đoạn văn thì bấm "Đoạn ngẫu nhiên" để đổi; không viết câu hỏi về chủ đề khác với đoạn đang hiển thị.
+ <div class="help">Ưu tiên ô ít câu hỏi trong bảng. Dạng <i>diễn đạt lại</i>: tránh lặp từ của đoạn văn.
+ Với tài liệu <span class="badge mt">dịch máy</span>, dùng thuật ngữ chuẩn thay vì thuật ngữ dịch sai.</div></div>
  <div id="matrix"></div>
  <p>Lĩnh vực: <select id="dom"></select> <button class="b" onclick="randomP()">Đoạn ngẫu nhiên (R)</button></p>
  <div id="pview"></div>
  <div class="card">
-  <textarea id="qtext" rows="2" placeholder="Câu hỏi..."></textarea>
+  <textarea id="qtext" rows="2" placeholder="Viết câu hỏi mà ĐOẠN VĂN Ở TRÊN trả lời được..."></textarea>
   <p>Dạng: <select id="qtype"></select>
    <button class="b" onclick="noAccent()">Bỏ dấu</button>
-   <label><input type="checkbox" id="noans"> Không có đáp án trong corpus</label>
+   <label title="Dùng hiếm (~1/15 câu): câu hỏi mà TOÀN BỘ corpus không trả lời được"><input type="checkbox" id="noans"> Không có đáp án trong corpus (hiếm dùng)</label>
    <input id="qnote" placeholder="Ghi chú (tùy chọn)" size="30">
    <button class="b p" onclick="saveQ()">Lưu câu hỏi (Ctrl+Enter)</button> <span id="qmsg"></span></p>
  </div>
@@ -341,13 +380,17 @@ async function stats(){ST=await api('/api/stats');$('#stat').textContent=`${ST.a
 function pcard(p,q,extra=''){return `<div class="meta">${esc(p.passage_id)} · ${esc(p.domain)} · <b>${esc(p.title)}</b>${p.section?' · '+esc(p.section):''}
  ${p.machine_translated?'<span class="badge mt">dịch máy</span>':''}${extra}</div><div class="txt">${hl(p.text,q)}</div>`}
 async function randomP(){try{CUR=await api('/api/random_passage?domain='+$('#dom').value);
- $('#pview').innerHTML=`<div class="card">${pcard(CUR,'')}<p><button class="b" onclick="ctx('prev')">+ đoạn trước</button> <button class="b" onclick="ctx('next')">+ đoạn sau</button></p><div id="ctxbox"></div></div>`;$('#qtext').focus()}catch(e){alert(e.message)}}
+ $('#pview').innerHTML=`<div class="card" style="border:2px solid #2a6df4"><div style="font-weight:600;color:#2a6df4;margin-bottom:6px">ĐOẠN VĂN ĐỀ BÀI — câu hỏi của bạn phải được đoạn này trả lời</div>${pcard(CUR,'')}<p><button class="b" onclick="ctx('prev')">+ đoạn trước</button> <button class="b" onclick="ctx('next')">+ đoạn sau</button></p><div id="ctxbox"></div></div>`;$('#qtext').focus()}catch(e){alert(e.message)}}
 async function ctx(which){const id=CUR[which+'_id'];if(!id)return;const p=await api('/api/passage?id='+encodeURIComponent(id));$('#ctxbox').insertAdjacentHTML(which=='prev'?'afterbegin':'beforeend',`<div class="ctx">${esc(p.text)}</div>`)}
-function noAccent(){const t=$('#qtext');t.value=t.value.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D');$('#qtype').value='no_diacritics'}
+const strip=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D');
+function noAccent(){const t=$('#qtext');t.value=strip(t.value);$('#qtype').value='no_diacritics'}
 async function saveQ(){const noans=$('#noans').checked;if(!CUR&&!noans){$('#qmsg').innerHTML='<span class="err">Chưa chọn đoạn văn</span>';return}
+ // Câu hỏi ít liên quan tới đoạn đề bài -> có thể viết lệch đề; hỏi lại (không chặn vì câu diễn đạt lại có thể ít từ chung).
+ if(!noans){try{const c=await api('/api/check_query',{query:$('#qtext').value,source_passage_id:CUR.passage_id});
+  if(c.warn&&!confirm('Câu hỏi có vẻ KHÔNG khớp với ĐOẠN VĂN ĐỀ BÀI (độ khớp '+c.coverage+').\n\nĐoạn văn: "'+CUR.title+'"\n\nBạn chắc chắn đoạn văn này trả lời được câu hỏi?\n(Bấm Cancel để sửa câu hỏi hoặc đổi đoạn khác.)'))return}catch(e){}}
  try{const q=await api('/api/queries',{query:$('#qtext').value,query_type:$('#qtype').value,has_answer:!noans,source_passage_id:noans?null:CUR.passage_id,domain:$('#dom').value,note:$('#qnote').value});
  $('#qmsg').textContent='Đã lưu '+q.query_id;$('#qtext').value='';$('#qnote').value='';$('#noans').checked=false;await stats();recent();randomP()}catch(e){$('#qmsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}}
-async function recent(){QL=await api('/api/queries');$('#recent').innerHTML=QL.slice(-12).reverse().map(q=>`<div class="card ${q.status=='dropped'?'drop':''}"><div class="meta">${q.query_id} · ${q.domain} · ${q.query_type}${q.has_answer?'':' · không có đáp án'}</div>${esc(q.query)}
+async function recent(){QL=await api('/api/queries');$('#recent').innerHTML=QL.slice(-12).reverse().map(q=>`<div class="card ${q.status=='dropped'?'drop':''}"><div class="meta">${q.query_id} · ${q.domain} · ${q.query_type}${q.has_answer?'':' · không có đáp án'}${q.source_title?' · đoạn nguồn: <b>'+esc(q.source_title)+'</b>':''}</div>${esc(q.query)}
  <span style="float:right">${q.status=='dropped'?`<button class="b" onclick="setStatus('${q.query_id}','active')">Khôi phục</button>`:`<button class="b" onclick="editQ('${q.query_id}')">Sửa</button> <button class="b" onclick="setStatus('${q.query_id}','dropped')">Loại bỏ</button>`}</span></div>`).join('')}
 async function setStatus(id,s){try{await api('/api/query_update',{query_id:id,status:s});recent();stats();loadQL()}catch(e){alert(e.message)}}
 async function editQ(id){const q=QL.find(x=>x.query_id==id);const t=prompt('Sửa câu hỏi',q.query);if(t==null)return;try{await api('/api/query_update',{query_id:id,query:t});recent()}catch(e){alert(e.message)}}
