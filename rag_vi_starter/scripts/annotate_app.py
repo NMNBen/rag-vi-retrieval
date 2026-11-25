@@ -373,7 +373,7 @@ function hl(text,q){let h=esc(text);const ws=[...new Set((q||'').toLowerCase().m
  return h.replace(re,'<mark>$1</mark>')}
 function tab(n){for(const i of[1,2]){$('#s'+i).style.display=i==n?'':'none';$('#t'+i).className=i==n?'on':''}if(n==2)loadQL();}
 async function stats(){ST=await api('/api/stats');$('#stat').textContent=`${ST.annotator} · ${ST.corpus_version} · ${ST.queries} câu hỏi · đã chấm ${ST.pairs_judged}/${ST.pairs_total} cặp`;
- if(!$('#dom').options.length){ST.domains.forEach(d=>$('#dom').add(new Option(d,d)));Object.entries(ST.types).forEach(([k,v])=>$('#qtype').add(new Option(k+' — '+v,k)))}
+ if(!$('#dom').options.length){ST.domains.forEach(d=>$('#dom').add(new Option(d,d)));$('#qtype').add(new Option('— chọn dạng câu hỏi —',''));Object.entries(ST.types).forEach(([k,v])=>$('#qtype').add(new Option(k+' — '+v,k)))}
  let h='<table class="m"><tr><th></th>'+Object.keys(ST.types).map(t=>`<th>${t}</th>`).join('')+'<th>Tổng</th></tr>';
  for(const d of ST.domains){const r=ST.matrix[d]||{};h+=`<tr><th>${d}</th>`+Object.keys(ST.types).map(t=>`<td>${r[t]||0}</td>`).join('')+`<td><b>${Object.values(r).reduce((a,b)=>a+b,0)}</b></td></tr>`}
  $('#matrix').innerHTML=h+'</table>'}
@@ -385,15 +385,19 @@ async function ctx(which){const id=CUR[which+'_id'];if(!id)return;const p=await 
 const strip=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D');
 function noAccent(){const t=$('#qtext');t.value=strip(t.value);$('#qtype').value='no_diacritics'}
 async function saveQ(){const noans=$('#noans').checked;if(!CUR&&!noans){$('#qmsg').innerHTML='<span class="err">Chưa chọn đoạn văn</span>';return}
+ if(!$('#qtype').value){$('#qmsg').innerHTML='<span class="err">Chưa chọn dạng câu hỏi</span>';$('#qtype').focus();return}
  // Câu hỏi ít liên quan tới đoạn đề bài -> có thể viết lệch đề; hỏi lại (không chặn vì câu diễn đạt lại có thể ít từ chung).
  if(!noans){try{const c=await api('/api/check_query',{query:$('#qtext').value,source_passage_id:CUR.passage_id});
   if(c.warn&&!confirm('Câu hỏi có vẻ KHÔNG khớp với ĐOẠN VĂN ĐỀ BÀI (độ khớp '+c.coverage+').\n\nĐoạn văn: "'+CUR.title+'"\n\nBạn chắc chắn đoạn văn này trả lời được câu hỏi?\n(Bấm Cancel để sửa câu hỏi hoặc đổi đoạn khác.)'))return}catch(e){}}
  try{const q=await api('/api/queries',{query:$('#qtext').value,query_type:$('#qtype').value,has_answer:!noans,source_passage_id:noans?null:CUR.passage_id,domain:$('#dom').value,note:$('#qnote').value});
- $('#qmsg').textContent='Đã lưu '+q.query_id;$('#qtext').value='';$('#qnote').value='';$('#noans').checked=false;await stats();recent();randomP()}catch(e){$('#qmsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}}
+ $('#qmsg').textContent='Đã lưu '+q.query_id;$('#qtext').value='';$('#qnote').value='';$('#noans').checked=false;$('#qtype').value='';await stats();recent();randomP()}catch(e){$('#qmsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}}
 async function recent(){QL=await api('/api/queries');$('#recent').innerHTML=QL.slice(-12).reverse().map(q=>`<div class="card ${q.status=='dropped'?'drop':''}"><div class="meta">${q.query_id} · ${q.domain} · ${q.query_type}${q.has_answer?'':' · không có đáp án'}${q.source_title?' · đoạn nguồn: <b>'+esc(q.source_title)+'</b>':''}</div>${esc(q.query)}
  <span style="float:right">${q.status=='dropped'?`<button class="b" onclick="setStatus('${q.query_id}','active')">Khôi phục</button>`:`<button class="b" onclick="editQ('${q.query_id}')">Sửa</button> <button class="b" onclick="setStatus('${q.query_id}','dropped')">Loại bỏ</button>`}</span></div>`).join('')}
 async function setStatus(id,s){try{await api('/api/query_update',{query_id:id,status:s});recent();stats();loadQL()}catch(e){alert(e.message)}}
-async function editQ(id){const q=QL.find(x=>x.query_id==id);const t=prompt('Sửa câu hỏi',q.query);if(t==null)return;try{await api('/api/query_update',{query_id:id,query:t});recent()}catch(e){alert(e.message)}}
+async function editQ(id){const q=QL.find(x=>x.query_id==id);const t=prompt('Sửa câu hỏi',q.query);if(t==null)return;
+ const codes=Object.keys(ST.types);const ty=prompt('Dạng câu hỏi — gõ một trong: '+codes.join(', '),q.query_type);if(ty==null)return;
+ if(!codes.includes(ty.trim())){alert('Dạng không hợp lệ: '+ty);return}
+ try{await api('/api/query_update',{query_id:id,query:t,query_type:ty.trim()});recent();stats()}catch(e){alert(e.message)}}
 async function loadQL(){QL=await api('/api/queries');renderQL()}
 function renderQL(){const f=$('#qfilter').value.toLowerCase();$('#qlist').innerHTML=QL.filter(q=>!f||(q.query_id+' '+q.query+' '+q.domain+' '+q.query_type).toLowerCase().includes(f)).map(q=>{
  const c=q.status=='dropped'?'drop':q.pool_size&&q.judged==q.pool_size?(q.positives?'done':'err'):q.judged?'part':'';
