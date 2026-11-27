@@ -6,14 +6,16 @@ from datetime import datetime, timezone
 
 import numpy as np
 
-from .corpus import INDEXES, index_text
+from .corpus import INDEXES, ROOT, index_text
 
 # Tiền tố bắt buộc theo hướng dẫn của từng mô hình (query, passage).
 PREFIXES = {
     'intfloat/multilingual-e5-small': ('query: ', 'passage: '),
-    'intfloat/multilingual-e5-base': ('query: ', 'passage: '),
+    'intfloat/multilingual-e5-base':  ('query: ', 'passage: '),
     'intfloat/multilingual-e5-large': ('query: ', 'passage: '),
     'BAAI/bge-m3': ('', ''),
+    # Model fine-tuned từ e5-base (đặt trong models/e5-finetuned/ sau khi tải về từ Colab)
+    'local:e5-finetuned': ('query: ', 'passage: '),
 }
 DEFAULT_MODEL = 'intfloat/multilingual-e5-base'
 
@@ -30,7 +32,12 @@ class DenseIndex:
             raise ValueError(f'Chưa khai báo tiền tố cho mô hình {model_name}; thêm vào PREFIXES')
         self.model_name = model_name
         self.q_prefix, p_prefix = PREFIXES[model_name]
-        self.model = SentenceTransformer(model_name, device='cpu')
+        # Hỗ trợ model local: 'local:tên' → đọc từ thư mục models/<tên>
+        hf_or_path = model_name
+        if model_name.startswith('local:'):
+            local_name = model_name[len('local:'):]
+            hf_or_path = str(ROOT / 'models' / local_name)
+        self.model = SentenceTransformer(hf_or_path, device='cpu')
         self.model.max_seq_length = max_seq_length
         sha = manifest['passages_sha256'][:12]
         path = INDEXES / f'dense_{_slug(model_name)}_{sha}.npy'
