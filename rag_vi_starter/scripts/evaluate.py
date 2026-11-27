@@ -23,10 +23,11 @@ from ragvi.text import strip_accents, tokenize, tokenize_no_accent
 
 # ── Tên hiển thị ──────────────────────────────────────────────────────────────
 RETRIEVER_LABELS = {
-    'bm25':     'BM25 (âm tiết)',
-    'bm25_na':  'BM25-noaccent',
-    'dense':    'Dense (e5-base)',
-    'hybrid':   'Hybrid-RRF',
+    'bm25':       'BM25 (âm tiết)',
+    'bm25_na':    'BM25-noaccent',
+    'dense':      'Dense (e5-base)',
+    'hybrid':     'Hybrid-RRF',
+    'hybrid_opt': 'Hybrid-RRF (opt.)',
 }
 QUERY_TYPE_VI = {
     'verbatim':     'Nguyên văn',
@@ -94,7 +95,7 @@ def search_dense(dense_idx, pid_at, query_text, k):
 
 
 def search_hybrid(bm25_idx, bm25_na_idx, dense_idx, pid_at, query_text, k, rrf_k=60):
-    """Adaptive: nếu không dấu → bỏ BM25 có dấu (vì nó không tìm được gì)."""
+    """Baseline Adaptive: nếu không dấu → bỏ BM25 có dấu."""
     plain = _is_no_diacritics(query_text)
     pools = []
     if not plain:
@@ -102,11 +103,34 @@ def search_hybrid(bm25_idx, bm25_na_idx, dense_idx, pid_at, query_text, k, rrf_k
     pools.append(bm25_na_idx.search(tokenize_no_accent(query_text), k * 2))
     if dense_idx:
         pools.append(dense_idx.search(query_text, k * 2))
-    # RRF
     rrf_scores = {}
     for ranked in pools:
         for rank, (idx, _) in enumerate(ranked, 1):
             rrf_scores[idx] = rrf_scores.get(idx, 0.0) + 1.0 / (rrf_k + rank)
+    top = sorted(rrf_scores, key=rrf_scores.get, reverse=True)[:k]
+    return [pid_at[i] for i in top]
+
+
+def search_hybrid_opt(bm25_idx, bm25_na_idx, dense_idx, pid_at, query_text, k, rrf_k=60):
+    """Optimised Adaptive (config C_dense_boost từ tune_hybrid.py):
+    - no_diacritics → BM25-noaccent only  (Dense mù với query không dấu)
+    - câu thường    → BM25(w=1) + BM25na(w=0.5) + Dense(w=2)
+    """
+    plain = _is_no_diacritics(query_text)
+    if plain:
+        return [pid_at[i] for i, _ in bm25_na_idx.search(tokenize_no_accent(query_text), k)]
+
+    pools_w = [
+        (bm25_idx.search(tokenize(query_text), k * 2),          1.0),
+        (bm25_na_idx.search(tokenize_no_accent(query_text), k * 2), 0.5),
+    ]
+    if dense_idx:
+        pools_w.append((dense_idx.search(query_text, k * 2), 2.0))
+
+    rrf_scores = {}
+    for ranked, w in pools_w:
+        for rank, (idx, _) in enumerate(ranked, 1):
+            rrf_scores[idx] = rrf_scores.get(idx, 0.0) + w / (rrf_k + rank)
     top = sorted(rrf_scores, key=rrf_scores.get, reverse=True)[:k]
     return [pid_at[i] for i in top]
 
@@ -197,19 +221,20 @@ def plot_results(results_map, out_dir, split_label):
 
     retriever_names = list(results_map.keys())
     labels = [RETRIEVER_LABELS[n] for n in retriever_names]
-    colors = ['#4E79A7', '#F28E2B', '#59A14F', '#E15759'][:len(retriever_names)]
+    colors = ['#4E79A7', '#F28E2B', '#59A14F', '#E15759', '#B07AA1'][:len(retriever_names)]
 
     # 1. Tổng quan: grouped bar cho 4 chỉ số chính
     metrics_to_plot = ['recall@10', 'mrr@10', 'ndcg@10']
     metric_labels = ['Recall@10', 'MRR@10', 'NDCG@10']
 
-    fig, ax = plt.subplots(figsize=(9, 4.5))
+    n_ret = len(retriever_names)
+    fig, ax = plt.subplots(figsize=(max(9, n_ret * 2), 4.5))
     x = np.arange(len(metrics_to_plot))
-    width = 0.18
+    width = max(0.10, 0.80 / n_ret)
     for i, (name, color) in enumerate(zip(retriever_names, colors)):
         s = summarize(results_map[name])
         vals = [s[m] for m in metrics_to_plot]
-        offset = (i - len(retriever_names)/2 + 0.5) * width
+        offset = (i - n_ret / 2 + 0.5) * width
         bars = ax.bar(x + offset, vals, width, label=labels[i], color=color, zorder=2)
         for bar, v in zip(bars, vals):
             ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.005,
@@ -232,9 +257,9 @@ def plot_results(results_map, out_dir, split_label):
     # 2. NDCG@10 theo dạng câu hỏi (heatmap-like grouped bar)
     types_in_data = sorted({m['query_type'] for ms in results_map.values() for m in ms})
     if types_in_data:
-        fig, ax = plt.subplots(figsize=(10, 4.5))
+        fig, ax = plt.subplots(figsize=(max(10, n_ret * 2), 4.5))
         x = np.arange(len(types_in_data))
-        width = 0.18
+        width = max(0.10, 0.80 / n_ret)
         for i, (name, color) in enumerate(zip(retriever_names, colors)):
             vals = []
             for t in types_in_data:
@@ -327,6 +352,10 @@ def main():
 
     results_map['hybrid'] = evaluate(
         lambda q, k: search_hybrid(bm25_idx, bm25_na_idx, dense_idx, pid_at, q, k),
+        queries, qrels_map)
+
+    results_map['hybrid_opt'] = evaluate(
+        lambda q, k: search_hybrid_opt(bm25_idx, bm25_na_idx, dense_idx, pid_at, q, k),
         queries, qrels_map)
 
     # ── in kết quả ───────────────────────────────────────────────────────────
