@@ -403,7 +403,9 @@ function renderQL(){const f=$('#qfilter').value.toLowerCase();$('#qlist').innerH
  const c=q.status=='dropped'?'drop':q.pool_size&&q.judged==q.pool_size?(q.positives?'done':'err'):q.judged?'part':'';
  return `<div class="qi ${QD&&QD.query.query_id==q.query_id?'on':''}" onclick="openQ('${q.query_id}')"><span class="${c}">${q.query_id} [${q.judged}/${q.pool_size}${q.positives?' ✓'+q.positives:''}]</span> ${esc(q.query)}</div>`}).join('')}
 async function openQ(id){QD=await api('/api/query?id='+id);renderQD();renderQL();const first=[...document.querySelectorAll('#qdetail .cand')].find(e=>e.dataset.rel==='')||document.querySelector('#qdetail .cand');first&&first.focus()}
-function renderQD(){const q=QD.query;$('#qdetail').innerHTML=`<div class="card"><div class="meta">${q.query_id} · ${q.domain} · ${q.query_type}${q.has_answer?'':' · <b>không có đáp án</b>'}</div><h3 style="margin:4px 0">${esc(q.query)}</h3>
+async function dropFromJudge(id){if(!confirm('Loại bỏ câu hỏi '+id+' (sai, tối nghĩa hoặc đoạn văn không trả lời được)?\nCâu bị loại sẽ không được dùng để đánh giá.'))return;
+ try{await api('/api/query_update',{query_id:id,status:'dropped'});QD=null;$('#qdetail').innerHTML='<p class="help">Đã loại bỏ '+id+'. Chọn câu khác bên trái.</p>';loadQL();stats()}catch(e){alert(e.message)}}
+function renderQD(){const q=QD.query;$('#qdetail').innerHTML=`<div class="card"><span style="float:right">${q.status=='dropped'?'<b class="err">ĐÃ LOẠI BỎ</b>':`<button class="b" title="Câu hỏi sai/tối nghĩa" onclick="dropFromJudge('${q.query_id}')">Loại bỏ câu hỏi này</button>`}</span><div class="meta">${q.query_id} · ${q.domain} · ${q.query_type}${q.has_answer?'':' · <b>không có đáp án</b>'}</div><h3 style="margin:4px 0">${esc(q.query)}</h3>
  <div class="meta">${QD.candidates.filter(c=>c.relevance!=null).length}/${QD.candidates.length} đã chấm</div></div>`+
  (QD.candidates.length?'':'<p class="err">Câu hỏi chưa có pool — chạy scripts/pool_candidates.py</p>')+
  QD.candidates.map((c,i)=>`<div class="card cand" tabindex="0" data-i="${i}" data-rel="${c.relevance??''}">${pcard(c,q.query,c.manual?'<span class="badge">thêm thủ công</span>':'')}
