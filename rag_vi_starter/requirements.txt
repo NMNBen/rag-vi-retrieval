@@ -6,3 +6,10 @@ PyMuPDF>=1.24,<2
 torch>=2.6
 sentence-transformers>=3,<6
 numpy>=1.26
+# Đánh giá, kiểm định thống kê, đo chi phí, biểu đồ
+scipy>=1.11
+matplotlib>=3.8
+psutil>=5.9
+# Demo web (demo/server.py)
+fastapi>=0.110
+uvicorn[standard]>=0.29

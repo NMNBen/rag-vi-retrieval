@@ -1,6 +1,6 @@
 # Vietnamese Multi-domain RAG Retrieval — Starter Kit
 
-Bộ dữ liệu và pipeline cho đề tài đánh giá BM25, Dense Retrieval, Hybrid-RRF, Adaptive Hybrid Retrieval trên dữ liệu tiếng Việt đa lĩnh vực. Hiện đã có corpus (xem `data/processed/manifest.json`) và công cụ soạn câu hỏi/gán nhãn; **chưa** có bộ câu hỏi/nhãn và chưa triển khai đánh giá các phương pháp truy xuất.
+Bộ dữ liệu và pipeline cho đề tài đánh giá BM25, Dense Retrieval, Hybrid-RRF, Adaptive Hybrid Retrieval trên dữ liệu tiếng Việt đa lĩnh vực. Đã có corpus (xem `data/processed/manifest.json`), bộ 1009 câu hỏi có nhãn (dev 310 / test 696), đánh giá 5 phương pháp truy xuất, mô hình e5 fine-tune, kiểm định thống kê, đo độ trễ/bộ nhớ và demo web (mục 7).
 
 ### Trạng thái dữ liệu (corpus `multidomain-v3`)
 
@@ -86,10 +86,26 @@ python scripts/annotate_app.py --annotator A1   # tab 2: chấm 0/1/2 mọi ứn
 python scripts/export_qrels.py --primary A1     # (tắt app trước) qrels + split dev/test theo tài liệu + kappa
 ```
 
-Thư viện dùng chung ở `ragvi/` (đọc corpus, tách token, BM25 thuần Python, dense Sentence Transformers) — sẽ dùng lại cho các baseline.
-Chỉ mục BM25 và dense dùng văn bản `tiêu đề + section + text` (hàm `ragvi.corpus.index_text`) cho mọi phương pháp.
+Thư viện dùng chung ở `ragvi/` (đọc corpus, tách token, BM25 thuần Python, dense Sentence Transformers, các chiến lược truy xuất ở `ragvi/retrievers.py`).
+Chỉ mục BM25 dùng `passage.text`; chỉ mục dense mã hóa `tiêu đề + section + text` (hàm `ragvi.corpus.index_text`).
 
-## 7. Quy tắc nghiên cứu
+## 7. Đánh giá, chi phí và demo
+
+```powershell
+python scripts/evaluate.py --dense                                   # 5 retriever trên test (e5-base)
+python scripts/evaluate.py --dense-model local:e5-vi-finetuned-v2 --out-dir docs/eval_results/finetuned_v2
+python scripts/significance_test.py                                  # kiểm định có cặp v2 so với e5-base
+python scripts/benchmark_latency.py                                  # độ trễ p50/p95, RAM, chi phí xây chỉ mục
+python demo/server.py                                                # demo web -> http://127.0.0.1:8000
+```
+
+- Mô hình fine-tune (`models/e5-vi-finetuned-v2/`, ~1.1 GB) không có trên git; huấn luyện lại bằng `notebooks/v2finetune_e5_.ipynb` trên Colab. Thiếu mô hình thì demo tự dùng `intfloat/multilingual-e5-base`.
+- Lần đầu dùng một mô hình dense, việc mã hóa 4743 passage trên CPU mất ~17–28 phút; sau đó dùng cache trong `indexes/`.
+- Hỏi đáp có dẫn nguồn trong demo dùng Gemini API: sao chép `.env.example` thành `.env` và điền `GEMINI_API_KEY` (mặc định `gemini-3.6-flash`, thinking `low`, ~2 giây/câu). Không có khóa thì demo vẫn chạy phần truy xuất/so sánh.
+- Mở thẳng một kết quả để chụp màn hình: `http://127.0.0.1:8000/?q=<câu hỏi>&mode=compare` (`mode` = `search` | `compare` | `ask`).
+- Kết quả: `docs/eval_results/` (biểu đồ, `significance_test.md`, `latency/latency_benchmark.md`).
+
+## 8. Quy tắc nghiên cứu
 
 - Đóng băng và version dữ liệu trước đo baseline, giữ nguyên queries/qrels, chunking.
 - Điều chỉnh tham số bằng `dev`, không tối ưu trên `test`.

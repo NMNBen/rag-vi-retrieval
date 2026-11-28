@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG tiếng Việt đa lĩnh vực — Demo</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --surface: #ffffff; --border: #e3e5e8; --text: #191919; --text-2: #5f6368;
+    --accent: #257de0; --accent-soft: #e8f1fc; --good: #0a7d24; --good-soft: #e6f4ea;
+    --warn: #9a6700; --warn-soft: #fff4d6; --bad: #c5221f; --bad-soft: #fce8e6;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; }
+  header h1 { margin: 0; font-size: 19px; }
+  header .sub { color: var(--text-2); font-size: 13px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+  textarea { width: 100%; min-height: 64px; resize: vertical; padding: 10px 12px; font: inherit; border: 1px solid var(--border); border-radius: 8px; }
+  textarea:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+  label.inline { display: flex; gap: 6px; align-items: center; color: var(--text-2); font-size: 14px; }
+  select { padding: 7px 8px; font: inherit; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+  button { padding: 8px 14px; font: inherit; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .55; cursor: wait; }
+  .spacer { flex: 1; }
+  .samples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  .chip { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: #174a85; border: 0; text-align: left; }
+  .chip small { color: var(--text-2); }
+  .muted { color: var(--text-2); font-size: 13px; }
+  .note { padding: 9px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; }
+  .note.info { background: var(--accent-soft); }
+  .note.warn { background: var(--warn-soft); }
+  .note.err { background: var(--bad-soft); color: var(--bad); }
+  .answer { white-space: pre-wrap; font-size: 15.5px; }
+  .answer a.cite { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .meta { display: flex; flex-wrap: wrap; gap: 14px; color: var(--text-2); font-size: 13px; margin-top: 8px; }
+  .hit { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 10px; background: var(--surface); scroll-margin-top: 12px; }
+  .hit.flash { outline: 2px solid var(--accent); }
+  .hit-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .rank { font-weight: 700; color: var(--accent); min-width: 26px; }
+  .title { font-weight: 600; }
+  .section { color: var(--text-2); font-size: 13.5px; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eef0f3; color: var(--text-2); white-space: nowrap; }
+  .badge.gold { background: var(--good-soft); color: var(--good); font-weight: 600; }
+  .badge.near { background: var(--warn-soft); color: var(--warn); }
+  .badge.mt { background: var(--warn-soft); color: var(--warn); }
+  .text { margin-top: 6px; color: #2b2b2b; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .hit.open .text { display: block; }
+  .hit-foot { display: flex; gap: 14px; margin-top: 6px; font-size: 13px; }
+  .hit-foot a, .linklike { color: var(--accent); text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; }
+  .col { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 10px; }
+  .col h3 { margin: 0 0 2px; font-size: 14.5px; }
+  .col ol { margin: 8px 0 0; padding-left: 20px; font-size: 13.5px; }
+  .col li { margin-bottom: 6px; cursor: default; border-radius: 4px; padding: 1px 3px; }
+  .col li.same { background: var(--accent-soft); }
+  .col .best { color: var(--good); font-weight: 600; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Truy xuất thông tin cho RAG tiếng Việt đa lĩnh vực</h1>
+  <div class="sub" id="status">Đang kết nối máy chủ…</div>
+</header>
+<main>
+  <section class="panel">
+    <textarea id="q" placeholder="Nhập câu hỏi, ví dụ: Giấy tờ điện tử do nước ngoài cấp muốn dùng ở Việt Nam thì cần thủ tục gì?  (Ctrl+Enter để hỏi đáp)"></textarea>
+    <div class="controls">
+      <label class="inline">Phương pháp <select id="method"></select></label>
+      <label class="inline">Top-k <select id="k"><option>3</option><option selected>5</option><option>10</option></select></label>
+      <span class="spacer"></span>
+      <button id="btn-search">Tìm passage</button>
+      <button id="btn-compare">So sánh 5 phương pháp</button>
+      <button id="btn-ask" class="primary">Hỏi đáp (RAG)</button>
+    </div>
+    <div class="samples" id="samples"></div>
+  </section>
+  <div id="out"></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let STATUS = null;
+
+async function api(path, body) {
+  const opt = body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : {};
+  const r = await fetch(path, opt);
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.detail ? (typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail)) : r.statusText);
+  return data;
+}
+
+function relBadge(rel) {
+  if (rel === 2) return '<span class="badge gold">✓ Passage gốc</span>';
+  if (rel === 1) return '<span class="badge near">≈ Passage kề (liên quan)</span>';
+  if (rel === 0) return '<span class="badge" title="Passage này không nằm trong nhãn liên quan của câu hỏi">ngoài nhãn</span>';
+  return '';
+}
+
+function evalNote(ev) {
+  if (!ev) return '';
+  return `<div class="note info">Câu hỏi này thuộc bộ đánh giá (split ${esc(ev.split)} · ${esc(ev.domain)} · ${esc(ev.query_type)}) — các passage được đánh dấu theo nhãn: <b>✓ passage gốc</b> (rel = 2), <b>≈ passage kề</b> (rel = 1).</div>`;
+}
+
+function hitCard(h) {
+  const head = [h.section].filter(Boolean).map(esc).join('');
+  return `<article class="hit" id="hit-${h.rank}">
+    <div class="hit-head">
+      <span class="rank">#${h.rank}</span>
+      <span class="title">${esc(h.title)}</span>
+      <span class="badge">${esc(h.domain_vi)}</span>
+      ${relBadge(h.relevance)}
+      ${h.machine_translated ? '<span class="badge mt">Bản dịch máy</span>' : ''}
+      <span class="spacer"></span>
+      <span class="muted">điểm ${h.score}</span>
+    </div>
+    ${head ? `<div class="section">${head}</div>` : ''}
+    <div class="text">${esc(h.text)}</div>
+    <div class="hit-foot">
+      <button class="linklike" onclick="this.closest('.hit').classList.toggle('open')">Xem đầy đủ / thu gọn</button>
+      ${h.source_url ? `<a href="${esc(h.source_url)}" target="_blank" rel="noopener">Nguồn gốc ↗</a>` : ''}
+      <span class="muted">${esc(h.passage_id)}</span>
+    </div>
+  </article>`;
+}
+
+function renderSearch(res) {
+  let html = evalNote(res.eval);
+  if (res.route) html += `<div class="note ${res.route.startsWith('Lưu ý') ? 'warn' : 'info'}">${esc(res.label)}: ${esc(res.route)}</div>`;
+  html += `<div class="panel"><h2>Top-${res.k} passage — ${esc(res.label)} <span class="muted">(${res.latency_ms} ms)</span></h2>`;
+  html += res.hits.map(hitCard).join('') || '<div class="muted">Không tìm thấy passage nào.</div>';
+  return html + '</div>';
+}
+
+function renderAnswer(res) {
+  let html = '<section class="panel"><h2>Câu trả lời</h2>';
+  const a = res.answer;
+  if (a) {
+    const linked = esc(a.answer || '(mô hình trả về rỗng)').replace(/\[(\d+)\]/g, (m, n) =>
+      Number(n) >= 1 && Number(n) <= res.hits.length ? `<a class="cite" href="#hit-${n}" onclick="flash(${n})">[${n}]</a>` : m);
+    html += `<div class="answer">${linked}</div>
+      <div class="meta"><span>Mô hình: ${esc(a.model)}</span><span>Truy xuất: ${res.latency_ms} ms</span>
+      <span>Sinh câu trả lời: ${a.latency_ms} ms</span><span>Tổng: ${res.total_ms} ms</span>
+      ${a.tokens?.prompt ? `<span>Token: ${a.tokens.prompt} vào / ${a.tokens.output ?? '?'} ra</span>` : ''}</div>`;
+  } else {
+    html += `<div class="note err">Không sinh được câu trả lời: ${esc(res.llm_error)}</div>
+      <div class="muted">Kết quả truy xuất vẫn hiển thị bên dưới.</div>`;
+  }
+  return html + '</section>' + renderSearch(res);
+}
+
+function renderCompare(res) {
+  const count = {};
+  res.runs.forEach((r) => r.hits.forEach((h) => { count[h.passage_id] = (count[h.passage_id] || 0) + 1; }));
+  let html = evalNote(res.eval);
+  html += '<div class="panel"><h2>So sánh các phương pháp trên cùng câu hỏi</h2><div class="grid">';
+  for (const r of res.runs) {
+    const firstGold = r.hits.find((h) => h.relevance === 2);
+    html += `<div class="col"><h3>${esc(r.label)}</h3>
+      <div class="muted">${r.latency_ms} ms${res.eval ? ' · passage gốc: ' + (firstGold ? `<span class="best">hạng ${firstGold.rank}</span>` : 'không có trong top-' + r.k) : ''}</div>
+      ${r.route ? `<div class="muted" style="margin-top:4px">${esc(r.route)}</div>` : ''}
+      <ol>${r.hits.map((h) => `<li data-pid="${esc(h.passage_id)}" title="${esc(h.text.slice(0, 300))}…">
+        ${esc(h.title)}${h.section ? ' — <span class="muted">' + esc(h.section.slice(0, 60)) + '</span>' : ''} ${h.relevance ? relBadge(h.relevance) : ''}</li>`).join('')}</ol></div>`;
+  }
+  html += '</div><div class="muted" style="margin-top:8px">Rê chuột lên một passage để tô sáng nó ở các phương pháp khác. Rê lâu để xem trích đoạn.</div></div>';
+  return html;
+}
+
+function flash(n) {
+  const el = document.getElementById('hit-' + n);
+  if (!el) return;
+  el.classList.add('flash', 'open');
+  setTimeout(() => el.classList.remove('flash'), 1600);
+}
+
+document.addEventListener('mouseover', (e) => {
+  const li = e.target.closest('li[data-pid]');
+  document.querySelectorAll('li.same').forEach((x) => x.classList.remove('same'));
+  if (li) document.querySelectorAll(`li[data-pid="${CSS.escape(li.dataset.pid)}"]`).forEach((x) => x.classList.add('same'));
+});
+
+async function run(kind) {
+  const query = $('#q').value.trim();
+  if (!query) { $('#q').focus(); return; }
+  const k = Number($('#k').value), method = $('#method').value;
+  const buttons = document.querySelectorAll('.controls button');
+  buttons.forEach((b) => (b.disabled = true));
+  const waitMsg = kind === 'ask' ? 'Đang truy xuất và sinh câu trả lời…' : 'Đang truy xuất…';
+  $('#out').innerHTML = `<div class="panel"><span class="spinner"></span> ${waitMsg}</div>`;
+  try {
+    if (kind === 'search') $('#out').innerHTML = renderSearch(await api('/api/search', {query, method, k}));
+    if (kind === 'compare') $('#out').innerHTML = renderCompare(await api('/api/compare', {query, k}));
+    if (kind === 'ask') $('#out').innerHTML = renderAnswer(await api('/api/ask', {query, method, k}));
+  } catch (err) {
+    $('#out').innerHTML = `<div class="note err">Lỗi: ${esc(err.message)}</div>`;
+  } finally {
+    buttons.forEach((b) => (b.disabled = false));
+  }
+}
+
+async function loadSamples() {
+  const list = await api('/api/samples?n=6');
+  $('#samples').innerHTML = '<span class="muted">Câu hỏi mẫu (tập test):</span>' +
+    list.map((s, i) => `<button class="chip" data-i="${i}">${esc(s.query)} <small>· ${esc(s.domain)} · ${esc(s.query_type)}</small></button>`).join('') +
+    '<button class="linklike" id="more">↻ Câu khác</button>';
+  $('#samples').querySelectorAll('.chip').forEach((b) => (b.onclick = () => { $('#q').value = list[b.dataset.i].query; run('search'); }));
+  $('#more').onclick = loadSamples;
+}
+
+async function init() {
+  try {
+    STATUS = await api('/api/status');
+    const methods = await api('/api/methods');
+    $('#method').innerHTML = methods.map((m) => `<option value="${m.key}" ${m.available ? '' : 'disabled'} ${m.key === 'hybrid_opt' ? 'selected' : ''}>${esc(m.label)}</option>`).join('');
+    $('#status').textContent = `${STATUS.passages} passage (${STATUS.corpus_version}) · 4 lĩnh vực · dense: ${STATUS.dense_model ?? 'tắt'} · ` +
+      (STATUS.llm_configured ? `LLM: ${STATUS.llm_model}` : 'LLM: chưa cấu hình GEMINI_API_KEY (chỉ truy xuất)');
+    if (!STATUS.llm_configured) $('#btn-ask').title = 'Cần GEMINI_API_KEY trong tệp .env';
+    await loadSamples();
+    // Mở thẳng một kết quả qua URL, vd. /?q=...&mode=compare&k=5&method=dense
+    const params = new URLSearchParams(location.search);
+    if (params.get('q')) {
+      $('#q').value = params.get('q');
+      if (params.get('k')) $('#k').value = params.get('k');
+      if (params.get('method')) $('#method').value = params.get('method');
+      const mode = params.get('mode');
+      run(['search', 'compare', 'ask'].includes(mode) ? mode : 'search');
+    }
+  } catch (err) {
+    $('#status').textContent = 'Không kết nối được máy chủ: ' + err.message;
+  }
+}
+
+$('#btn-search').onclick = () => run('search');
+$('#btn-compare').onclick = () => run('compare');
+$('#btn-ask').onclick = () => run('ask');
+$('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) run('ask'); });
+init();
+</script>
+</body>
+</html>

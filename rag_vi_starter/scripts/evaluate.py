@@ -17,9 +17,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.stdout.reconfigure(encoding='utf-8')
 
+from ragvi import retrievers
 from ragvi.bm25 import BM25
 from ragvi.corpus import EVAL, load_manifest, load_passages, read_jsonl
-from ragvi.text import strip_accents, tokenize, tokenize_no_accent
+from ragvi.text import tokenize, tokenize_no_accent
 
 # ── Tên hiển thị ──────────────────────────────────────────────────────────────
 RETRIEVER_LABELS = {
@@ -74,20 +75,13 @@ def compute_metrics(ranked_pids, qrel, k_values=K_VALUES):
     return metrics
 
 
-# ── Nhận diện query không dấu (tự động, không dùng nhãn) ─────────────────────
-def _is_no_diacritics(text):
-    return strip_accents(text).casefold() == text.casefold()
-
-
-# ── Retriever wrappers (trả về list[passage_id]) ──────────────────────────────
+# ── Retriever wrappers (trả về list[passage_id]); logic nằm ở ragvi/retrievers.py ──
 def search_bm25(bm25_idx, pid_at, query_text, k):
-    toks = tokenize(query_text)
-    return [pid_at[i] for i, _ in bm25_idx.search(toks, k)]
+    return [pid_at[i] for i, _ in retrievers.bm25_search(bm25_idx, query_text, k)]
 
 
 def search_bm25_na(bm25_na_idx, pid_at, query_text, k):
-    toks = tokenize_no_accent(query_text)
-    return [pid_at[i] for i, _ in bm25_na_idx.search(toks, k)]
+    return [pid_at[i] for i, _ in retrievers.bm25_noaccent_search(bm25_na_idx, query_text, k)]
 
 
 def search_dense(dense_idx, pid_at, query_text, k):
@@ -96,19 +90,8 @@ def search_dense(dense_idx, pid_at, query_text, k):
 
 def search_hybrid(bm25_idx, bm25_na_idx, dense_idx, pid_at, query_text, k, rrf_k=60):
     """Baseline Adaptive: nếu không dấu → bỏ BM25 có dấu."""
-    plain = _is_no_diacritics(query_text)
-    pools = []
-    if not plain:
-        pools.append(bm25_idx.search(tokenize(query_text), k * 2))
-    pools.append(bm25_na_idx.search(tokenize_no_accent(query_text), k * 2))
-    if dense_idx:
-        pools.append(dense_idx.search(query_text, k * 2))
-    rrf_scores = {}
-    for ranked in pools:
-        for rank, (idx, _) in enumerate(ranked, 1):
-            rrf_scores[idx] = rrf_scores.get(idx, 0.0) + 1.0 / (rrf_k + rank)
-    top = sorted(rrf_scores, key=rrf_scores.get, reverse=True)[:k]
-    return [pid_at[i] for i in top]
+    hits = retrievers.hybrid_search(bm25_idx, bm25_na_idx, dense_idx, query_text, k, rrf_k)
+    return [pid_at[i] for i, _ in hits]
 
 
 def search_hybrid_opt(bm25_idx, bm25_na_idx, dense_idx, pid_at, query_text, k, rrf_k=60):
@@ -116,23 +99,8 @@ def search_hybrid_opt(bm25_idx, bm25_na_idx, dense_idx, pid_at, query_text, k, r
     - no_diacritics → BM25-noaccent only  (Dense mù với query không dấu)
     - câu thường    → BM25(w=1) + BM25na(w=0.5) + Dense(w=2)
     """
-    plain = _is_no_diacritics(query_text)
-    if plain:
-        return [pid_at[i] for i, _ in bm25_na_idx.search(tokenize_no_accent(query_text), k)]
-
-    pools_w = [
-        (bm25_idx.search(tokenize(query_text), k * 2),          1.0),
-        (bm25_na_idx.search(tokenize_no_accent(query_text), k * 2), 0.5),
-    ]
-    if dense_idx:
-        pools_w.append((dense_idx.search(query_text, k * 2), 2.0))
-
-    rrf_scores = {}
-    for ranked, w in pools_w:
-        for rank, (idx, _) in enumerate(ranked, 1):
-            rrf_scores[idx] = rrf_scores.get(idx, 0.0) + w / (rrf_k + rank)
-    top = sorted(rrf_scores, key=rrf_scores.get, reverse=True)[:k]
-    return [pid_at[i] for i in top]
+    hits = retrievers.hybrid_opt_search(bm25_idx, bm25_na_idx, dense_idx, query_text, k, rrf_k)
+    return [pid_at[i] for i, _ in hits]
 
 
 # ── Chạy đánh giá cho một retriever ──────────────────────────────────────────

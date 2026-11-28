@@ -14,6 +14,10 @@ rag_vi_starter/indexes/
 # Trọng số mô hình fine-tune (~1.1 GB, tải về từ Colab)
 rag_vi_starter/models/
 
+# Khóa API (Gemini...) — không bao giờ đưa lên git
+.env
+*.env
+
 # Cache mô hình HuggingFace nếu đặt trong dự án
 .cache/
 hf_cache/
