@@ -1,0 +1,5925 @@
+{
+ "created_at": "2026-11-28T15:40:47.695947+00:00",
+ "seed": 42,
+ "per_domain": 15,
+ "top_k": 5,
+ "dense_model": "local:e5-vi-finetuned-v2",
+ "corpus_version": "multidomain-v3",
+ "retrievers": [
+  "bm25",
+  "bm25_na",
+  "dense",
+  "hybrid",
+  "hybrid_opt"
+ ],
+ "n_queries": 60,
+ "n_pairs": 653,
+ "queries": [
+  {
+   "query_id": "Q0953",
+   "domain": "education",
+   "query_type": "keyword",
+   "candidates": [
+    "EDU_WIKI_ASSESS_7E461A9DD414_P0008",
+    "EDU_WIKI_ASSESS_7E461A9DD414_P0028",
+    "EDU_WIKI_ASSESS_98A395550D4E_P0021",
+    "EDU_WIKI_ASSESS_98A395550D4E_P0022",
+    "EDU_WIKI_ASSESS_98A395550D4E_P0023",
+    "EDU_WIKI_ASSESS_98A395550D4E_P0025",
+    "GEN_WIKI_552CE37CB141_P0023",
+    "GEN_WIKI_68BB75D24BDB_P0007",
+    "IT_VOER_SQL_SECURITY_P0014"
+   ],
+   "provenance": {
+    "EDU_WIKI_ASSESS_7E461A9DD414_P0008": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_7E461A9DD414_P0028": {
+     "ranks": {
+      "dense": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_98A395550D4E_P0021": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 2,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_ASSESS_98A395550D4E_P0022": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "EDU_WIKI_ASSESS_98A395550D4E_P0023": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "dense": 3,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_ASSESS_98A395550D4E_P0025": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_552CE37CB141_P0023": {
+     "ranks": {
+      "bm25_na": 4,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_68BB75D24BDB_P0007": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_SECURITY_P0014": {
+     "ranks": {
+      "bm25": 4,
+      "hybrid": 4
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0123",
+   "domain": "education",
+   "query_type": "paraphrase",
+   "candidates": [
+    "EDU_WIKI_ASSESS_7E461A9DD414_P0008",
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0035",
+    "EDU_WIKI_METHOD_EDC905BAF40F_P0015",
+    "EDU_WIKI_SYS_01601BF77400_P0016",
+    "EDU_WIKI_SYS_01601BF77400_P0017",
+    "EDU_WIKI_SYS_168736A1EC73_P0003",
+    "EDU_WIKI_SYS_168736A1EC73_P0004",
+    "EDU_WIKI_SYS_168736A1EC73_P0005",
+    "EDU_WIKI_SYS_816036637FEF_P0012",
+    "EDU_WIKI_SYS_816036637FEF_P0018",
+    "EDU_WIKI_SYS_816036637FEF_P0038",
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0001",
+    "LAW_GOV_BASE_4099464515DD_P0084",
+    "LAW_GOV_BASE_7D7C42714CAD_P0078"
+   ],
+   "provenance": {
+    "EDU_WIKI_ASSESS_7E461A9DD414_P0008": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0035": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_METHOD_EDC905BAF40F_P0015": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0016": {
+     "ranks": {
+      "bm25_na": 3,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0017": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "hybrid": 2
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_168736A1EC73_P0003": {
+     "ranks": {
+      "bm25": 3,
+      "dense": 4,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_168736A1EC73_P0004": {
+     "ranks": {
+      "dense": 1,
+      "hybrid": 4,
+      "hybrid_opt": 2
+     },
+     "a1": 2
+    },
+    "EDU_WIKI_SYS_168736A1EC73_P0005": {
+     "ranks": {},
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0012": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0018": {
+     "ranks": {
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0038": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0001": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "hybrid": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0084": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_7D7C42714CAD_P0078": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0015",
+   "domain": "education",
+   "query_type": "paraphrase",
+   "candidates": [
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0006",
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0011",
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0012",
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0014",
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0015",
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0017",
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0018",
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0019",
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0028",
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0029"
+   ],
+   "provenance": {
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0006": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0011": {
+     "ranks": {
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0012": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 4,
+      "dense": 3,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0014": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0015": {
+     "ranks": {
+      "bm25": 5,
+      "dense": 5,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0017": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0018": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0019": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0028": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0029": {
+     "ranks": {
+      "bm25_na": 3,
+      "hybrid": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0365",
+   "domain": "education",
+   "query_type": "keyword",
+   "candidates": [
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0002",
+    "EDU_WIKI_PSY_25996253405A_P0032",
+    "EDU_WIKI_SYS_01601BF77400_P0010",
+    "EDU_WIKI_SYS_168736A1EC73_P0001",
+    "EDU_WIKI_SYS_63B92D9E442A_P0003",
+    "EDU_WIKI_SYS_63B92D9E442A_P0004",
+    "EDU_WIKI_SYS_63B92D9E442A_P0005",
+    "EDU_WIKI_SYS_63B92D9E442A_P0006",
+    "EDU_WIKI_SYS_63B92D9E442A_P0009",
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0013",
+    "GEN_WIKI_5B981CB51658_P0001",
+    "GEN_WIKI_81BD9EC855B3_P0018",
+    "GEN_WIKI_81BD9EC855B3_P0019",
+    "IT_VOER_SQL_PROCEDURE_P0013",
+    "IT_WIKI_SE_678E0BE837C6_P0028",
+    "LAW_GOV_BASE_26C4C8033668_P0101",
+    "LAW_GOV_BASE_BC79802EFF07_P0196",
+    "LAW_GOV_BASE_CFD7B399354E_P0045"
+   ],
+   "provenance": {
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0002": {
+     "ranks": {
+      "bm25_na": 2,
+      "hybrid": 3,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_PSY_25996253405A_P0032": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0010": {
+     "ranks": {
+      "bm25_na": 3,
+      "hybrid": 5,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_168736A1EC73_P0001": {
+     "ranks": {
+      "bm25_na": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_63B92D9E442A_P0003": {
+     "ranks": {
+      "bm25_na": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_63B92D9E442A_P0004": {
+     "ranks": {},
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_63B92D9E442A_P0005": {
+     "ranks": {},
+     "a1": 2
+    },
+    "EDU_WIKI_SYS_63B92D9E442A_P0006": {
+     "ranks": {},
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_63B92D9E442A_P0009": {
+     "ranks": {
+      "bm25_na": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0013": {
+     "ranks": {
+      "bm25": 1
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_5B981CB51658_P0001": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_81BD9EC855B3_P0018": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_81BD9EC855B3_P0019": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_PROCEDURE_P0013": {
+     "ranks": {
+      "bm25": 3
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0028": {
+     "ranks": {
+      "bm25": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_26C4C8033668_P0101": {
+     "ranks": {
+      "dense": 2,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_BC79802EFF07_P0196": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_CFD7B399354E_P0045": {
+     "ranks": {
+      "dense": 1,
+      "hybrid": 2
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0354",
+   "domain": "education",
+   "query_type": "reference",
+   "candidates": [
+    "EDU_WIKI_ASSESS_7CB9DC505F3F_P0009",
+    "EDU_WIKI_ASSESS_7E461A9DD414_P0008",
+    "EDU_WIKI_ASSESS_7E461A9DD414_P0009",
+    "EDU_WIKI_ASSESS_98A395550D4E_P0022",
+    "EDU_WIKI_SYS_816036637FEF_P0024",
+    "EDU_WIKI_SYS_816036637FEF_P0025",
+    "EDU_WIKI_SYS_816036637FEF_P0026",
+    "EDU_WIKI_SYS_816036637FEF_P0027"
+   ],
+   "provenance": {
+    "EDU_WIKI_ASSESS_7CB9DC505F3F_P0009": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_7E461A9DD414_P0008": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_7E461A9DD414_P0009": {
+     "ranks": {
+      "bm25_na": 4,
+      "dense": 3,
+      "hybrid": 4,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_98A395550D4E_P0022": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0024": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 5,
+      "dense": 5,
+      "hybrid": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0025": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 2,
+      "hybrid": 1,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0026": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 1,
+      "hybrid": 2,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0027": {
+     "ranks": {
+      "bm25_na": 3,
+      "hybrid": 5
+     },
+     "a1": 1
+    }
+   }
+  },
+  {
+   "query_id": "Q0303",
+   "domain": "education",
+   "query_type": "paraphrase",
+   "candidates": [
+    "EDU_WIKI_ASSESS_7CB9DC505F3F_P0015",
+    "EDU_WIKI_ASSESS_7CB9DC505F3F_P0020",
+    "EDU_WIKI_ASSESS_7E461A9DD414_P0023",
+    "EDU_WIKI_ASSESS_98A395550D4E_P0012",
+    "EDU_WIKI_ASSESS_98A395550D4E_P0014",
+    "EDU_WIKI_ASSESS_98A395550D4E_P0020",
+    "EDU_WIKI_ASSESS_98A395550D4E_P0021",
+    "EDU_WIKI_ASSESS_98A395550D4E_P0022",
+    "EDU_WIKI_ASSESS_AE3F73F5E6ED_P0004",
+    "EDU_WIKI_ASSESS_D35094DF34EA_P0007",
+    "EDU_WIKI_ASSESS_E16DCD9C7D00_P0005",
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0015"
+   ],
+   "provenance": {
+    "EDU_WIKI_ASSESS_7CB9DC505F3F_P0015": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_7CB9DC505F3F_P0020": {
+     "ranks": {
+      "hybrid": 3,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_7E461A9DD414_P0023": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 4,
+      "hybrid": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_98A395550D4E_P0012": {
+     "ranks": {
+      "bm25_na": 2
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_98A395550D4E_P0014": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_98A395550D4E_P0020": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "hybrid": 4
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_ASSESS_98A395550D4E_P0021": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 5,
+      "dense": 2,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "EDU_WIKI_ASSESS_98A395550D4E_P0022": {
+     "ranks": {},
+     "a1": 1
+    },
+    "EDU_WIKI_ASSESS_AE3F73F5E6ED_P0004": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_D35094DF34EA_P0007": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_E16DCD9C7D00_P0005": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_C8ABC5AEE8D3_P0015": {
+     "ranks": {
+      "dense": 1,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0178",
+   "domain": "education",
+   "query_type": "paraphrase",
+   "candidates": [
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0001",
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0003",
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0006",
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0009",
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0011",
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0016",
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0017",
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0018",
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0019",
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0030",
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0031",
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0032"
+   ],
+   "provenance": {
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0001": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0003": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0006": {
+     "ranks": {
+      "bm25_na": 5,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0009": {
+     "ranks": {
+      "bm25_na": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0011": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0016": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 5,
+      "hybrid": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0017": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0018": {
+     "ranks": {},
+     "a1": 1
+    },
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0019": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0030": {
+     "ranks": {
+      "bm25": 4,
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0031": {
+     "ranks": {
+      "bm25": 3,
+      "dense": 2,
+      "hybrid": 3,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0032": {
+     "ranks": {
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0120",
+   "domain": "education",
+   "query_type": "reference",
+   "candidates": [
+    "EDU_WIKI_ASSESS_98A395550D4E_P0003",
+    "EDU_WIKI_ASSESS_98A395550D4E_P0004",
+    "EDU_WIKI_ASSESS_98A395550D4E_P0006",
+    "EDU_WIKI_ASSESS_98A395550D4E_P0007",
+    "EDU_WIKI_ASSESS_98A395550D4E_P0008",
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0003",
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0004",
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0005",
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0006"
+   ],
+   "provenance": {
+    "EDU_WIKI_ASSESS_98A395550D4E_P0003": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_98A395550D4E_P0004": {
+     "ranks": {
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_98A395550D4E_P0006": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_98A395550D4E_P0007": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 4,
+      "dense": 4,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_98A395550D4E_P0008": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0003": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 3,
+      "hybrid": 1,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0004": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 2,
+      "hybrid": 2,
+      "hybrid_opt": 1
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0005": {
+     "ranks": {
+      "dense": 1,
+      "hybrid_opt": 5
+     },
+     "a1": 2
+    },
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0006": {
+     "ranks": {},
+     "a1": 1
+    }
+   }
+  },
+  {
+   "query_id": "Q0966",
+   "domain": "education",
+   "query_type": "paraphrase",
+   "candidates": [
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0020",
+    "EDU_WIKI_SYS_01601BF77400_P0015",
+    "EDU_WIKI_SYS_01601BF77400_P0016",
+    "EDU_WIKI_SYS_01601BF77400_P0017",
+    "EDU_WIKI_SYS_764D5359C128_P0001",
+    "EDU_WIKI_SYS_764D5359C128_P0002",
+    "EDU_WIKI_SYS_816036637FEF_P0013",
+    "EDU_WIKI_SYS_816036637FEF_P0014",
+    "EDU_WIKI_SYS_E0AAF786D944_P0003"
+   ],
+   "provenance": {
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0020": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0015": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 3,
+      "hybrid": 1,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0016": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 5
+     },
+     "a1": 2
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0017": {
+     "ranks": {},
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_764D5359C128_P0001": {
+     "ranks": {
+      "bm25": 4,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_764D5359C128_P0002": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0013": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 2,
+      "hybrid": 2,
+      "hybrid_opt": 1
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0014": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 4,
+      "dense": 1,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_E0AAF786D944_P0003": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0783",
+   "domain": "education",
+   "query_type": "verbatim",
+   "candidates": [
+    "EDU_WIKI_ASSESS_7CB9DC505F3F_P0009",
+    "EDU_WIKI_SYS_168736A1EC73_P0006",
+    "EDU_WIKI_SYS_168736A1EC73_P0012",
+    "EDU_WIKI_SYS_168736A1EC73_P0013",
+    "EDU_WIKI_SYS_168736A1EC73_P0014",
+    "EDU_WIKI_SYS_168736A1EC73_P0015",
+    "EDU_WIKI_SYS_168736A1EC73_P0022",
+    "EDU_WIKI_SYS_168736A1EC73_P0026",
+    "EDU_WIKI_SYS_63B92D9E442A_P0016",
+    "EDU_WIKI_SYS_816036637FEF_P0038",
+    "EDU_WIKI_SYS_816036637FEF_P0039",
+    "GEN_WIKI_B3CC61D4D700_P0003",
+    "GEN_WIKI_CF3F7D0D3C64_P0019",
+    "GEN_WIKI_E053CBA5CA81_P0024"
+   ],
+   "provenance": {
+    "EDU_WIKI_ASSESS_7CB9DC505F3F_P0009": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_168736A1EC73_P0006": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 4,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_168736A1EC73_P0012": {
+     "ranks": {},
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_168736A1EC73_P0013": {
+     "ranks": {
+      "dense": 1,
+      "hybrid": 3,
+      "hybrid_opt": 2
+     },
+     "a1": 2
+    },
+    "EDU_WIKI_SYS_168736A1EC73_P0014": {
+     "ranks": {
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_168736A1EC73_P0015": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "hybrid": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_168736A1EC73_P0022": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_168736A1EC73_P0026": {
+     "ranks": {
+      "bm25": 5,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_63B92D9E442A_P0016": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0038": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0039": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_B3CC61D4D700_P0003": {
+     "ranks": {
+      "bm25": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_CF3F7D0D3C64_P0019": {
+     "ranks": {
+      "bm25_na": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E053CBA5CA81_P0024": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0115",
+   "domain": "education",
+   "query_type": "paraphrase",
+   "candidates": [
+    "EDU_WIKI_SYS_168736A1EC73_P0005",
+    "EDU_WIKI_SYS_168736A1EC73_P0035",
+    "EDU_WIKI_SYS_764D5359C128_P0001",
+    "EDU_WIKI_SYS_816036637FEF_P0014",
+    "EDU_WIKI_SYS_816036637FEF_P0017",
+    "EDU_WIKI_SYS_816036637FEF_P0018",
+    "EDU_WIKI_SYS_816036637FEF_P0019",
+    "EDU_WIKI_SYS_816036637FEF_P0023",
+    "EDU_WIKI_SYS_816036637FEF_P0038",
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0001",
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0002",
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0003",
+    "EDU_WIKI_SYS_B3E00AA39CA9_P0001"
+   ],
+   "provenance": {
+    "EDU_WIKI_SYS_168736A1EC73_P0005": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_168736A1EC73_P0035": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 5,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_764D5359C128_P0001": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0014": {
+     "ranks": {
+      "bm25_na": 3,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0017": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0018": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "hybrid": 1,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0019": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0023": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0038": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0001": {
+     "ranks": {},
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0002": {
+     "ranks": {
+      "bm25": 3,
+      "dense": 1,
+      "hybrid": 2,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "EDU_WIKI_SYS_AE5CA0AA0445_P0003": {
+     "ranks": {},
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_B3E00AA39CA9_P0001": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "hybrid": 3
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0846",
+   "domain": "education",
+   "query_type": "paraphrase",
+   "candidates": [
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0001",
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0009",
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0012",
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0013",
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0017",
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0018",
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0019",
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0025"
+   ],
+   "provenance": {
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0001": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0009": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 4,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0012": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 3,
+      "dense": 4,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0013": {
+     "ranks": {
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0017": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 2,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0018": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0019": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 5
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0025": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0597",
+   "domain": "education",
+   "query_type": "paraphrase",
+   "candidates": [
+    "EDU_WIKI_HIGHER_5A1277BA0EE7_P0007",
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0020",
+    "EDU_WIKI_METHOD_EDC905BAF40F_P0011",
+    "EDU_WIKI_SYS_01601BF77400_P0020",
+    "EDU_WIKI_SYS_01601BF77400_P0023",
+    "EDU_WIKI_SYS_01601BF77400_P0024",
+    "EDU_WIKI_SYS_01601BF77400_P0025",
+    "EDU_WIKI_SYS_01601BF77400_P0034",
+    "EDU_WIKI_SYS_168736A1EC73_P0005",
+    "EDU_WIKI_SYS_816036637FEF_P0028"
+   ],
+   "provenance": {
+    "EDU_WIKI_HIGHER_5A1277BA0EE7_P0007": {
+     "ranks": {
+      "dense": 2
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0020": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_METHOD_EDC905BAF40F_P0011": {
+     "ranks": {
+      "bm25": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0020": {
+     "ranks": {
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0023": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 2,
+      "dense": 5,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0024": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0025": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 4,
+      "dense": 4,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0034": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_168736A1EC73_P0005": {
+     "ranks": {
+      "bm25_na": 3,
+      "hybrid": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_816036637FEF_P0028": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0017",
+   "domain": "education",
+   "query_type": "verbatim",
+   "candidates": [
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0002",
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0003",
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0004",
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0006",
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0019",
+    "EDU_WIKI_SYS_01601BF77400_P0025",
+    "EDU_WIKI_SYS_01601BF77400_P0026",
+    "EDU_WIKI_SYS_01601BF77400_P0027"
+   ],
+   "provenance": {
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0002": {
+     "ranks": {
+      "dense": 3,
+      "hybrid": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0003": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 4,
+      "dense": 5,
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0004": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5,
+      "dense": 1,
+      "hybrid": 3,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0006": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0019": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0025": {
+     "ranks": {},
+     "a1": 1
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0026": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "hybrid": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 2
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0027": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 2,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 1
+    }
+   }
+  },
+  {
+   "query_id": "Q0016",
+   "domain": "education",
+   "query_type": "terminology",
+   "candidates": [
+    "EDU_WIKI_ASSESS_AE3F73F5E6ED_P0001",
+    "EDU_WIKI_ASSESS_AE3F73F5E6ED_P0002",
+    "EDU_WIKI_HIGHER_4A93ADE85A1F_P0016",
+    "EDU_WIKI_METHOD_461036126C09_P0003",
+    "EDU_WIKI_METHOD_461036126C09_P0004",
+    "EDU_WIKI_METHOD_9B90F0FEE88A_P0012",
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0023",
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0029",
+    "EDU_WIKI_SYS_01601BF77400_P0022",
+    "EDU_WIKI_SYS_01601BF77400_P0023",
+    "GEN_WIKI_4AF0FD967C39_P0028"
+   ],
+   "provenance": {
+    "EDU_WIKI_ASSESS_AE3F73F5E6ED_P0001": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 2,
+      "hybrid": 2
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_ASSESS_AE3F73F5E6ED_P0002": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 3,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_HIGHER_4A93ADE85A1F_P0016": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 4,
+      "hybrid": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_METHOD_461036126C09_P0003": {
+     "ranks": {},
+     "a1": 1
+    },
+    "EDU_WIKI_METHOD_461036126C09_P0004": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "EDU_WIKI_METHOD_9B90F0FEE88A_P0012": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0023": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0029": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0022": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_SYS_01601BF77400_P0023": {
+     "ranks": {
+      "dense": 1,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_4AF0FD967C39_P0028": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5,
+      "hybrid": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0133",
+   "domain": "it",
+   "query_type": "paraphrase",
+   "candidates": [
+    "IT_VOER_SQL_VIEW_P0001",
+    "IT_VOER_SQL_VIEW_P0002",
+    "IT_VOER_SQL_VIEW_P0004",
+    "IT_VOER_SQL_VIEW_P0005",
+    "IT_VOER_SQL_VIEW_P0006",
+    "IT_VOER_SQL_VIEW_P0007",
+    "IT_VOER_SQL_VIEW_P0008"
+   ],
+   "provenance": {
+    "IT_VOER_SQL_VIEW_P0001": {
+     "ranks": {
+      "dense": 5,
+      "hybrid": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_VIEW_P0002": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 4,
+      "dense": 4,
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_VIEW_P0004": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "dense": 2,
+      "hybrid": 3,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "IT_VOER_SQL_VIEW_P0005": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "IT_VOER_SQL_VIEW_P0006": {
+     "ranks": {},
+     "a1": 1
+    },
+    "IT_VOER_SQL_VIEW_P0007": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_VIEW_P0008": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 3,
+      "hybrid": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0317",
+   "domain": "it",
+   "query_type": "terminology",
+   "candidates": [
+    "IT_WIKI_DSA_39424E6FC785_P0011",
+    "IT_WIKI_DSA_55E30E7AFFAF_P0002",
+    "IT_WIKI_DSA_55E30E7AFFAF_P0004",
+    "IT_WIKI_DSA_55E30E7AFFAF_P0005",
+    "IT_WIKI_DSA_55E30E7AFFAF_P0006",
+    "IT_WIKI_DSA_55E30E7AFFAF_P0007",
+    "IT_WIKI_DSA_55E30E7AFFAF_P0008"
+   ],
+   "provenance": {
+    "IT_WIKI_DSA_39424E6FC785_P0011": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "IT_WIKI_DSA_55E30E7AFFAF_P0002": {
+     "ranks": {
+      "dense": 4,
+      "hybrid": 5,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "IT_WIKI_DSA_55E30E7AFFAF_P0004": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "IT_WIKI_DSA_55E30E7AFFAF_P0005": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "dense": 3,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 1
+    },
+    "IT_WIKI_DSA_55E30E7AFFAF_P0006": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "IT_WIKI_DSA_55E30E7AFFAF_P0007": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 2,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "IT_WIKI_DSA_55E30E7AFFAF_P0008": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 4,
+      "hybrid": 4,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0322",
+   "domain": "it",
+   "query_type": "reference",
+   "candidates": [
+    "IT_WIKI_SE_678E0BE837C6_P0001",
+    "IT_WIKI_SE_678E0BE837C6_P0002",
+    "IT_WIKI_SE_678E0BE837C6_P0003",
+    "IT_WIKI_SE_678E0BE837C6_P0004",
+    "IT_WIKI_SE_678E0BE837C6_P0011",
+    "IT_WIKI_SE_678E0BE837C6_P0012",
+    "IT_WIKI_SE_678E0BE837C6_P0013",
+    "IT_WIKI_SE_678E0BE837C6_P0014",
+    "IT_WIKI_SE_678E0BE837C6_P0028",
+    "IT_WIKI_SE_678E0BE837C6_P0033",
+    "IT_WIKI_SE_B56CA45509CC_P0003",
+    "IT_WIKI_SE_CAEA6DE5FE03_P0008"
+   ],
+   "provenance": {
+    "IT_WIKI_SE_678E0BE837C6_P0001": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0002": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0003": {
+     "ranks": {
+      "hybrid": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0004": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0011": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0012": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "hybrid": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 1
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0013": {
+     "ranks": {
+      "dense": 2,
+      "hybrid": 3,
+      "hybrid_opt": 2
+     },
+     "a1": 2
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0014": {
+     "ranks": {},
+     "a1": 1
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0028": {
+     "ranks": {
+      "bm25_na": 4,
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0033": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_B56CA45509CC_P0003": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_CAEA6DE5FE03_P0008": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0732",
+   "domain": "it",
+   "query_type": "terminology",
+   "candidates": [
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0009",
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0010",
+    "IT_WIKI_DSA_39424E6FC785_P0001",
+    "IT_WIKI_DSA_39424E6FC785_P0002",
+    "IT_WIKI_DSA_39424E6FC785_P0003",
+    "IT_WIKI_DSA_39424E6FC785_P0006",
+    "IT_WIKI_DSA_39424E6FC785_P0008",
+    "IT_WIKI_DSA_39424E6FC785_P0009",
+    "IT_WIKI_DSA_39424E6FC785_P0010",
+    "IT_WIKI_DSA_39424E6FC785_P0011",
+    "IT_WIKI_DSA_39424E6FC785_P0012"
+   ],
+   "provenance": {
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0009": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_METHOD_E4E28AD3C786_P0010": {
+     "ranks": {
+      "bm25_na": 3
+     },
+     "a1": 0
+    },
+    "IT_WIKI_DSA_39424E6FC785_P0001": {
+     "ranks": {
+      "dense": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "IT_WIKI_DSA_39424E6FC785_P0002": {
+     "ranks": {
+      "dense": 2
+     },
+     "a1": 0
+    },
+    "IT_WIKI_DSA_39424E6FC785_P0003": {
+     "ranks": {
+      "dense": 4,
+      "hybrid": 5,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "IT_WIKI_DSA_39424E6FC785_P0006": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "IT_WIKI_DSA_39424E6FC785_P0008": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 4,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "IT_WIKI_DSA_39424E6FC785_P0009": {
+     "ranks": {
+      "bm25": 3,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "IT_WIKI_DSA_39424E6FC785_P0010": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 2,
+      "dense": 3,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "IT_WIKI_DSA_39424E6FC785_P0011": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "IT_WIKI_DSA_39424E6FC785_P0012": {
+     "ranks": {},
+     "a1": 1
+    }
+   }
+  },
+  {
+   "query_id": "Q0858",
+   "domain": "it",
+   "query_type": "paraphrase",
+   "candidates": [
+    "IT_GOOGLE_STRINGS_P0001",
+    "IT_GOOGLE_STRINGS_P0002",
+    "IT_GOOGLE_STRINGS_P0003",
+    "IT_GOOGLE_STRINGS_P0004",
+    "IT_GOOGLE_STRINGS_P0006",
+    "IT_GOOGLE_STRINGS_P0013",
+    "IT_GOOGLE_STRINGS_P0016",
+    "IT_GOOGLE_STRINGS_P0017"
+   ],
+   "provenance": {
+    "IT_GOOGLE_STRINGS_P0001": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 4,
+      "dense": 3,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 1
+    },
+    "IT_GOOGLE_STRINGS_P0002": {
+     "ranks": {
+      "bm25": 2,
+      "dense": 1,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 2
+    },
+    "IT_GOOGLE_STRINGS_P0003": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 2,
+      "hybrid": 4
+     },
+     "a1": 1
+    },
+    "IT_GOOGLE_STRINGS_P0004": {
+     "ranks": {
+      "bm25_na": 3,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "IT_GOOGLE_STRINGS_P0006": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "IT_GOOGLE_STRINGS_P0013": {
+     "ranks": {
+      "dense": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "IT_GOOGLE_STRINGS_P0016": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "IT_GOOGLE_STRINGS_P0017": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 2,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0027",
+   "domain": "it",
+   "query_type": "no_diacritics",
+   "candidates": [
+    "GEN_WIKI_2E0387C07B78_P0014",
+    "GEN_WIKI_2E0387C07B78_P0019",
+    "GEN_WIKI_77AEBFE2D87C_P0029",
+    "GEN_WIKI_81BD9EC855B3_P0012",
+    "GEN_WIKI_81BD9EC855B3_P0013",
+    "GEN_WIKI_81BD9EC855B3_P0019",
+    "GEN_WIKI_979EB4A93D93_P0020",
+    "GEN_WIKI_987FEDDD18C5_P0013",
+    "GEN_WIKI_AD0411EE1020_P0006",
+    "GEN_WIKI_CF3F7D0D3C64_P0013",
+    "IT_WIKI_NET_0D0E248913EB_P0024",
+    "IT_WIKI_NET_0D0E248913EB_P0027",
+    "IT_WIKI_NET_0D0E248913EB_P0028",
+    "IT_WIKI_NET_0D0E248913EB_P0029",
+    "IT_WIKI_NET_0D0E248913EB_P0030",
+    "IT_WIKI_NET_0D0E248913EB_P0031"
+   ],
+   "provenance": {
+    "GEN_WIKI_2E0387C07B78_P0014": {
+     "ranks": {
+      "dense": 2,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_2E0387C07B78_P0019": {
+     "ranks": {
+      "dense": 1,
+      "hybrid": 2
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_77AEBFE2D87C_P0029": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_81BD9EC855B3_P0012": {
+     "ranks": {
+      "bm25": 1
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_81BD9EC855B3_P0013": {
+     "ranks": {
+      "bm25": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_81BD9EC855B3_P0019": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_979EB4A93D93_P0020": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_987FEDDD18C5_P0013": {
+     "ranks": {
+      "bm25": 2
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_AD0411EE1020_P0006": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_CF3F7D0D3C64_P0013": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_0D0E248913EB_P0024": {
+     "ranks": {
+      "bm25_na": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_0D0E248913EB_P0027": {
+     "ranks": {
+      "bm25_na": 3,
+      "hybrid": 5,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_0D0E248913EB_P0028": {
+     "ranks": {
+      "bm25_na": 2,
+      "hybrid": 3,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_0D0E248913EB_P0029": {
+     "ranks": {
+      "bm25_na": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 1
+    },
+    "IT_WIKI_NET_0D0E248913EB_P0030": {
+     "ranks": {
+      "bm25_na": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "IT_WIKI_NET_0D0E248913EB_P0031": {
+     "ranks": {},
+     "a1": 1
+    }
+   }
+  },
+  {
+   "query_id": "Q0798",
+   "domain": "it",
+   "query_type": "reference",
+   "candidates": [
+    "IT_WIKI_NET_6CE375E315D7_P0003",
+    "IT_WIKI_NET_6CE375E315D7_P0004",
+    "IT_WIKI_NET_6CE375E315D7_P0009",
+    "IT_WIKI_NET_6CE375E315D7_P0010",
+    "IT_WIKI_NET_6CE375E315D7_P0011",
+    "IT_WIKI_NET_6CE375E315D7_P0012",
+    "IT_WIKI_NET_6CE375E315D7_P0018"
+   ],
+   "provenance": {
+    "IT_WIKI_NET_6CE375E315D7_P0003": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_6CE375E315D7_P0004": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "hybrid": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_6CE375E315D7_P0009": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 5,
+      "dense": 4,
+      "hybrid": 4,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_6CE375E315D7_P0010": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 2,
+      "hybrid": 1,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "IT_WIKI_NET_6CE375E315D7_P0011": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 1,
+      "hybrid": 2,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "IT_WIKI_NET_6CE375E315D7_P0012": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 1
+    },
+    "IT_WIKI_NET_6CE375E315D7_P0018": {
+     "ranks": {
+      "dense": 5,
+      "hybrid": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0309",
+   "domain": "it",
+   "query_type": "terminology",
+   "candidates": [
+    "IT_VOER_SQL_DBMS_P0026",
+    "IT_VOER_SQL_DBMS_P0027",
+    "IT_VOER_SQL_DBMS_P0028",
+    "IT_VOER_SQL_DBMS_P0032",
+    "IT_VOER_SQL_DBMS_P0033",
+    "IT_VOER_SQL_DBMS_P0034",
+    "IT_VOER_SQL_DBMS_P0035",
+    "IT_VOER_SQL_DBMS_P0036",
+    "IT_VOER_SQL_DDL_P0001"
+   ],
+   "provenance": {
+    "IT_VOER_SQL_DBMS_P0026": {
+     "ranks": {
+      "hybrid": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0027": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 3
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0028": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0032": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 3,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0033": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 1
+    },
+    "IT_VOER_SQL_DBMS_P0034": {
+     "ranks": {
+      "dense": 2,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 2
+    },
+    "IT_VOER_SQL_DBMS_P0035": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 4
+     },
+     "a1": 1
+    },
+    "IT_VOER_SQL_DBMS_P0036": {
+     "ranks": {
+      "dense": 5,
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DDL_P0001": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0972",
+   "domain": "it",
+   "query_type": "no_diacritics",
+   "candidates": [
+    "IT_VOER_SQL_DBMS_P0025",
+    "IT_VOER_SQL_DBMS_P0026",
+    "IT_VOER_SQL_DBMS_P0027",
+    "IT_VOER_SQL_DBMS_P0028",
+    "IT_VOER_SQL_DBMS_P0029",
+    "IT_VOER_SQL_DBMS_P0030",
+    "IT_VOER_SQL_DBMS_P0033",
+    "IT_VOER_SQL_DBMS_P0035",
+    "IT_VOER_SQL_DBMS_P0036",
+    "IT_VOER_SQL_DDL_P0010",
+    "IT_VOER_SQL_TRANSACTION_P0009",
+    "IT_VOER_SQL_TRANSACTION_P0012"
+   ],
+   "provenance": {
+    "IT_VOER_SQL_DBMS_P0025": {
+     "ranks": {
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0026": {
+     "ranks": {
+      "bm25_na": 4,
+      "dense": 4,
+      "hybrid": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0027": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 2,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 1
+    },
+    "IT_VOER_SQL_DBMS_P0028": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 1,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 2
+    },
+    "IT_VOER_SQL_DBMS_P0029": {
+     "ranks": {},
+     "a1": 1
+    },
+    "IT_VOER_SQL_DBMS_P0030": {
+     "ranks": {
+      "bm25": 3
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0033": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0035": {
+     "ranks": {
+      "bm25_na": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0036": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DDL_P0010": {
+     "ranks": {
+      "bm25_na": 3,
+      "hybrid": 4,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_TRANSACTION_P0009": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_TRANSACTION_P0012": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0793",
+   "domain": "it",
+   "query_type": "paraphrase",
+   "candidates": [
+    "GEN_WIKI_74592CC6EB98_P0011",
+    "GEN_WIKI_D607CB2F6721_P0004",
+    "GEN_WIKI_D607CB2F6721_P0030",
+    "IT_GOOGLE_ML_EMBEDDINGS_OBTAINING_EMBEDDINGS_P0001",
+    "IT_GOOGLE_ML_EMBEDDINGS_OBTAINING_EMBEDDINGS_P0004",
+    "IT_GOOGLE_ML_EMBEDDINGS_OBTAINING_EMBEDDINGS_P0005",
+    "IT_GOOGLE_ML_EMBEDDINGS_OBTAINING_EMBEDDINGS_P0006",
+    "IT_GOOGLE_ML_EMBEDDINGS_OBTAINING_EMBEDDINGS_P0007",
+    "IT_GOOGLE_ML_EMBEDDINGS_OBTAINING_EMBEDDINGS_P0009",
+    "IT_GOOGLE_ML_EMBEDDINGS_OBTAINING_EMBEDDINGS_P0012",
+    "IT_GOOGLE_ML_EMBEDDINGS_P0001",
+    "IT_GOOGLE_ML_EMBEDDINGS_P0002"
+   ],
+   "provenance": {
+    "GEN_WIKI_74592CC6EB98_P0011": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_D607CB2F6721_P0004": {
+     "ranks": {
+      "bm25_na": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_D607CB2F6721_P0030": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "IT_GOOGLE_ML_EMBEDDINGS_OBTAINING_EMBEDDINGS_P0001": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "IT_GOOGLE_ML_EMBEDDINGS_OBTAINING_EMBEDDINGS_P0004": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "IT_GOOGLE_ML_EMBEDDINGS_OBTAINING_EMBEDDINGS_P0005": {
+     "ranks": {
+      "bm25": 4,
+      "dense": 3,
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "IT_GOOGLE_ML_EMBEDDINGS_OBTAINING_EMBEDDINGS_P0006": {
+     "ranks": {
+      "bm25": 3,
+      "dense": 2,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "IT_GOOGLE_ML_EMBEDDINGS_OBTAINING_EMBEDDINGS_P0007": {
+     "ranks": {
+      "hybrid": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "IT_GOOGLE_ML_EMBEDDINGS_OBTAINING_EMBEDDINGS_P0009": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "IT_GOOGLE_ML_EMBEDDINGS_OBTAINING_EMBEDDINGS_P0012": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    },
+    "IT_GOOGLE_ML_EMBEDDINGS_P0001": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "IT_GOOGLE_ML_EMBEDDINGS_P0002": {
+     "ranks": {},
+     "a1": 1
+    }
+   }
+  },
+  {
+   "query_id": "Q0612",
+   "domain": "it",
+   "query_type": "keyword",
+   "candidates": [
+    "IT_VOER_SQL_DBMS_P0022",
+    "IT_VOER_SQL_DBMS_P0030",
+    "IT_VOER_SQL_DBMS_P0031",
+    "IT_VOER_SQL_DBMS_P0035",
+    "IT_VOER_SQL_DBMS_P0036",
+    "IT_VOER_SQL_DDL_P0002",
+    "IT_VOER_SQL_DDL_P0003",
+    "IT_VOER_SQL_DDL_P0010",
+    "IT_VOER_SQL_DDL_P0012",
+    "IT_VOER_SQL_DDL_P0013",
+    "IT_VOER_SQL_DDL_P0014",
+    "IT_VOER_SQL_SECURITY_P0012"
+   ],
+   "provenance": {
+    "IT_VOER_SQL_DBMS_P0022": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0030": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0031": {
+     "ranks": {
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0035": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0036": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 2
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DDL_P0002": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DDL_P0003": {
+     "ranks": {
+      "dense": 1,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DDL_P0010": {
+     "ranks": {
+      "dense": 4,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DDL_P0012": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 3,
+      "hybrid": 5
+     },
+     "a1": 1
+    },
+    "IT_VOER_SQL_DDL_P0013": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 2,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "IT_VOER_SQL_DDL_P0014": {
+     "ranks": {
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 1
+    },
+    "IT_VOER_SQL_SECURITY_P0012": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0318",
+   "domain": "it",
+   "query_type": "keyword",
+   "candidates": [
+    "IT_VOER_SQL_DBMS_P0002",
+    "IT_VOER_SQL_DBMS_P0006",
+    "IT_VOER_SQL_DBMS_P0007",
+    "IT_VOER_SQL_DBMS_P0022",
+    "IT_VOER_SQL_DBMS_P0026",
+    "IT_VOER_SQL_DBMS_P0036",
+    "IT_VOER_SQL_DBMS_P0037",
+    "IT_VOER_SQL_DDL_P0004",
+    "IT_VOER_SQL_PROCEDURE_P0001",
+    "IT_VOER_SQL_SECURITY_P0001",
+    "IT_VOER_SQL_SECURITY_P0002",
+    "IT_VOER_SQL_SECURITY_P0004"
+   ],
+   "provenance": {
+    "IT_VOER_SQL_DBMS_P0002": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 2,
+      "hybrid": 1
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0006": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0007": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0022": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0026": {
+     "ranks": {
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0036": {
+     "ranks": {
+      "bm25_na": 3,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DBMS_P0037": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 1,
+      "hybrid": 3
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DDL_P0004": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_PROCEDURE_P0001": {
+     "ranks": {
+      "bm25": 3
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_SECURITY_P0001": {
+     "ranks": {
+      "bm25": 2,
+      "dense": 1,
+      "hybrid": 2,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "IT_VOER_SQL_SECURITY_P0002": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 1
+    },
+    "IT_VOER_SQL_SECURITY_P0004": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0620",
+   "domain": "it",
+   "query_type": "no_diacritics",
+   "candidates": [
+    "GEN_WIKI_7EEEC2D8D642_P0025",
+    "GEN_WIKI_93EE49DD7027_P0027",
+    "IT_WIKI_NET_470B62D9C3AC_P0001",
+    "IT_WIKI_NET_470B62D9C3AC_P0002",
+    "IT_WIKI_NET_470B62D9C3AC_P0003",
+    "IT_WIKI_NET_470B62D9C3AC_P0005",
+    "IT_WIKI_NET_470B62D9C3AC_P0007",
+    "IT_WIKI_NET_470B62D9C3AC_P0008",
+    "IT_WIKI_NET_470B62D9C3AC_P0009",
+    "IT_WIKI_NET_470B62D9C3AC_P0011",
+    "IT_WIKI_NET_470B62D9C3AC_P0018",
+    "IT_WIKI_NET_470B62D9C3AC_P0019",
+    "IT_WIKI_NET_470B62D9C3AC_P0020",
+    "IT_WIKI_NET_470B62D9C3AC_P0021",
+    "IT_WIKI_NET_470B62D9C3AC_P0022"
+   ],
+   "provenance": {
+    "GEN_WIKI_7EEEC2D8D642_P0025": {
+     "ranks": {
+      "bm25": 1
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_93EE49DD7027_P0027": {
+     "ranks": {
+      "bm25": 2
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_470B62D9C3AC_P0001": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_470B62D9C3AC_P0002": {
+     "ranks": {
+      "bm25_na": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_470B62D9C3AC_P0003": {
+     "ranks": {
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_470B62D9C3AC_P0005": {
+     "ranks": {
+      "dense": 5,
+      "hybrid": 3
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_470B62D9C3AC_P0007": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_470B62D9C3AC_P0008": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_470B62D9C3AC_P0009": {
+     "ranks": {
+      "bm25_na": 3,
+      "dense": 2,
+      "hybrid": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_470B62D9C3AC_P0011": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_470B62D9C3AC_P0018": {
+     "ranks": {},
+     "a1": 1
+    },
+    "IT_WIKI_NET_470B62D9C3AC_P0019": {
+     "ranks": {},
+     "a1": 2
+    },
+    "IT_WIKI_NET_470B62D9C3AC_P0020": {
+     "ranks": {},
+     "a1": 1
+    },
+    "IT_WIKI_NET_470B62D9C3AC_P0021": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_470B62D9C3AC_P0022": {
+     "ranks": {
+      "hybrid": 4
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0851",
+   "domain": "it",
+   "query_type": "terminology",
+   "candidates": [
+    "EDU_WIKI_ASSESS_C55DE0F5998E_P0002",
+    "IT_WIKI_SE_678E0BE837C6_P0012",
+    "IT_WIKI_SE_678E0BE837C6_P0015",
+    "IT_WIKI_SE_678E0BE837C6_P0017",
+    "IT_WIKI_SE_678E0BE837C6_P0020",
+    "IT_WIKI_SE_678E0BE837C6_P0029",
+    "IT_WIKI_SE_678E0BE837C6_P0030",
+    "IT_WIKI_SE_678E0BE837C6_P0031",
+    "IT_WIKI_SE_678E0BE837C6_P0032",
+    "IT_WIKI_SE_678E0BE837C6_P0033",
+    "IT_WIKI_SE_678E0BE837C6_P0034"
+   ],
+   "provenance": {
+    "EDU_WIKI_ASSESS_C55DE0F5998E_P0002": {
+     "ranks": {
+      "bm25_na": 1
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0012": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0015": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0017": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0020": {
+     "ranks": {
+      "bm25": 5,
+      "dense": 4,
+      "hybrid": 3,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0029": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 2,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0030": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 3,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0031": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 4,
+      "hybrid": 2,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0032": {
+     "ranks": {
+      "bm25": 4,
+      "hybrid": 4,
+      "hybrid_opt": 3
+     },
+     "a1": 1
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0033": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 5
+     },
+     "a1": 2
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0034": {
+     "ranks": {},
+     "a1": 1
+    }
+   }
+  },
+  {
+   "query_id": "Q0433",
+   "domain": "it",
+   "query_type": "paraphrase",
+   "candidates": [
+    "IT_WIKI_NET_36CF8BEE2CB8_P0005",
+    "IT_WIKI_NET_470B62D9C3AC_P0018",
+    "IT_WIKI_NET_6CE375E315D7_P0004",
+    "IT_WIKI_NET_6CE375E315D7_P0005",
+    "IT_WIKI_NET_6CE375E315D7_P0013",
+    "IT_WIKI_NET_6CE375E315D7_P0014",
+    "IT_WIKI_NET_6CE375E315D7_P0015",
+    "IT_WIKI_NET_6CE375E315D7_P0016",
+    "IT_WIKI_SE_678E0BE837C6_P0021"
+   ],
+   "provenance": {
+    "IT_WIKI_NET_36CF8BEE2CB8_P0005": {
+     "ranks": {
+      "bm25": 4,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_470B62D9C3AC_P0018": {
+     "ranks": {
+      "bm25_na": 4,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_6CE375E315D7_P0004": {
+     "ranks": {
+      "dense": 5,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_6CE375E315D7_P0005": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_6CE375E315D7_P0013": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 2,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "IT_WIKI_NET_6CE375E315D7_P0014": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "dense": 3,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 1
+    },
+    "IT_WIKI_NET_6CE375E315D7_P0015": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "IT_WIKI_NET_6CE375E315D7_P0016": {
+     "ranks": {},
+     "a1": 1
+    },
+    "IT_WIKI_SE_678E0BE837C6_P0021": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0033",
+   "domain": "general",
+   "query_type": "paraphrase",
+   "candidates": [
+    "GEN_WIKI_01DC086CD779_P0022",
+    "GEN_WIKI_5B981CB51658_P0001",
+    "GEN_WIKI_7EEEC2D8D642_P0018",
+    "GEN_WIKI_7EEEC2D8D642_P0032",
+    "GEN_WIKI_7EEEC2D8D642_P0033",
+    "GEN_WIKI_7EEEC2D8D642_P0034",
+    "GEN_WIKI_7EEEC2D8D642_P0035",
+    "GEN_WIKI_87DAC5304260_P0007",
+    "GEN_WIKI_87DAC5304260_P0013",
+    "GEN_WIKI_87DAC5304260_P0014",
+    "GEN_WIKI_87DAC5304260_P0025",
+    "GEN_WIKI_87DAC5304260_P0028"
+   ],
+   "provenance": {
+    "GEN_WIKI_01DC086CD779_P0022": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_5B981CB51658_P0001": {
+     "ranks": {
+      "bm25_na": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_7EEEC2D8D642_P0018": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_7EEEC2D8D642_P0032": {
+     "ranks": {
+      "dense": 2,
+      "hybrid": 4,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_7EEEC2D8D642_P0033": {
+     "ranks": {},
+     "a1": 1
+    },
+    "GEN_WIKI_7EEEC2D8D642_P0034": {
+     "ranks": {
+      "bm25": 2,
+      "dense": 1,
+      "hybrid": 2,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_7EEEC2D8D642_P0035": {
+     "ranks": {
+      "dense": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_87DAC5304260_P0007": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_87DAC5304260_P0013": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 2,
+      "hybrid": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_87DAC5304260_P0014": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 4,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_87DAC5304260_P0025": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_87DAC5304260_P0028": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "hybrid": 1
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0264",
+   "domain": "general",
+   "query_type": "paraphrase",
+   "candidates": [
+    "GEN_WIKI_2E0387C07B78_P0002",
+    "GEN_WIKI_7FDE95DA3791_P0007",
+    "GEN_WIKI_7FDE95DA3791_P0008",
+    "GEN_WIKI_7FDE95DA3791_P0009",
+    "GEN_WIKI_7FDE95DA3791_P0010",
+    "GEN_WIKI_7FDE95DA3791_P0016",
+    "GEN_WIKI_7FDE95DA3791_P0017",
+    "GEN_WIKI_7FDE95DA3791_P0018"
+   ],
+   "provenance": {
+    "GEN_WIKI_2E0387C07B78_P0002": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_7FDE95DA3791_P0007": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 4,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_7FDE95DA3791_P0008": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "hybrid": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_7FDE95DA3791_P0009": {
+     "ranks": {
+      "dense": 1,
+      "hybrid": 4,
+      "hybrid_opt": 2
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_7FDE95DA3791_P0010": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_7FDE95DA3791_P0016": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 5,
+      "hybrid": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_7FDE95DA3791_P0017": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "dense": 2,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_7FDE95DA3791_P0018": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0631",
+   "domain": "general",
+   "query_type": "verbatim",
+   "candidates": [
+    "GEN_WIKI_01DC086CD779_P0010",
+    "GEN_WIKI_140D739F5003_P0005",
+    "GEN_WIKI_536EF8884744_P0014",
+    "GEN_WIKI_D9C5E6899D26_P0014",
+    "GEN_WIKI_E783B7924260_P0003",
+    "GEN_WIKI_E783B7924260_P0027",
+    "GEN_WIKI_E783B7924260_P0028",
+    "GEN_WIKI_E783B7924260_P0032",
+    "GEN_WIKI_E783B7924260_P0033",
+    "GEN_WIKI_E783B7924260_P0034",
+    "GEN_WIKI_E783B7924260_P0037"
+   ],
+   "provenance": {
+    "GEN_WIKI_01DC086CD779_P0010": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_140D739F5003_P0005": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_536EF8884744_P0014": {
+     "ranks": {
+      "bm25_na": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_D9C5E6899D26_P0014": {
+     "ranks": {
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E783B7924260_P0003": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 2,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E783B7924260_P0027": {
+     "ranks": {
+      "dense": 5,
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E783B7924260_P0028": {
+     "ranks": {
+      "bm25": 4,
+      "dense": 3,
+      "hybrid": 3,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E783B7924260_P0032": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "hybrid": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_E783B7924260_P0033": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 4,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_E783B7924260_P0034": {
+     "ranks": {
+      "dense": 2
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_E783B7924260_P0037": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0516",
+   "domain": "general",
+   "query_type": "verbatim",
+   "candidates": [
+    "GEN_WIKI_01DC086CD779_P0011",
+    "GEN_WIKI_01DC086CD779_P0012",
+    "GEN_WIKI_01DC086CD779_P0013",
+    "GEN_WIKI_01DC086CD779_P0014",
+    "GEN_WIKI_01DC086CD779_P0016",
+    "GEN_WIKI_01DC086CD779_P0017",
+    "GEN_WIKI_01DC086CD779_P0020",
+    "GEN_WIKI_01DC086CD779_P0028",
+    "GEN_WIKI_5B981CB51658_P0004",
+    "GEN_WIKI_7EEEC2D8D642_P0020",
+    "GEN_WIKI_95BAFBEE131A_P0027"
+   ],
+   "provenance": {
+    "GEN_WIKI_01DC086CD779_P0011": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_01DC086CD779_P0012": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_01DC086CD779_P0013": {
+     "ranks": {
+      "bm25": 3,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_01DC086CD779_P0014": {
+     "ranks": {
+      "bm25": 4,
+      "dense": 2,
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_01DC086CD779_P0016": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_01DC086CD779_P0017": {
+     "ranks": {
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_01DC086CD779_P0020": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 4,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_01DC086CD779_P0028": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_5B981CB51658_P0004": {
+     "ranks": {
+      "bm25_na": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_7EEEC2D8D642_P0020": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_95BAFBEE131A_P0027": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0446",
+   "domain": "general",
+   "query_type": "no_diacritics",
+   "candidates": [
+    "EDU_WIKI_ASSESS_C0283A9A313C_P0003",
+    "GEN_WIKI_7FDE95DA3791_P0033",
+    "GEN_WIKI_7FDE95DA3791_P0034",
+    "GEN_WIKI_7FDE95DA3791_P0036",
+    "GEN_WIKI_7FDE95DA3791_P0037",
+    "GEN_WIKI_7FDE95DA3791_P0038",
+    "GEN_WIKI_B3CC61D4D700_P0026",
+    "GEN_WIKI_B3CC61D4D700_P0028",
+    "GEN_WIKI_B3CC61D4D700_P0029",
+    "GEN_WIKI_C0B228758F9A_P0007",
+    "IT_VOER_SQL_DDL_P0030",
+    "IT_VOER_SQL_DDL_P0031",
+    "IT_VOER_SQL_VIEW_P0029",
+    "IT_VOER_SQL_VIEW_P0031",
+    "IT_VOER_SQL_VIEW_P0032",
+    "LAW_GOV_BASE_4099464515DD_P0023"
+   ],
+   "provenance": {
+    "EDU_WIKI_ASSESS_C0283A9A313C_P0003": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_7FDE95DA3791_P0033": {
+     "ranks": {
+      "bm25_na": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_7FDE95DA3791_P0034": {
+     "ranks": {
+      "bm25_na": 3,
+      "hybrid": 5,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_7FDE95DA3791_P0036": {
+     "ranks": {
+      "bm25_na": 2,
+      "hybrid": 3,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_7FDE95DA3791_P0037": {
+     "ranks": {
+      "bm25_na": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_7FDE95DA3791_P0038": {
+     "ranks": {},
+     "a1": 1
+    },
+    "GEN_WIKI_B3CC61D4D700_P0026": {
+     "ranks": {
+      "bm25": 2
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_B3CC61D4D700_P0028": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_B3CC61D4D700_P0029": {
+     "ranks": {
+      "bm25": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_C0B228758F9A_P0007": {
+     "ranks": {
+      "bm25_na": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DDL_P0030": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_DDL_P0031": {
+     "ranks": {
+      "dense": 1,
+      "hybrid": 2
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_VIEW_P0029": {
+     "ranks": {
+      "dense": 2,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_VIEW_P0031": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    },
+    "IT_VOER_SQL_VIEW_P0032": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0023": {
+     "ranks": {
+      "bm25": 1
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0263",
+   "domain": "general",
+   "query_type": "terminology",
+   "candidates": [
+    "EDU_WIKI_METHOD_9B90F0FEE88A_P0004",
+    "EDU_WIKI_METHOD_9B90F0FEE88A_P0032",
+    "EDU_WIKI_METHOD_9B90F0FEE88A_P0034",
+    "GEN_WIKI_140D739F5003_P0004",
+    "GEN_WIKI_4AF0FD967C39_P0026",
+    "GEN_WIKI_536EF8884744_P0024",
+    "GEN_WIKI_536EF8884744_P0025",
+    "GEN_WIKI_536EF8884744_P0026",
+    "GEN_WIKI_536EF8884744_P0032",
+    "GEN_WIKI_95BAFBEE131A_P0001",
+    "GEN_WIKI_987FEDDD18C5_P0027",
+    "GEN_WIKI_987FEDDD18C5_P0028",
+    "GEN_WIKI_F1C648A0BD91_P0001"
+   ],
+   "provenance": {
+    "EDU_WIKI_METHOD_9B90F0FEE88A_P0004": {
+     "ranks": {
+      "bm25_na": 3
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_METHOD_9B90F0FEE88A_P0032": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_METHOD_9B90F0FEE88A_P0034": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_140D739F5003_P0004": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_4AF0FD967C39_P0026": {
+     "ranks": {
+      "bm25": 4,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_536EF8884744_P0024": {
+     "ranks": {
+      "bm25": 3,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_536EF8884744_P0025": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_536EF8884744_P0026": {
+     "ranks": {},
+     "a1": 1
+    },
+    "GEN_WIKI_536EF8884744_P0032": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_95BAFBEE131A_P0001": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_987FEDDD18C5_P0027": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "hybrid": 2
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_987FEDDD18C5_P0028": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "hybrid": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_F1C648A0BD91_P0001": {
+     "ranks": {
+      "dense": 1,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0332",
+   "domain": "general",
+   "query_type": "reference",
+   "candidates": [
+    "GEN_WIKI_2E16E2F2C52F_P0004",
+    "GEN_WIKI_2E16E2F2C52F_P0005",
+    "GEN_WIKI_2E16E2F2C52F_P0006",
+    "GEN_WIKI_2E16E2F2C52F_P0016",
+    "GEN_WIKI_2E16E2F2C52F_P0028",
+    "GEN_WIKI_2E16E2F2C52F_P0029",
+    "GEN_WIKI_2E16E2F2C52F_P0030",
+    "GEN_WIKI_2E16E2F2C52F_P0032",
+    "GEN_WIKI_778703EF8AD1_P0005",
+    "GEN_WIKI_93EE49DD7027_P0035",
+    "GEN_WIKI_CF3F7D0D3C64_P0017",
+    "GEN_WIKI_CF3F7D0D3C64_P0018",
+    "GEN_WIKI_E053CBA5CA81_P0016"
+   ],
+   "provenance": {
+    "GEN_WIKI_2E16E2F2C52F_P0004": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_2E16E2F2C52F_P0005": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_2E16E2F2C52F_P0006": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "hybrid": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_2E16E2F2C52F_P0016": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_2E16E2F2C52F_P0028": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "hybrid": 4
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_2E16E2F2C52F_P0029": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_2E16E2F2C52F_P0030": {
+     "ranks": {},
+     "a1": 1
+    },
+    "GEN_WIKI_2E16E2F2C52F_P0032": {
+     "ranks": {
+      "bm25": 5,
+      "hybrid": 3,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_778703EF8AD1_P0005": {
+     "ranks": {
+      "bm25_na": 5,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_93EE49DD7027_P0035": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_CF3F7D0D3C64_P0017": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_CF3F7D0D3C64_P0018": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E053CBA5CA81_P0016": {
+     "ranks": {
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0515",
+   "domain": "general",
+   "query_type": "paraphrase",
+   "candidates": [
+    "GEN_WIKI_2229576744A6_P0003",
+    "GEN_WIKI_35849CDA7BCD_P0014",
+    "GEN_WIKI_35849CDA7BCD_P0015",
+    "GEN_WIKI_35849CDA7BCD_P0016",
+    "GEN_WIKI_35849CDA7BCD_P0017",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0082",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0161",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0162"
+   ],
+   "provenance": {
+    "GEN_WIKI_2229576744A6_P0003": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_35849CDA7BCD_P0014": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "hybrid": 4
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_35849CDA7BCD_P0015": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 2,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_35849CDA7BCD_P0016": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "dense": 1,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_35849CDA7BCD_P0017": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0082": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 4,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0161": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0162": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0155",
+   "domain": "general",
+   "query_type": "paraphrase",
+   "candidates": [
+    "GEN_WIKI_140D739F5003_P0001",
+    "GEN_WIKI_140D739F5003_P0002",
+    "GEN_WIKI_140D739F5003_P0003",
+    "GEN_WIKI_140D739F5003_P0004",
+    "GEN_WIKI_140D739F5003_P0005",
+    "GEN_WIKI_140D739F5003_P0007",
+    "GEN_WIKI_140D739F5003_P0024",
+    "GEN_WIKI_536EF8884744_P0007",
+    "GEN_WIKI_536EF8884744_P0017",
+    "GEN_WIKI_E783B7924260_P0017",
+    "GEN_WIKI_E783B7924260_P0018"
+   ],
+   "provenance": {
+    "GEN_WIKI_140D739F5003_P0001": {
+     "ranks": {
+      "dense": 4,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_140D739F5003_P0002": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "hybrid": 3
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_140D739F5003_P0003": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_140D739F5003_P0004": {
+     "ranks": {
+      "dense": 1,
+      "hybrid_opt": 4
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_140D739F5003_P0005": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_140D739F5003_P0007": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_140D739F5003_P0024": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_536EF8884744_P0007": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 4,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_536EF8884744_P0017": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E783B7924260_P0017": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E783B7924260_P0018": {
+     "ranks": {
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0151",
+   "domain": "general",
+   "query_type": "paraphrase",
+   "candidates": [
+    "EDU_WIKI_METHOD_58C3429A16CE_P0005",
+    "EDU_WIKI_METHOD_FE633D809621_P0004",
+    "GEN_WIKI_C50ACEFAA867_P0014",
+    "GEN_WIKI_C50ACEFAA867_P0015",
+    "GEN_WIKI_C50ACEFAA867_P0016",
+    "GEN_WIKI_C50ACEFAA867_P0017",
+    "GEN_WIKI_C50ACEFAA867_P0018",
+    "GEN_WIKI_C50ACEFAA867_P0021",
+    "IT_GOOGLE_SET_UP_P0010"
+   ],
+   "provenance": {
+    "EDU_WIKI_METHOD_58C3429A16CE_P0005": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_METHOD_FE633D809621_P0004": {
+     "ranks": {
+      "bm25": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_C50ACEFAA867_P0014": {
+     "ranks": {
+      "dense": 3,
+      "hybrid": 4,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_C50ACEFAA867_P0015": {
+     "ranks": {
+      "bm25": 5,
+      "dense": 5,
+      "hybrid": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_C50ACEFAA867_P0016": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_C50ACEFAA867_P0017": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 4,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_C50ACEFAA867_P0018": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_C50ACEFAA867_P0021": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 3,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "IT_GOOGLE_SET_UP_P0010": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0574",
+   "domain": "general",
+   "query_type": "reference",
+   "candidates": [
+    "GEN_WIKI_2E16E2F2C52F_P0011",
+    "GEN_WIKI_E053CBA5CA81_P0001",
+    "GEN_WIKI_E053CBA5CA81_P0002",
+    "GEN_WIKI_E053CBA5CA81_P0004",
+    "GEN_WIKI_E053CBA5CA81_P0005",
+    "GEN_WIKI_E053CBA5CA81_P0006",
+    "GEN_WIKI_E053CBA5CA81_P0008",
+    "GEN_WIKI_E053CBA5CA81_P0009",
+    "GEN_WIKI_E053CBA5CA81_P0010",
+    "IT_GOOGLE_INTRODUCTION_P0018"
+   ],
+   "provenance": {
+    "GEN_WIKI_2E16E2F2C52F_P0011": {
+     "ranks": {
+      "bm25_na": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E053CBA5CA81_P0001": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E053CBA5CA81_P0002": {
+     "ranks": {
+      "bm25": 5,
+      "dense": 2
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E053CBA5CA81_P0004": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 5,
+      "hybrid": 3,
+      "hybrid_opt": 5
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_E053CBA5CA81_P0005": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 4,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_E053CBA5CA81_P0006": {
+     "ranks": {
+      "dense": 4,
+      "hybrid": 5,
+      "hybrid_opt": 4
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_E053CBA5CA81_P0008": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E053CBA5CA81_P0009": {
+     "ranks": {
+      "dense": 3,
+      "hybrid": 4,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E053CBA5CA81_P0010": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "hybrid": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "IT_GOOGLE_INTRODUCTION_P0018": {
+     "ranks": {
+      "bm25_na": 2
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0152",
+   "domain": "general",
+   "query_type": "terminology",
+   "candidates": [
+    "EDU_WIKI_METHOD_9B90F0FEE88A_P0004",
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0024",
+    "GEN_WIKI_536EF8884744_P0009",
+    "GEN_WIKI_536EF8884744_P0011",
+    "GEN_WIKI_536EF8884744_P0013",
+    "GEN_WIKI_536EF8884744_P0016",
+    "GEN_WIKI_536EF8884744_P0017",
+    "GEN_WIKI_536EF8884744_P0033",
+    "GEN_WIKI_536EF8884744_P0034",
+    "GEN_WIKI_536EF8884744_P0035",
+    "GEN_WIKI_536EF8884744_P0036",
+    "GEN_WIKI_E521E1E5AAD6_P0032",
+    "GEN_WIKI_E783B7924260_P0002",
+    "GEN_WIKI_E783B7924260_P0003"
+   ],
+   "provenance": {
+    "EDU_WIKI_METHOD_9B90F0FEE88A_P0004": {
+     "ranks": {
+      "bm25_na": 1,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "EDU_WIKI_PSY_B69E66EFD7E5_P0024": {
+     "ranks": {
+      "bm25_na": 2,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_536EF8884744_P0009": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_536EF8884744_P0011": {
+     "ranks": {
+      "bm25": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_536EF8884744_P0013": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_536EF8884744_P0016": {
+     "ranks": {
+      "dense": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_536EF8884744_P0017": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_536EF8884744_P0033": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 5,
+      "hybrid": 2
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_536EF8884744_P0034": {
+     "ranks": {
+      "bm25": 2,
+      "hybrid": 3
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_536EF8884744_P0035": {
+     "ranks": {
+      "bm25": 4,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_536EF8884744_P0036": {
+     "ranks": {},
+     "a1": 1
+    },
+    "GEN_WIKI_E521E1E5AAD6_P0032": {
+     "ranks": {
+      "bm25_na": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E783B7924260_P0002": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E783B7924260_P0003": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0566",
+   "domain": "general",
+   "query_type": "paraphrase",
+   "candidates": [
+    "GEN_WIKI_2E0387C07B78_P0002",
+    "GEN_WIKI_2E0387C07B78_P0003",
+    "GEN_WIKI_2E0387C07B78_P0007",
+    "GEN_WIKI_2E0387C07B78_P0008",
+    "GEN_WIKI_2E0387C07B78_P0009",
+    "GEN_WIKI_2E0387C07B78_P0010",
+    "GEN_WIKI_2E0387C07B78_P0011",
+    "GEN_WIKI_2E0387C07B78_P0023",
+    "GEN_WIKI_2E0387C07B78_P0024",
+    "GEN_WIKI_7FDE95DA3791_P0021"
+   ],
+   "provenance": {
+    "GEN_WIKI_2E0387C07B78_P0002": {
+     "ranks": {
+      "dense": 2
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_2E0387C07B78_P0003": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 5,
+      "hybrid": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_2E0387C07B78_P0007": {
+     "ranks": {},
+     "a1": 1
+    },
+    "GEN_WIKI_2E0387C07B78_P0008": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_2E0387C07B78_P0009": {
+     "ranks": {
+      "hybrid_opt": 5
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_2E0387C07B78_P0010": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 3,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_2E0387C07B78_P0011": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_2E0387C07B78_P0023": {
+     "ranks": {
+      "dense": 1,
+      "hybrid": 3,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_2E0387C07B78_P0024": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_7FDE95DA3791_P0021": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 4,
+      "hybrid": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0517",
+   "domain": "general",
+   "query_type": "reference",
+   "candidates": [
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0013",
+    "GEN_WIKI_01DC086CD779_P0006",
+    "GEN_WIKI_77AEBFE2D87C_P0025",
+    "GEN_WIKI_7EEEC2D8D642_P0026",
+    "GEN_WIKI_B3CC61D4D700_P0014",
+    "GEN_WIKI_CF3F7D0D3C64_P0003",
+    "GEN_WIKI_CF3F7D0D3C64_P0016",
+    "GEN_WIKI_CF3F7D0D3C64_P0017",
+    "GEN_WIKI_CF3F7D0D3C64_P0018",
+    "GEN_WIKI_CF3F7D0D3C64_P0019"
+   ],
+   "provenance": {
+    "EDU_WIKI_HIGHER_3CD731630AC2_P0013": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_01DC086CD779_P0006": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_77AEBFE2D87C_P0025": {
+     "ranks": {
+      "bm25": 4,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_7EEEC2D8D642_P0026": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_B3CC61D4D700_P0014": {
+     "ranks": {
+      "bm25": 3,
+      "dense": 4,
+      "hybrid": 4,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_CF3F7D0D3C64_P0003": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_CF3F7D0D3C64_P0016": {
+     "ranks": {},
+     "a1": 1
+    },
+    "GEN_WIKI_CF3F7D0D3C64_P0017": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_CF3F7D0D3C64_P0018": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 2,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_CF3F7D0D3C64_P0019": {
+     "ranks": {
+      "bm25_na": 3,
+      "dense": 5,
+      "hybrid": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0875",
+   "domain": "general",
+   "query_type": "paraphrase",
+   "candidates": [
+    "GEN_WIKI_E521E1E5AAD6_P0013",
+    "GEN_WIKI_E521E1E5AAD6_P0031",
+    "GEN_WIKI_F9DD18D1D1C9_P0010",
+    "GEN_WIKI_F9DD18D1D1C9_P0011",
+    "GEN_WIKI_F9DD18D1D1C9_P0017",
+    "GEN_WIKI_F9DD18D1D1C9_P0026",
+    "GEN_WIKI_F9DD18D1D1C9_P0029",
+    "GEN_WIKI_F9DD18D1D1C9_P0030",
+    "GEN_WIKI_F9DD18D1D1C9_P0031",
+    "GEN_WIKI_F9DD18D1D1C9_P0032"
+   ],
+   "provenance": {
+    "GEN_WIKI_E521E1E5AAD6_P0013": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_E521E1E5AAD6_P0031": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_F9DD18D1D1C9_P0010": {
+     "ranks": {
+      "dense": 4,
+      "hybrid": 5,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_F9DD18D1D1C9_P0011": {
+     "ranks": {
+      "dense": 2,
+      "hybrid": 4,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_F9DD18D1D1C9_P0017": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_F9DD18D1D1C9_P0026": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 4,
+      "hybrid": 3,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_F9DD18D1D1C9_P0029": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "GEN_WIKI_F9DD18D1D1C9_P0030": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 5,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "GEN_WIKI_F9DD18D1D1C9_P0031": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "GEN_WIKI_F9DD18D1D1C9_P0032": {
+     "ranks": {},
+     "a1": 1
+    }
+   }
+  },
+  {
+   "query_id": "Q0406",
+   "domain": "law",
+   "query_type": "verbatim",
+   "candidates": [
+    "LAW_GOV_BASE_0A0E0211AEA4_P0036",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0037",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0038",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0039",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0040",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0042",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0043",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0046"
+   ],
+   "provenance": {
+    "LAW_GOV_BASE_0A0E0211AEA4_P0036": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 3,
+      "dense": 4,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0037": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 4,
+      "dense": 3,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0038": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0039": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 1
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0040": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0042": {
+     "ranks": {
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0043": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0046": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "hybrid": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0102",
+   "domain": "law",
+   "query_type": "reference",
+   "candidates": [
+    "LAW_GOV_BASE_0A0E0211AEA4_P0071",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0072",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0073",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0074",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0077",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0078",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0176",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0177",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0283",
+    "LAW_GOV_BASE_B7C031AD2414_P0127"
+   ],
+   "provenance": {
+    "LAW_GOV_BASE_0A0E0211AEA4_P0071": {
+     "ranks": {
+      "bm25_na": 4,
+      "dense": 1,
+      "hybrid": 4,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0072": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0073": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 5,
+      "dense": 3,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0074": {
+     "ranks": {
+      "dense": 5,
+      "hybrid_opt": 4
+     },
+     "a1": 1
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0077": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0078": {
+     "ranks": {
+      "dense": 2,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0176": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "hybrid": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0177": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0283": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 3,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0127": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0703",
+   "domain": "law",
+   "query_type": "paraphrase",
+   "candidates": [
+    "LAW_GOV_BASE_4099464515DD_P0065",
+    "LAW_GOV_BASE_4099464515DD_P0066",
+    "LAW_GOV_BASE_4099464515DD_P0067",
+    "LAW_GOV_BASE_4099464515DD_P0068",
+    "LAW_GOV_BASE_4099464515DD_P0069",
+    "LAW_GOV_BASE_4099464515DD_P0070",
+    "LAW_GOV_BASE_4099464515DD_P0071",
+    "LAW_GOV_BASE_4099464515DD_P0072",
+    "LAW_GOV_BASE_4099464515DD_P0075",
+    "LAW_GOV_BASE_4099464515DD_P0076"
+   ],
+   "provenance": {
+    "LAW_GOV_BASE_4099464515DD_P0065": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 4,
+      "dense": 5,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0066": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 3,
+      "dense": 4,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 1
+    },
+    "LAW_GOV_BASE_4099464515DD_P0067": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "LAW_GOV_BASE_4099464515DD_P0068": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_4099464515DD_P0069": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0070": {
+     "ranks": {
+      "dense": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0071": {
+     "ranks": {
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0072": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 5,
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0075": {
+     "ranks": {
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0076": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 2
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0822",
+   "domain": "law",
+   "query_type": "no_diacritics",
+   "candidates": [
+    "EDU_WIKI_HIGHER_4A93ADE85A1F_P0008",
+    "LAW_GOV_BASE_8A80C5CA3653_P0078",
+    "LAW_GOV_BASE_B7C031AD2414_P0105",
+    "LAW_GOV_BASE_BC79802EFF07_P0064",
+    "LAW_GOV_BASE_BC79802EFF07_P0065",
+    "LAW_GOV_BASE_BC79802EFF07_P0067",
+    "LAW_GOV_BASE_CC4625DEDA55_P0005",
+    "LAW_GOV_BASE_CFD7B399354E_P0071",
+    "LAW_GOV_BASE_CFD7B399354E_P0079",
+    "LAW_GOV_BASE_CFD7B399354E_P0107",
+    "LAW_GOV_BASE_CFD7B399354E_P0108",
+    "LAW_GOV_BASE_CFD7B399354E_P0109",
+    "LAW_GOV_BASE_CFD7B399354E_P0116",
+    "LAW_GOV_BASE_CFD7B399354E_P0119",
+    "LAW_GOV_BASE_CFD7B399354E_P0130"
+   ],
+   "provenance": {
+    "EDU_WIKI_HIGHER_4A93ADE85A1F_P0008": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_8A80C5CA3653_P0078": {
+     "ranks": {
+      "bm25": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0105": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_BC79802EFF07_P0064": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_BC79802EFF07_P0065": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_BC79802EFF07_P0067": {
+     "ranks": {
+      "dense": 2,
+      "hybrid": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_CC4625DEDA55_P0005": {
+     "ranks": {
+      "bm25": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_CFD7B399354E_P0071": {
+     "ranks": {
+      "bm25_na": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_CFD7B399354E_P0079": {
+     "ranks": {
+      "bm25_na": 2,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_CFD7B399354E_P0107": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_CFD7B399354E_P0108": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "LAW_GOV_BASE_CFD7B399354E_P0109": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_CFD7B399354E_P0116": {
+     "ranks": {
+      "bm25_na": 3,
+      "hybrid": 4,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_CFD7B399354E_P0119": {
+     "ranks": {
+      "bm25_na": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_CFD7B399354E_P0130": {
+     "ranks": {
+      "dense": 3,
+      "hybrid": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0221",
+   "domain": "law",
+   "query_type": "reference",
+   "candidates": [
+    "LAW_GOV_BASE_4099464515DD_P0003",
+    "LAW_GOV_BASE_4099464515DD_P0004",
+    "LAW_GOV_BASE_4099464515DD_P0005",
+    "LAW_GOV_BASE_4099464515DD_P0013",
+    "LAW_GOV_BASE_4099464515DD_P0015",
+    "LAW_GOV_BASE_4099464515DD_P0025",
+    "LAW_GOV_BASE_4099464515DD_P0029",
+    "LAW_GOV_BASE_4099464515DD_P0036",
+    "LAW_GOV_BASE_4099464515DD_P0100"
+   ],
+   "provenance": {
+    "LAW_GOV_BASE_4099464515DD_P0003": {
+     "ranks": {
+      "hybrid": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 1
+    },
+    "LAW_GOV_BASE_4099464515DD_P0004": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "LAW_GOV_BASE_4099464515DD_P0005": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_4099464515DD_P0013": {
+     "ranks": {
+      "dense": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0015": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0025": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 4,
+      "dense": 4,
+      "hybrid": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0029": {
+     "ranks": {
+      "bm25": 5,
+      "dense": 2,
+      "hybrid": 4,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0036": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 3,
+      "dense": 5,
+      "hybrid": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0100": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0586",
+   "domain": "law",
+   "query_type": "paraphrase",
+   "candidates": [
+    "LAW_GOV_BASE_0A0E0211AEA4_P0079",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0080",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0081",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0083",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0086",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0087",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0088",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0159",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0162",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0170",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0173"
+   ],
+   "provenance": {
+    "LAW_GOV_BASE_0A0E0211AEA4_P0079": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 2,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 1
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0080": {
+     "ranks": {
+      "bm25": 3,
+      "dense": 1,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 2
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0081": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0083": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0086": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0087": {
+     "ranks": {
+      "dense": 5,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0088": {
+     "ranks": {
+      "bm25": 2,
+      "dense": 4,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0159": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 3,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0162": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0170": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0173": {
+     "ranks": {
+      "bm25_na": 2,
+      "hybrid": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0159",
+   "domain": "law",
+   "query_type": "paraphrase",
+   "candidates": [
+    "LAW_GOV_BASE_0A0E0211AEA4_P0125",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0129",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0130",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0131",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0155",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0160",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0208",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0221",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0257",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0275"
+   ],
+   "provenance": {
+    "LAW_GOV_BASE_0A0E0211AEA4_P0125": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "hybrid": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0129": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 2,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 1
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0130": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 5
+     },
+     "a1": 2
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0131": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0155": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0160": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 4,
+      "dense": 1,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0208": {
+     "ranks": {
+      "dense": 3,
+      "hybrid": 4,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0221": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0257": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0275": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0827",
+   "domain": "law",
+   "query_type": "terminology",
+   "candidates": [
+    "LAW_GOV_BASE_4099464515DD_P0005",
+    "LAW_GOV_BASE_4099464515DD_P0023",
+    "LAW_GOV_BASE_4099464515DD_P0024",
+    "LAW_GOV_BASE_4099464515DD_P0025",
+    "LAW_GOV_BASE_4099464515DD_P0028",
+    "LAW_GOV_BASE_4099464515DD_P0032",
+    "LAW_GOV_BASE_4099464515DD_P0033",
+    "LAW_GOV_BASE_4099464515DD_P0036",
+    "LAW_GOV_BASE_4099464515DD_P0063",
+    "LAW_GOV_BASE_4099464515DD_P0080",
+    "LAW_GOV_BASE_4099464515DD_P0110"
+   ],
+   "provenance": {
+    "LAW_GOV_BASE_4099464515DD_P0005": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "hybrid": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0023": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_4099464515DD_P0024": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 2,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "LAW_GOV_BASE_4099464515DD_P0025": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 1
+    },
+    "LAW_GOV_BASE_4099464515DD_P0028": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0032": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 1,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0033": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0036": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0063": {
+     "ranks": {
+      "bm25_na": 4,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0080": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 5,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_4099464515DD_P0110": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0465",
+   "domain": "law",
+   "query_type": "paraphrase",
+   "candidates": [
+    "LAW_GOV_BASE_B7C031AD2414_P0106",
+    "LAW_GOV_BASE_B7C031AD2414_P0107",
+    "LAW_GOV_BASE_B7C031AD2414_P0112",
+    "LAW_GOV_BASE_B7C031AD2414_P0113",
+    "LAW_GOV_BASE_B7C031AD2414_P0114",
+    "LAW_GOV_BASE_B7C031AD2414_P0115"
+   ],
+   "provenance": {
+    "LAW_GOV_BASE_B7C031AD2414_P0106": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5,
+      "dense": 4,
+      "hybrid": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0107": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0112": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 3,
+      "hybrid": 1,
+      "hybrid_opt": 2
+     },
+     "a1": 1
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0113": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 1,
+      "hybrid": 2,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0114": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 4,
+      "hybrid": 4
+     },
+     "a1": 1
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0115": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "dense": 5,
+      "hybrid": 3,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q1001",
+   "domain": "law",
+   "query_type": "terminology",
+   "candidates": [
+    "LAW_GOV_BASE_E39429E695E8_P0015",
+    "LAW_GOV_BASE_E39429E695E8_P0016",
+    "LAW_GOV_BASE_E39429E695E8_P0017",
+    "LAW_GOV_BASE_E39429E695E8_P0018",
+    "LAW_GOV_BASE_E39429E695E8_P0023",
+    "LAW_GOV_BASE_E39429E695E8_P0024",
+    "LAW_GOV_BASE_E39429E695E8_P0025",
+    "LAW_GOV_BASE_E39429E695E8_P0045",
+    "LAW_GOV_BASE_E39429E695E8_P0070"
+   ],
+   "provenance": {
+    "LAW_GOV_BASE_E39429E695E8_P0015": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_E39429E695E8_P0016": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 3,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_E39429E695E8_P0017": {
+     "ranks": {
+      "dense": 2,
+      "hybrid": 5,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_E39429E695E8_P0018": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "dense": 4,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_E39429E695E8_P0023": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_E39429E695E8_P0024": {
+     "ranks": {},
+     "a1": 2
+    },
+    "LAW_GOV_BASE_E39429E695E8_P0025": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_E39429E695E8_P0045": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_E39429E695E8_P0070": {
+     "ranks": {
+      "bm25": 4,
+      "bm25_na": 4,
+      "dense": 5,
+      "hybrid": 4,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0951",
+   "domain": "law",
+   "query_type": "paraphrase",
+   "candidates": [
+    "LAW_GOV_BASE_B7C031AD2414_P0039",
+    "LAW_GOV_BASE_B7C031AD2414_P0040",
+    "LAW_GOV_BASE_B7C031AD2414_P0050",
+    "LAW_GOV_BASE_B7C031AD2414_P0053",
+    "LAW_GOV_BASE_B7C031AD2414_P0071",
+    "LAW_GOV_BASE_B7C031AD2414_P0072",
+    "LAW_GOV_BASE_B7C031AD2414_P0073",
+    "LAW_GOV_BASE_B7C031AD2414_P0074",
+    "LAW_GOV_BASE_B7C031AD2414_P0076",
+    "LAW_GOV_BASE_B7C031AD2414_P0077",
+    "LAW_GOV_BASE_B7C031AD2414_P0078",
+    "LAW_GOV_BASE_E39429E695E8_P0040"
+   ],
+   "provenance": {
+    "LAW_GOV_BASE_B7C031AD2414_P0039": {
+     "ranks": {
+      "bm25_na": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0040": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 2,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0050": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 2,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0053": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0071": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0072": {
+     "ranks": {
+      "dense": 4,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0073": {
+     "ranks": {
+      "dense": 1
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0074": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0076": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0077": {
+     "ranks": {
+      "bm25": 2,
+      "dense": 3,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 2
+    },
+    "LAW_GOV_BASE_B7C031AD2414_P0078": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_E39429E695E8_P0040": {
+     "ranks": {
+      "bm25_na": 4,
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0582",
+   "domain": "law",
+   "query_type": "paraphrase",
+   "candidates": [
+    "LAW_GOV_BASE_0A0E0211AEA4_P0103",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0104",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0106",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0202",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0287",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0288",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0289",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0291",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0292"
+   ],
+   "provenance": {
+    "LAW_GOV_BASE_0A0E0211AEA4_P0103": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 3,
+      "hybrid": 5,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0104": {
+     "ranks": {
+      "bm25": 4,
+      "dense": 3,
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0106": {
+     "ranks": {
+      "bm25": 5,
+      "bm25_na": 5,
+      "dense": 4,
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0202": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0287": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0288": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "dense": 2,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 2
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0289": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0291": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0292": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0883",
+   "domain": "law",
+   "query_type": "reference",
+   "candidates": [
+    "LAW_GOV_BASE_0A0E0211AEA4_P0090",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0117",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0118",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0119",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0157",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0251",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0260",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0262",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0263",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0264",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0265",
+    "LAW_GOV_BASE_0A0E0211AEA4_P0267"
+   ],
+   "provenance": {
+    "LAW_GOV_BASE_0A0E0211AEA4_P0090": {
+     "ranks": {
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0117": {
+     "ranks": {
+      "bm25": 3,
+      "hybrid": 5
+     },
+     "a1": 1
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0118": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0119": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0157": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0251": {
+     "ranks": {
+      "bm25_na": 5,
+      "dense": 4,
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0260": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0262": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0263": {
+     "ranks": {
+      "dense": 3,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0264": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 2,
+      "hybrid": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0265": {
+     "ranks": {
+      "bm25_na": 3,
+      "dense": 2,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_0A0E0211AEA4_P0267": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0291",
+   "domain": "law",
+   "query_type": "reference",
+   "candidates": [
+    "LAW_GOV_BASE_9649D3631181_P0002",
+    "LAW_GOV_BASE_9649D3631181_P0008",
+    "LAW_GOV_BASE_9649D3631181_P0009",
+    "LAW_GOV_BASE_9649D3631181_P0021",
+    "LAW_GOV_BASE_9649D3631181_P0025",
+    "LAW_GOV_BASE_9649D3631181_P0027",
+    "LAW_GOV_BASE_9649D3631181_P0075",
+    "LAW_GOV_BASE_9649D3631181_P0078",
+    "LAW_GOV_BASE_9649D3631181_P0079",
+    "LAW_GOV_BASE_9649D3631181_P0080",
+    "LAW_GOV_BASE_9649D3631181_P0081",
+    "LAW_GOV_BASE_9649D3631181_P0088",
+    "LAW_GOV_BASE_9649D3631181_P0097",
+    "LAW_GOV_BASE_9649D3631181_P0098"
+   ],
+   "provenance": {
+    "LAW_GOV_BASE_9649D3631181_P0002": {
+     "ranks": {
+      "hybrid": 3,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0008": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0009": {
+     "ranks": {
+      "dense": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0021": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0025": {
+     "ranks": {
+      "dense": 1,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0027": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 3,
+      "dense": 5,
+      "hybrid": 2,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0075": {
+     "ranks": {
+      "bm25": 2,
+      "bm25_na": 4,
+      "hybrid": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0078": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_9649D3631181_P0079": {
+     "ranks": {
+      "bm25": 3,
+      "bm25_na": 1,
+      "dense": 3,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "LAW_GOV_BASE_9649D3631181_P0080": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_9649D3631181_P0081": {
+     "ranks": {
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0088": {
+     "ranks": {
+      "bm25_na": 2,
+      "hybrid": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0097": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0098": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    }
+   }
+  },
+  {
+   "query_id": "Q0111",
+   "domain": "law",
+   "query_type": "reference",
+   "candidates": [
+    "LAW_GOV_BASE_4099464515DD_P0106",
+    "LAW_GOV_BASE_9649D3631181_P0002",
+    "LAW_GOV_BASE_9649D3631181_P0010",
+    "LAW_GOV_BASE_9649D3631181_P0011",
+    "LAW_GOV_BASE_9649D3631181_P0013",
+    "LAW_GOV_BASE_9649D3631181_P0022",
+    "LAW_GOV_BASE_9649D3631181_P0033",
+    "LAW_GOV_BASE_9649D3631181_P0037",
+    "LAW_GOV_BASE_9649D3631181_P0053",
+    "LAW_GOV_BASE_9649D3631181_P0080",
+    "LAW_GOV_BASE_9649D3631181_P0088",
+    "LAW_GOV_BASE_9649D3631181_P0096",
+    "LAW_GOV_BASE_9649D3631181_P0099",
+    "LAW_GOV_BASE_9649D3631181_P0100",
+    "LAW_GOV_BASE_9649D3631181_P0101",
+    "LAW_GOV_BASE_CFD7B399354E_P0186"
+   ],
+   "provenance": {
+    "LAW_GOV_BASE_4099464515DD_P0106": {
+     "ranks": {
+      "bm25_na": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0002": {
+     "ranks": {
+      "dense": 2,
+      "hybrid_opt": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0010": {
+     "ranks": {
+      "dense": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0011": {
+     "ranks": {
+      "hybrid": 4,
+      "hybrid_opt": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0013": {
+     "ranks": {
+      "dense": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0022": {
+     "ranks": {
+      "bm25": 3,
+      "hybrid": 3
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0033": {
+     "ranks": {
+      "bm25": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0037": {
+     "ranks": {
+      "bm25": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0053": {
+     "ranks": {
+      "bm25": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0080": {
+     "ranks": {
+      "bm25_na": 4
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0088": {
+     "ranks": {
+      "bm25_na": 5
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0096": {
+     "ranks": {
+      "hybrid": 5,
+      "hybrid_opt": 2
+     },
+     "a1": 0
+    },
+    "LAW_GOV_BASE_9649D3631181_P0099": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_9649D3631181_P0100": {
+     "ranks": {
+      "bm25": 1,
+      "bm25_na": 1,
+      "dense": 1,
+      "hybrid": 1,
+      "hybrid_opt": 1
+     },
+     "a1": 2
+    },
+    "LAW_GOV_BASE_9649D3631181_P0101": {
+     "ranks": {},
+     "a1": 1
+    },
+    "LAW_GOV_BASE_CFD7B399354E_P0186": {
+     "ranks": {
+      "bm25_na": 3,
+      "dense": 3,
+      "hybrid": 2,
+      "hybrid_opt": 3
+     },
+     "a1": 0
+    }
+   }
+  }
+ ]
+}

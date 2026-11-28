@@ -48,7 +48,7 @@ Lần đầu chạy pool sẽ tải mô hình (~1,1 GB) và mã hóa toàn bộ 
 - 2 = đọc riêng passage này là trả lời được; 1 = có một phần/bằng chứng hỗ trợ nhưng chưa đủ; 0 = không giúp trả lời (kể cả cùng chủ đề).
 - Nếu biết passage liên quan nằm ngoài pool, dùng ô "Tìm thêm" để thêm vào pool rồi chấm (giảm pooling bias).
 - Tài liệu `dịch máy`: chấm theo ý nghĩa, bỏ qua lỗi thuật ngữ do dịch.
-- Người thứ hai: `python scripts/annotate_app.py --annotator A2`, chấm lại một mẫu ~20% câu hỏi; `export_qrels.py` in κ (Cohen's kappa). Bất đồng được phân xử bằng `--annotator ADJ` rồi `export_qrels.py --adjudicator ADJ`.
+- Người thứ hai (kiểm tra nhãn tự động A1): `python scripts/make_audit_sample.py` tạo mẫu 60 câu test (15/lĩnh vực; ứng viên = hợp top-5 của 5 retriever ∪ nhãn A1), rồi `python scripts/annotate_app.py --annotator A2 --audit data/eval/audit_sample.json` (tab 2) để chấm mù; xong chạy `python scripts/audit_report.py` (đồng thuận, κ, phân loại bất đồng, xếp hạng retriever theo nhãn A2, ca phân tích lỗi). Không mở `audit_sample.json` trước khi chấm xong (tệp có nhãn A1). Chế độ audit không cho loại bỏ câu hỏi — ghi chú vào ô ghi chú thay vào đó. Nhãn A2 không thay đổi `qrels.jsonl` (bộ test giữ nguyên).
 
 ### Tệp sinh ra (`data/eval/`)
 - `queries.jsonl` — câu hỏi; `split` được gán bởi `export_qrels.py`; `status: dropped` = đã loại.

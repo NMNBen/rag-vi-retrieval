@@ -36,8 +36,13 @@ LOCK = threading.Lock()
 
 
 class State:
-    def __init__(self, annotator):
+    def __init__(self, annotator, audit_path=None):
         self.annotator = annotator
+        # Chế độ kiểm tra mẫu (--audit): chỉ hiện các câu trong mẫu, ứng viên lấy từ tệp mẫu thay vì pool
+        self.audit = None
+        if audit_path:
+            data = json.loads(Path(audit_path).read_text(encoding='utf-8'))
+            self.audit = {it['query_id']: it['candidates'] for it in data['queries']}
         self.manifest = load_manifest()
         self.passages = load_passages()
         self.by_id = {p['passage_id']: p for p in self.passages}
@@ -57,6 +62,16 @@ class State:
 
     def pool(self):
         return {e['query_id']: e for e in read_jsonl(POOL_PATH)}
+
+    def candidates(self, qid, pool):
+        """[{passage_id, via}] cần chấm cho câu hỏi. Chế độ audit: ứng viên của mẫu + passage thêm thủ công."""
+        entry = pool.get(qid, {}).get('candidates', [])
+        if self.audit is None:
+            return entry
+        cands = [{'passage_id': pid, 'via': {'audit': True}} for pid in self.audit.get(qid, [])]
+        seen = {c['passage_id'] for c in cands}
+        cands += [c for c in entry if 'manual' in c['via'] and c['passage_id'] not in seen]
+        return cands
 
     def judgments(self, annotator=None):
         latest = {}
@@ -80,9 +95,15 @@ class State:
             matrix.setdefault(q['domain'], {}).setdefault(q['query_type'], 0)
             matrix[q['domain']][q['query_type']] += 1
         pool, judged = self.pool(), self.judgments(self.annotator)
-        need = sum(len(pool[q['query_id']]['candidates']) for q in qs if q['query_id'] in pool)
-        done = sum(1 for (a, qid, pid) in judged if qid in pool and any(c['passage_id'] == pid for c in pool[qid]['candidates']))
-        return {'annotator': self.annotator, 'corpus_version': self.manifest['corpus_version'],
+        if self.audit is not None:
+            qs_scope = [q for q in qs if q['query_id'] in self.audit]
+            todo = {(q['query_id'], c['passage_id']) for q in qs_scope for c in self.candidates(q['query_id'], pool)}
+            need, done = len(todo), sum(1 for (_, qid, pid) in judged if (qid, pid) in todo)
+        else:
+            need = sum(len(pool[q['query_id']]['candidates']) for q in qs if q['query_id'] in pool)
+            done = sum(1 for (a, qid, pid) in judged if qid in pool and any(c['passage_id'] == pid for c in pool[qid]['candidates']))
+        return {'annotator': self.annotator + (' · KIỂM TRA MẪU' if self.audit is not None else ''),
+                'corpus_version': self.manifest['corpus_version'],
                 'queries': len(qs), 'matrix': matrix, 'types': QUERY_TYPES, 'domains': DOMAINS,
                 'pooled_queries': sum(q['query_id'] in pool for q in qs), 'pairs_total': need, 'pairs_judged': done}
 
@@ -157,6 +178,9 @@ class State:
                 raise ValueError('Không tìm thấy câu hỏi')
             has_labels = any(k[1] == qid for k in self.judgments())
             if 'status' in body:
+                if self.audit is not None:
+                    raise ValueError('Đang ở chế độ kiểm tra mẫu: không loại bỏ câu hỏi (sẽ làm đổi tập test). '
+                                     'Hãy chấm 0 và ghi chú lý do vào ô ghi chú.')
                 if body['status'] not in ('dropped', 'active'):
                     raise ValueError('status không hợp lệ')
                 target['status'] = body['status']
@@ -174,7 +198,9 @@ class State:
         pool, judged = self.pool(), self.judgments(self.annotator)
         out = []
         for q in self.queries():
-            cands = [c['passage_id'] for c in pool.get(q['query_id'], {}).get('candidates', [])]
+            if self.audit is not None and q['query_id'] not in self.audit:
+                continue
+            cands = [c['passage_id'] for c in self.candidates(q['query_id'], pool)]
             labels = [judged[(self.annotator, q['query_id'], pid)]['relevance'] for pid in cands
                       if (self.annotator, q['query_id'], pid) in judged]
             seed = self.by_id.get(q.get('source_passage_id') or '')
@@ -186,10 +212,9 @@ class State:
         q = next((q for q in self.queries() if q['query_id'] == qid), None)
         if q is None:
             raise ValueError('Không tìm thấy câu hỏi')
-        entry = self.pool().get(qid, {'candidates': []})
         judged = self.judgments(self.annotator)
         cands = []
-        for c in entry['candidates']:
+        for c in self.candidates(qid, self.pool()):
             j = judged.get((self.annotator, qid, c['passage_id']))
             cands.append(self.passage_view(c['passage_id']) | {
                 'manual': 'manual' in c['via'], 'relevance': j['relevance'] if j else None,
@@ -204,8 +229,7 @@ class State:
             raise ValueError('relevance phải là 0, 1 hoặc 2')
         if pid not in self.by_id:
             raise ValueError('passage_id không tồn tại')
-        entry = self.pool().get(qid)
-        if not entry or all(c['passage_id'] != pid for c in entry['candidates']):
+        if all(c['passage_id'] != pid for c in self.candidates(qid, self.pool())):
             raise ValueError('Passage không thuộc pool của câu hỏi này')
         rec = {'query_id': qid, 'passage_id': pid, 'relevance': rel, 'annotator': self.annotator,
                'at': datetime.now(timezone.utc).isoformat(), 'note': (body.get('note') or '').strip() or None,
@@ -435,10 +459,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--annotator', default='A1', help='Mã người gán nhãn (A1, A2...)')
     parser.add_argument('--port', type=int, default=8765)
+    parser.add_argument('--audit', default=None,
+                        help='Chế độ kiểm tra mẫu: đường dẫn data/eval/audit_sample.json (tạo bằng make_audit_sample.py)')
     args = parser.parse_args()
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,20}', args.annotator):
         parser.error('annotator chỉ gồm chữ, số, _ hoặc -')
-    state = State(args.annotator)
+    if args.audit and args.annotator == 'A1':
+        parser.error('Kiểm tra mẫu phải dùng mã người chấm khác A1 (nhãn tự động), vd. --annotator A2')
+    state = State(args.annotator, args.audit)
     server = ThreadingHTTPServer(('127.0.0.1', args.port), make_handler(state))
     print(f'Sẵn sàng: http://127.0.0.1:{args.port}  (annotator={args.annotator}, Ctrl+C để dừng)', flush=True)
     try:
