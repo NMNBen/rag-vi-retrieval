@@ -26,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.stdout.reconfigure(encoding='utf-8')
 
-from ragvi.corpus import EVAL, ROOT, load_passages, read_jsonl
+from ragvi.corpus import EVAL, ROOT, index_text, load_passages, read_jsonl
 
 
 def main():
@@ -40,8 +40,9 @@ def main():
                         help='Chỉ lấy negative từ rank >= N của BM25/dense (tránh FN ở top-1)')
     parser.add_argument('--out-dir', default='data/train',
                         help='Thư mục xuất (mặc định: data/train)')
-    parser.add_argument('--with-title', action='store_true',
-                        help='Ghép tiêu đề vào text passage (giống index_text)')
+    parser.add_argument('--text-only', action='store_true',
+                        help='Chỉ dùng nội dung passage. Mặc định ghép tiêu đề + mục như index_text, '
+                             'vì evaluate.py/DenseIndex mã hóa passage theo định dạng đó')
     args = parser.parse_args()
 
     # ── nạp dữ liệu ──────────────────────────────────────────────────────────
@@ -68,9 +69,7 @@ def main():
         p = passages.get(pid)
         if p is None:
             return None
-        if args.with_title and p.get('title'):
-            return p['title'] + '\n' + p['text']
-        return p['text']
+        return p['text'] if args.text_only else index_text(p)
 
     # ── xây dựng triplets ────────────────────────────────────────────────────
     triplets, pairs_pos = [], []

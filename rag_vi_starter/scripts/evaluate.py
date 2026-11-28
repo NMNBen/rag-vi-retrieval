@@ -290,6 +290,8 @@ def main():
                         help='Subset câu hỏi để đánh giá (mặc định: test)')
     parser.add_argument('--dense', action='store_true',
                         help='Bật Dense retriever (nạp model ~700MB, lần đầu encode ~17 phút)')
+    parser.add_argument('--dense-model', default=None,
+                        help='Mô hình dense, VD local:e5-vi-finetuned (mặc định: multilingual-e5-base)')
     parser.add_argument('--k', type=int, default=max(K_VALUES),
                         help='Số kết quả tối đa tìm cho mỗi retriever')
     parser.add_argument('--out-dir', default='docs/eval_results',
@@ -327,10 +329,13 @@ def main():
     bm25_na_idx = BM25([tokenize_no_accent(p['text']) for p in passages])
 
     dense_idx = None
-    if args.dense:
+    if args.dense or args.dense_model:
+        args.dense = True
         print('Nạp Dense model (có thể lâu)...')
         from ragvi.dense import DEFAULT_MODEL, DenseIndex
-        dense_idx = DenseIndex(DEFAULT_MODEL, passages, manifest)
+        dense_idx = DenseIndex(args.dense_model or DEFAULT_MODEL, passages, manifest)
+        if args.dense_model:
+            RETRIEVER_LABELS['dense'] = f'Dense ({args.dense_model.removeprefix("local:")})'
 
     # ── chạy retriever ───────────────────────────────────────────────────────
     K = max(K_VALUES)

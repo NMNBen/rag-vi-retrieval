@@ -14,10 +14,17 @@ PREFIXES = {
     'intfloat/multilingual-e5-base':  ('query: ', 'passage: '),
     'intfloat/multilingual-e5-large': ('query: ', 'passage: '),
     'BAAI/bge-m3': ('', ''),
-    # Model fine-tuned từ e5-base (đặt trong models/e5-finetuned/ sau khi tải về từ Colab)
-    'local:e5-finetuned': ('query: ', 'passage: '),
 }
 DEFAULT_MODEL = 'intfloat/multilingual-e5-base'
+
+
+def _prefixes(model_name):
+    # Model fine-tune đặt trong models/<tên>; tên bắt đầu bằng 'e5' thì dùng tiền tố của e5
+    if model_name.startswith('local:e5'):
+        return PREFIXES[DEFAULT_MODEL]
+    if model_name not in PREFIXES:
+        raise ValueError(f'Chưa khai báo tiền tố cho mô hình {model_name}; thêm vào PREFIXES')
+    return PREFIXES[model_name]
 
 
 def _slug(name):
@@ -28,15 +35,11 @@ class DenseIndex:
     def __init__(self, model_name, passages, manifest, batch_size=16, max_seq_length=512):
         from sentence_transformers import SentenceTransformer  # nạp chậm, chỉ khi cần
 
-        if model_name not in PREFIXES:
-            raise ValueError(f'Chưa khai báo tiền tố cho mô hình {model_name}; thêm vào PREFIXES')
         self.model_name = model_name
-        self.q_prefix, p_prefix = PREFIXES[model_name]
-        # Hỗ trợ model local: 'local:tên' → đọc từ thư mục models/<tên>
+        self.q_prefix, p_prefix = _prefixes(model_name)
         hf_or_path = model_name
         if model_name.startswith('local:'):
-            local_name = model_name[len('local:'):]
-            hf_or_path = str(ROOT / 'models' / local_name)
+            hf_or_path = str(ROOT / 'models' / model_name.removeprefix('local:'))
         self.model = SentenceTransformer(hf_or_path, device='cpu')
         self.model.max_seq_length = max_seq_length
         sha = manifest['passages_sha256'][:12]
