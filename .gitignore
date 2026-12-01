@@ -3,8 +3,7 @@
 __pycache__/
 *.pyc
 
-# Bản sao lưu thủ công cũ (đã được git thay thế; có thể xóa khi đã yên tâm)
-rag_vi_starter/backup_*/
+# Bản sao lưu cũ: đã gom vào rag_vi_starter/backups/legacy_backups_2026-11.zip (chỉ giữ trên máy)
 rag_vi_starter/backups/
 *.bak
 

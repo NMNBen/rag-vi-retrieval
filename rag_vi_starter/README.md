@@ -9,7 +9,7 @@ Bộ dữ liệu và pipeline cho đề tài đánh giá BM25, Dense Retrieval, 
 | education | 50 | 786 | Wikipedia tiếng Việt (CC BY-SA 4.0) |
 | it | 50 | 768 | Google ML Crash Course, Google Python Class (CC BY 4.0, **20 trang là bản dịch máy**), VOER SQL (CC BY 3.0), Wikipedia |
 | general | 50 | 1618 | Wikipedia tiếng Việt |
-| law | 11 | 1571 | 11 luật 2018–2024 (653 Điều), PDF Công báo có lớp text từ vanban.chinhphu.vn — xem `scripts/collect_official_law01.py` (đợt LAW-01, LAW-02) |
+| law | 11 | 1571 | 11 luật 2018–2024 (653 Điều), PDF Công báo có lớp text từ vanban.chinhphu.vn — xem `scripts/collect/collect_official_law01.py` (đợt LAW-01, LAW-02) |
 
 Ghi chú khi phân tích:
 - Tài liệu education/it/general được cắt còn ~4000 từ đầu (`--max-doc-words`, cắt tại ranh giới đoạn văn; trường `truncated_from_words` ghi độ dài gốc). Văn bản luật không bị cắt.
@@ -19,14 +19,31 @@ Ghi chú khi phân tích:
 
 ## 1. Tổ chức
 
-- `data/raw/education`, `it`, `law`, `general`: tệp nguồn và metadata.
-- `data/processed/documents.jsonl`: tài liệu sạch và nguồn gốc.
-- `data/processed/passages.jsonl`: đoạn văn bản dùng cho mọi baseline.
-- `data/processed/manifest.json`: lưu tham số và phiên bản dữ liệu.
-- `data/eval/queries.jsonl`: câu hỏi tự viết và duyệt.
-- `data/eval/qrels.jsonl`: cặp câu hỏi–passage có liên quan.
-- `config/wiki_titles.txt`: tiêu đề Wikipedia cần lấy thử.
-- `docs/annotation_guide.md`: hướng dẫn gán nhãn.
+```
+rag_vi_starter/
+├── ragvi/                 thư viện dùng chung: corpus, tách từ, BM25, dense, retrievers, engine demo, LLM
+├── scripts/
+│   ├── collect/           thu thập & sửa dữ liệu nguồn (Wikipedia, Google, VOER, văn bản luật, OCR)
+│   ├── corpus/            dựng corpus, chia đoạn, kiểm tra chất lượng, EDA
+│   ├── labeling/          soạn câu hỏi, pooling, gán nhãn (annotate_app), xuất qrels, kiểm tra nhãn
+│   ├── evaluation/        đánh giá retriever, tinh chỉnh Hybrid, kiểm định thống kê, đo độ trễ/RAM
+│   └── training/          xuất dữ liệu huấn luyện bi-encoder
+├── demo/                  demo web (FastAPI + giao diện trong static/)
+├── notebooks/             fine-tune e5 trên Colab (v1, v2 — có output lần chạy)
+├── data/
+│   ├── raw/<lĩnh vực>/    tài liệu nguồn + metadata
+│   ├── processed/         documents.jsonl, passages.jsonl, manifest.json (corpus multidomain-v3)
+│   ├── eval/              queries, pool, judgments (A1 tự động, A2 người), judgments_llm, qrels, audit_sample
+│   └── train/             triplets.jsonl, pairs_pos.jsonl
+├── docs/
+│   ├── annotation_guide.md, eda/
+│   └── eval_results/      baseline_e5, finetuned_v1, finetuned_v2, hybrid_tuning, significance, latency, audit
+├── config/                danh sách tiêu đề Wikipedia cần lấy
+├── source_snapshots/      bản lưu HTML/PDF gốc để truy nguồn
+├── backups/               legacy_backups_2026-11.zip (bản thử nghiệm pilot cũ, không có trên git)
+├── models/, indexes/      mô hình fine-tune và cache embedding (không có trên git)
+└── .env                   khóa Gemini (không có trên git; mẫu ở .env.example)
+```
 
 ## 2. Chuẩn bị môi trường (Windows PowerShell)
 
@@ -44,7 +61,7 @@ Nếu PowerShell không cho activate, dùng lệnh `\.venv\Scripts\python.exe` t
 Kiểm tra giấy phép và nghĩa vụ ghi công. Cần cung cấp User-Agent có thông tin liên hệ thực (không dùng email ví dụ):
 
 ```powershell
-python scripts/collect_viwiki.py --user-agent "VietnameseRAGResearch/0.1 (contact: your-real-contact@example.org)"
+python scripts/collect/collect_viwiki.py --user-agent "VietnameseRAGResearch/0.1 (contact: your-real-contact@example.org)"
 ```
 
 Tên trong `config/wiki_titles.txt` chỉ là chủ đề mẫu, trang có thể thay đổi hoặc trả lỗi API. Chạy online, giữ tần suất thấp, tuân thủ retry/rate limit và điều khoản Wikimedia. Khi gặp thất bại không vượt qua chặn bảo vệ bằng cách lách kỹ thuật.
@@ -59,10 +76,10 @@ Tên trong `config/wiki_titles.txt` chỉ là chủ đề mẫu, trang có thể
 ## 5. Chuẩn hóa và chia đoạn
 
 ```powershell
-python scripts/tag_machine_translation.py          # gắn cờ dịch máy cho trang Google từ snapshot HTML
-python scripts/build_corpus.py --corpus-version multidomain-v3 --chunk-words 180 --overlap-words 40 --max-doc-words 4000
-python scripts/check_corpus_quality.py             # phải in STRUCTURE: PASS
-python scripts/audit_dataset.py
+python scripts/collect/tag_machine_translation.py          # gắn cờ dịch máy cho trang Google từ snapshot HTML
+python scripts/corpus/build_corpus.py --corpus-version multidomain-v3 --chunk-words 180 --overlap-words 40 --max-doc-words 4000
+python scripts/corpus/check_corpus_quality.py             # phải in STRUCTURE: PASS
+python scripts/corpus/audit_dataset.py
 ```
 
 Cách chia đoạn (`paragraph-pack-v1+law-article-v1`):
@@ -80,10 +97,10 @@ Chia theo số từ cách nhau bởi khoảng trắng, không phải tokenizer t
 Quy trình đầy đủ và quy tắc chấm: **`docs/annotation_guide.md`**. Tóm tắt:
 
 ```powershell
-python scripts/annotate_app.py --annotator A1   # tab 1: soạn câu hỏi từ passage ngẫu nhiên -> http://127.0.0.1:8765
-python scripts/pool_candidates.py               # (tắt app trước) top-10 BM25 + BM25 không dấu + dense + seed ±1
-python scripts/annotate_app.py --annotator A1   # tab 2: chấm 0/1/2 mọi ứng viên (phím 0/1/2, J/K)
-python scripts/export_qrels.py --primary A1     # (tắt app trước) qrels + split dev/test theo tài liệu + kappa
+python scripts/labeling/annotate_app.py --annotator A1   # tab 1: soạn câu hỏi từ passage ngẫu nhiên -> http://127.0.0.1:8765
+python scripts/labeling/pool_candidates.py               # (tắt app trước) top-10 BM25 + BM25 không dấu + dense + seed ±1
+python scripts/labeling/annotate_app.py --annotator A1   # tab 2: chấm 0/1/2 mọi ứng viên (phím 0/1/2, J/K)
+python scripts/labeling/export_qrels.py --primary A1     # (tắt app trước) qrels + split dev/test theo tài liệu + kappa
 ```
 
 Thư viện dùng chung ở `ragvi/` (đọc corpus, tách token, BM25 thuần Python, dense Sentence Transformers, các chiến lược truy xuất ở `ragvi/retrievers.py`).
@@ -92,19 +109,19 @@ Chỉ mục BM25 dùng `passage.text`; chỉ mục dense mã hóa `tiêu đề +
 ## 7. Đánh giá, chi phí và demo
 
 ```powershell
-python scripts/evaluate.py --dense                                   # 5 retriever trên test (e5-base)
-python scripts/evaluate.py --dense-model local:e5-vi-finetuned-v2 --out-dir docs/eval_results/finetuned_v2
-python scripts/significance_test.py                                  # kiểm định có cặp v2 so với e5-base
-python scripts/benchmark_latency.py                                  # độ trễ p50/p95, RAM, chi phí xây chỉ mục
+python scripts/evaluation/evaluate.py --dense                                   # 5 retriever trên test (e5-base)
+python scripts/evaluation/evaluate.py --dense-model local:e5-vi-finetuned-v2 --out-dir docs/eval_results/finetuned_v2
+python scripts/evaluation/significance_test.py                                  # kiểm định có cặp v2 so với e5-base
+python scripts/evaluation/benchmark_latency.py                                  # độ trễ p50/p95, RAM, chi phí xây chỉ mục
 python demo/server.py                                                # demo web -> http://127.0.0.1:8000
 ```
 
-- Mô hình fine-tune (`models/e5-vi-finetuned-v2/`, ~1.1 GB) không có trên git; huấn luyện lại bằng `notebooks/v2finetune_e5_.ipynb` trên Colab. Thiếu mô hình thì demo tự dùng `intfloat/multilingual-e5-base`.
+- Mô hình fine-tune (`models/e5-vi-finetuned-v2/`, ~1.1 GB) không có trên git; huấn luyện lại bằng `notebooks/finetune_e5_v2.ipynb` trên Colab. Thiếu mô hình thì demo tự dùng `intfloat/multilingual-e5-base`.
 - Lần đầu dùng một mô hình dense, việc mã hóa 4743 passage trên CPU mất ~17–28 phút; sau đó dùng cache trong `indexes/`.
 - Hỏi đáp có dẫn nguồn trong demo dùng Gemini API: sao chép `.env.example` thành `.env` và điền `GEMINI_API_KEY` (mặc định `gemini-3.6-flash`, thinking `low`, ~2 giây/câu; nếu model chính quá tải hoặc không trả lời trong 25 giây thì tự chuyển sang `GEMINI_FALLBACK_MODEL` = `gemini-3.5-flash-lite` và bỏ qua model chính 5 phút).
 - Giao diện gồm 5 trang (thanh bên trái): Hỏi đáp RAG, Tìm kiếm passage, So sánh phương pháp, Kết quả đánh giá (số liệu từ `docs/eval_results/latency/latency_results.json` + biểu đồ), Về hệ thống. Không có khóa thì demo vẫn chạy phần truy xuất/so sánh.
 - Mở thẳng một kết quả để chụp màn hình: `http://127.0.0.1:8000/?q=<câu hỏi>&mode=compare` (`mode` = `search` | `compare` | `ask`).
-- Kết quả: `docs/eval_results/` (biểu đồ, `significance_test.md`, `latency/latency_benchmark.md`).
+- Kết quả: `docs/eval_results/` (biểu đồ, `significance/significance_test.md`, `latency/latency_benchmark.md`).
 
 ## 8. Quy tắc nghiên cứu
 

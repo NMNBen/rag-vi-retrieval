@@ -13,14 +13,14 @@
 
 ```powershell
 # B1. Soạn câu hỏi (tab 1): mở http://127.0.0.1:8765
-python scripts/annotate_app.py --annotator A1
+python scripts/labeling/annotate_app.py --annotator A1
 # B2. TẮT app (Ctrl+C), tạo pool ứng viên: top-10 BM25 + BM25 không dấu + dense (e5-base) + seed ± 1
-python scripts/pool_candidates.py
+python scripts/labeling/pool_candidates.py
 # B3. Mở lại app, chấm nhãn (tab 2) TẤT CẢ ứng viên của mỗi câu hỏi
-python scripts/annotate_app.py --annotator A1
+python scripts/labeling/annotate_app.py --annotator A1
 # B4. TẮT app, xuất qrels + gán split dev/test + báo cáo độ phủ/đồng thuận
-python scripts/export_qrels.py --primary A1
-python scripts/audit_dataset.py
+python scripts/labeling/export_qrels.py --primary A1
+python scripts/corpus/audit_dataset.py
 ```
 
 Có thể làm theo đợt (vd. 40 câu hỏi một đợt): pool chỉ THÊM ứng viên cho câu hỏi mới; split đã gán được giữ nguyên.
@@ -48,7 +48,7 @@ Lần đầu chạy pool sẽ tải mô hình (~1,1 GB) và mã hóa toàn bộ 
 - 2 = đọc riêng passage này là trả lời được; 1 = có một phần/bằng chứng hỗ trợ nhưng chưa đủ; 0 = không giúp trả lời (kể cả cùng chủ đề).
 - Nếu biết passage liên quan nằm ngoài pool, dùng ô "Tìm thêm" để thêm vào pool rồi chấm (giảm pooling bias).
 - Tài liệu `dịch máy`: chấm theo ý nghĩa, bỏ qua lỗi thuật ngữ do dịch.
-- Người thứ hai (kiểm tra nhãn tự động A1): `python scripts/make_audit_sample.py` tạo mẫu 60 câu test (15/lĩnh vực; ứng viên = hợp top-5 của 5 retriever ∪ nhãn A1), rồi `python scripts/annotate_app.py --annotator A2 --audit data/eval/audit_sample.json` (tab 2) để chấm mù; xong chạy `python scripts/audit_report.py` (đồng thuận, κ, phân loại bất đồng, xếp hạng retriever theo nhãn A2, ca phân tích lỗi). Không mở `audit_sample.json` trước khi chấm xong (tệp có nhãn A1). Chế độ audit không cho loại bỏ câu hỏi — ghi chú vào ô ghi chú thay vào đó. Nhãn A2 không thay đổi `qrels.jsonl` (bộ test giữ nguyên).
+- Người thứ hai (kiểm tra nhãn tự động A1): `python scripts/labeling/make_audit_sample.py` tạo mẫu 60 câu test (15/lĩnh vực; ứng viên = hợp top-5 của 5 retriever ∪ nhãn A1), rồi `python scripts/labeling/annotate_app.py --annotator A2 --audit data/eval/audit_sample.json` (tab 2) để chấm mù; xong chạy `python scripts/labeling/audit_report.py` (đồng thuận, κ, phân loại bất đồng, xếp hạng retriever theo nhãn A2, ca phân tích lỗi). Không mở `audit_sample.json` trước khi chấm xong (tệp có nhãn A1). Chế độ audit không cho loại bỏ câu hỏi — ghi chú vào ô ghi chú thay vào đó. Nhãn A2 không thay đổi `qrels.jsonl` (bộ test giữ nguyên).
 
 ### Tệp sinh ra (`data/eval/`)
 - `queries.jsonl` — câu hỏi; `split` được gán bởi `export_qrels.py`; `status: dropped` = đã loại.

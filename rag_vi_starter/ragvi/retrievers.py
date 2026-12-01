@@ -1,4 +1,4 @@
-"""Các chiến lược truy xuất dùng chung cho đánh giá (scripts/evaluate.py) và demo web.
+"""Các chiến lược truy xuất dùng chung cho đánh giá (scripts/evaluation/evaluate.py) và demo web.
 
 Mọi hàm trả về [(chỉ số passage, điểm)] giảm dần theo điểm. Điểm của Hybrid là điểm RRF.
 """
