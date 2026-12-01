@@ -61,6 +61,24 @@ class SearchEngine:
                 'dense_model': self.dense_model, 'load_seconds': round(self.load_seconds, 1),
                 'eval_queries': len(self.queries)}
 
+    def corpus_stats(self):
+        """Số tài liệu/passage theo lĩnh vực và số câu hỏi đánh giá theo split."""
+        docs, psg = defaultdict(set), defaultdict(int)
+        for p in self.passages:
+            docs[p['domain']].add(p['doc_id'])
+            psg[p['domain']] += 1
+        q_split = defaultdict(int)
+        q_domain = defaultdict(int)
+        for q in self.queries:
+            q_split[q.get('split') or 'none'] += 1
+            q_domain[q.get('domain')] += 1
+        return {
+            'domains': [{'key': d, 'label': DOMAIN_VI.get(d, d), 'documents': len(docs[d]),
+                         'passages': psg[d], 'queries': q_domain.get(d, 0)} for d in sorted(psg)],
+            'documents': sum(len(v) for v in docs.values()), 'passages': len(self.passages),
+            'queries': len(self.queries), 'splits': dict(q_split),
+        }
+
     def eval_query(self, query):
         """Câu hỏi có trong bộ đánh giá không (so khớp nguyên văn, bỏ khác biệt khoảng trắng/hoa thường)."""
         return self.query_by_text.get(_norm(query))

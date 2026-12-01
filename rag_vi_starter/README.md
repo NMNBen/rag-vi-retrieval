@@ -101,7 +101,8 @@ python demo/server.py                                                # demo web 
 
 - Mô hình fine-tune (`models/e5-vi-finetuned-v2/`, ~1.1 GB) không có trên git; huấn luyện lại bằng `notebooks/v2finetune_e5_.ipynb` trên Colab. Thiếu mô hình thì demo tự dùng `intfloat/multilingual-e5-base`.
 - Lần đầu dùng một mô hình dense, việc mã hóa 4743 passage trên CPU mất ~17–28 phút; sau đó dùng cache trong `indexes/`.
-- Hỏi đáp có dẫn nguồn trong demo dùng Gemini API: sao chép `.env.example` thành `.env` và điền `GEMINI_API_KEY` (mặc định `gemini-3.6-flash`, thinking `low`, ~2 giây/câu). Không có khóa thì demo vẫn chạy phần truy xuất/so sánh.
+- Hỏi đáp có dẫn nguồn trong demo dùng Gemini API: sao chép `.env.example` thành `.env` và điền `GEMINI_API_KEY` (mặc định `gemini-3.6-flash`, thinking `low`, ~2 giây/câu; nếu model chính quá tải hoặc không trả lời trong 25 giây thì tự chuyển sang `GEMINI_FALLBACK_MODEL` = `gemini-3.5-flash-lite` và bỏ qua model chính 5 phút).
+- Giao diện gồm 5 trang (thanh bên trái): Hỏi đáp RAG, Tìm kiếm passage, So sánh phương pháp, Kết quả đánh giá (số liệu từ `docs/eval_results/latency/latency_results.json` + biểu đồ), Về hệ thống. Không có khóa thì demo vẫn chạy phần truy xuất/so sánh.
 - Mở thẳng một kết quả để chụp màn hình: `http://127.0.0.1:8000/?q=<câu hỏi>&mode=compare` (`mode` = `search` | `compare` | `ask`).
 - Kết quả: `docs/eval_results/` (biểu đồ, `significance_test.md`, `latency/latency_benchmark.md`).
 

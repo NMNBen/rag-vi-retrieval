@@ -8,6 +8,7 @@ Sinh câu trả lời cần GEMINI_API_KEY (biến môi trường hoặc tệp r
 Không có khóa thì demo vẫn chạy phần truy xuất và so sánh phương pháp.
 """
 import argparse
+import json
 import sys
 import time
 from contextlib import asynccontextmanager
@@ -17,12 +18,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from ragvi.corpus import ROOT
 from ragvi.engine import METHODS, SearchEngine
 from ragvi.llm import GeminiClient, LLMError
 
 STATIC = Path(__file__).resolve().parent / 'static'
+RESULTS = ROOT / 'docs' / 'eval_results'
 STATE = {'load_dense': True}
 
 
@@ -39,6 +43,8 @@ async def lifespan(app):
 
 
 app = FastAPI(title='RAG tiếng Việt đa lĩnh vực — Demo', lifespan=lifespan)
+# Biểu đồ kết quả đánh giá (PNG) cho trang "Kết quả đánh giá"
+app.mount('/results', StaticFiles(directory=RESULTS), name='results')
 
 
 class SearchRequest(BaseModel):
@@ -70,6 +76,27 @@ def index():
 def status():
     llm = STATE['llm']
     return {**STATE['engine'].status(), 'llm_configured': llm.configured, 'llm_model': llm.model}
+
+
+@app.get('/api/overview')
+def overview():
+    """Số liệu cho trang tổng quan: corpus, bộ đánh giá, chất lượng + độ trễ từng retriever."""
+    bench_path = RESULTS / 'latency' / 'latency_results.json'
+    bench = json.loads(bench_path.read_text(encoding='utf-8')) if bench_path.exists() else None
+    charts = [{'src': f'/results/{p}', 'title': t} for p, t in [
+        ('latency/latency_tradeoff.png', 'Đánh đổi chất lượng – độ trễ'),
+        ('finetuned_v2/retriever_comparison_test.png', 'So sánh retriever (test, e5 fine-tune v2)'),
+        ('finetuned_v2/ndcg_by_type_test.png', 'NDCG@10 theo dạng câu hỏi'),
+    ] if (RESULTS / p).exists()]
+    return {
+        'corpus': STATE['engine'].corpus_stats(),
+        'retrievers': [{'key': r['key'], 'label': METHODS.get(r['key'], r['label']), **r['quality'],
+                        'latency_mean': r['latency']['mean'], 'latency_p95': r['latency']['p95']}
+                       for r in bench['retrievers']] if bench else [],
+        'bench_env': bench['env'] if bench else None,
+        'peak_mb': bench.get('peak_mb') if bench else None,
+        'charts': charts,
+    }
 
 
 @app.get('/api/methods')
