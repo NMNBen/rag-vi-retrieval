@@ -1,9 +1,12 @@
 """Tối ưu Hybrid-RRF: so sánh nhiều cấu hình trên dev split, kiểm tra trên test.
 
 Phương pháp:
-  1. Chạy các cấu hình có nguyên tắc (không grid search) trên dev (14 câu)
+  1. Chạy các cấu hình có nguyên tắc (không grid search) trên dev
   2. Chọn cấu hình tốt nhất theo NDCG@10
-  3. Báo cáo kết quả trên test (34 câu) để tránh overfitting
+  3. Báo cáo kết quả trên test để tránh overfitting
+Ghi chú: trọng số được chọn lần đầu trên bộ thử nghiệm ban đầu (dev 14 / test 34 câu),
+sau đó kiểm tra lại trên bộ đầy đủ (dev 310 / test 696) với e5-base gốc. Không chạy lại
+với mô hình fine-tune vì mô hình đó đã được huấn luyện trên chính tập dev.
 
 Dùng: python scripts/evaluation/tune_hybrid.py [--no-dense]
 """
@@ -235,6 +238,7 @@ def main():
         print(f'\n{"─"*50}  split={split}  n={len(queries)}')
         config_results = []
         for cfg_name, cfg_desc, cfg_kwargs in CONFIGS:
+            cfg_kwargs = dict(cfg_kwargs)          # không sửa CONFIGS (split sau vẫn cần rrf_k)
             rrf_k = cfg_kwargs.pop('rrf_k', 60)
             _, _, fn = make_hybrid(cfg_name, cfg_desc,
                                    bm25_idx, bm25_na_idx, dense_idx, pid_at,
